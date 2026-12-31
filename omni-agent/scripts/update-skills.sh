@@ -22,7 +22,7 @@ Options:
   --dry-run    Show what would be updated without making changes
   --rollback   Restore skills from backups in .skill-backups/
   --help, -h   Show this help
-OUT
+EOF
 }
 
 need_python() {
