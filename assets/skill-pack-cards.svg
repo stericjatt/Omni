@@ -1,94 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
-<rect width="1400" height="620" fill="#0d1117"/>
-<text x="700" y="46" text-anchor="middle" font-size="30" font-weight="800" fill="#e6edf3">10 skill packs. 100 skills.</text>
-<text x="700" y="76" text-anchor="middle" font-size="14" fill="#8b949e">Every skill is MIT custom or pulled live from its upstream repo. Validated in CI.</text>
-<g>
-<rect x="38" y="100" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-<rect x="54" y="100" width="220" height="5" rx="2.5" fill="#3fb950"/>
-<text x="56" y="140" font-size="21" font-weight="800" fill="#e6edf3">top80</text>
-<text x="56" y="160" font-size="10.5" font-weight="700" fill="#3fb950">DEFAULT</text>
-<rect x="188" y="146" width="86" height="24" rx="12" fill="#0d1117" stroke="#3fb950" stroke-width="1.5"/><text x="231" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3fb950">100 skills</text>
-<text x="56" y="196" font-size="12.5" fill="#e6edf3">Everything: 72 custom + 28</text>
-<text x="56" y="216" font-size="12.5" fill="#e6edf3">upstream. Maximum capability.</text>
-<text x="56" y="306" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack top80</text>
-</g>
-<g>
-<rect x="306" y="100" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-<rect x="322" y="100" width="220" height="5" rx="2.5" fill="#f778ba"/>
-<text x="324" y="140" font-size="21" font-weight="800" fill="#e6edf3">vibecoder</text>
-<rect x="456" y="146" width="86" height="24" rx="12" fill="#0d1117" stroke="#f778ba" stroke-width="1.5"/><text x="499" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f778ba">100 skills</text>
-<text x="324" y="196" font-size="12.5" fill="#e6edf3">Ship apps fast. Vibe-first</text>
-<text x="324" y="216" font-size="12.5" fill="#e6edf3">building kit.</text>
-<text x="324" y="306" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack vibecoder</text>
-</g>
-<g>
-<rect x="574" y="100" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-<rect x="590" y="100" width="220" height="5" rx="2.5" fill="#58a6ff"/>
-<text x="592" y="140" font-size="21" font-weight="800" fill="#e6edf3">minimal</text>
-<rect x="734" y="146" width="76" height="24" rx="12" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/><text x="772" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#58a6ff">9 skills</text>
-<text x="592" y="196" font-size="12.5" fill="#e6edf3">Fast setup. Core design and</text>
-<text x="592" y="216" font-size="12.5" fill="#e6edf3">UX psychology.</text>
-<text x="592" y="306" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack minimal</text>
-</g>
-<g>
-<rect x="842" y="100" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-<rect x="858" y="100" width="220" height="5" rx="2.5" fill="#f0883e"/>
-<text x="860" y="140" font-size="21" font-weight="800" fill="#e6edf3">builder</text>
-<rect x="994" y="146" width="86" height="24" rx="12" fill="#0d1117" stroke="#f0883e" stroke-width="1.5"/><text x="1037" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f0883e">23 skills</text>
-<text x="860" y="196" font-size="12.5" fill="#e6edf3">Full-stack apps, dashboards</text>
-<text x="860" y="216" font-size="12.5" fill="#e6edf3">and data.</text>
-<text x="860" y="306" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack builder</text>
-</g>
-<g>
-<rect x="1110" y="100" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-<rect x="1126" y="100" width="220" height="5" rx="2.5" fill="#bc8cff"/>
-<text x="1128" y="140" font-size="21" font-weight="800" fill="#e6edf3">creator</text>
-<rect x="1262" y="146" width="86" height="24" rx="12" fill="#0d1117" stroke="#bc8cff" stroke-width="1.5"/><text x="1305" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#bc8cff">15 skills</text>
-<text x="1128" y="196" font-size="12.5" fill="#e6edf3">Content, marketing, slides</text>
-<text x="1128" y="216" font-size="12.5" fill="#e6edf3">and video.</text>
-<text x="1128" y="306" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack creator</text>
-</g>
-<g>
-<rect x="38" y="350" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-<rect x="54" y="350" width="220" height="5" rx="2.5" fill="#39c5cf"/>
-<text x="56" y="390" font-size="21" font-weight="800" fill="#e6edf3">all</text>
-<rect x="198" y="396" width="76" height="24" rx="12" fill="#0d1117" stroke="#39c5cf" stroke-width="1.5"/><text x="236" y="413" text-anchor="middle" font-size="11.5" font-weight="700" fill="#39c5cf">48 skills</text>
-<text x="56" y="446" font-size="12.5" fill="#e6edf3">Focused core toolkit.</text>
-<text x="56" y="556" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack all</text>
-</g>
-<g>
-<rect x="306" y="350" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-<rect x="322" y="350" width="220" height="5" rx="2.5" fill="#e3b341"/>
-<text x="324" y="390" font-size="19" font-weight="800" fill="#e6edf3">token-optimized</text>
-<rect x="466" y="396" width="76" height="24" rx="12" fill="#0d1117" stroke="#e3b341" stroke-width="1.5"/><text x="504" y="413" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e3b341">13 skills</text>
-<text x="324" y="446" font-size="12.5" fill="#e6edf3">Maximum token savings.</text>
-<text x="324" y="556" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack token-optimized</text>
-</g>
-<g>
-<rect x="574" y="350" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-<rect x="590" y="350" width="220" height="5" rx="2.5" fill="#e5534b"/>
-<text x="592" y="390" font-size="21" font-weight="800" fill="#e6edf3">precision</text>
-<rect x="734" y="396" width="76" height="24" rx="12" fill="#0d1117" stroke="#e5534b" stroke-width="1.5"/><text x="772" y="413" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e5534b">10 skills</text>
-<text x="592" y="446" font-size="12.5" fill="#e6edf3">High-accuracy coding and</text>
-<text x="592" y="466" font-size="12.5" fill="#e6edf3">debugging.</text>
-<text x="592" y="556" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack precision</text>
-</g>
-<g>
-<rect x="842" y="350" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-<rect x="858" y="350" width="220" height="5" rx="2.5" fill="#af7ff2"/>
-<text x="860" y="390" font-size="21" font-weight="800" fill="#e6edf3">swarm-ready</text>
-<rect x="1000" y="396" width="80" height="24" rx="12" fill="#0d1117" stroke="#af7ff2" stroke-width="1.5"/><text x="1040" y="413" text-anchor="middle" font-size="11.5" font-weight="700" fill="#af7ff2">10 skills</text>
-<text x="860" y="446" font-size="12.5" fill="#e6edf3">Multi-agent projects and</text>
-<text x="860" y="466" font-size="12.5" fill="#e6edf3">large repos.</text>
-<text x="860" y="556" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack swarm-ready</text>
-</g>
-<g>
-<rect x="1110" y="350" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
-<rect x="1126" y="350" width="220" height="5" rx="2.5" fill="#7ee787"/>
-<text x="1128" y="390" font-size="21" font-weight="800" fill="#e6edf3">learning</text>
-<rect x="1262" y="396" width="76" height="24" rx="12" fill="#0d1117" stroke="#7ee787" stroke-width="1.5"/><text x="1300" y="413" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7ee787">10 skills</text>
-<text x="1128" y="446" font-size="12.5" fill="#e6edf3">Skill creation and prompt</text>
-<text x="1128" y="466" font-size="12.5" fill="#e6edf3">optimization.</text>
-<text x="1128" y="556" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack learning</text>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#ffffff"/>
+<text x="70" y="96" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="46" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-1.2">10 skill packs. 100 skills.</text>
+<text x="70" y="138" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#6e6e73" text-anchor="start">Every skill is MIT custom or pulled live from its upstream repo. Validated in CI.</text>
+<rect x="70" y="186" width="276" height="312" rx="20" fill="#f5f5f7"/>
+<text x="92" y="228" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.3">top80</text>
+<rect x="248" y="204" width="78" height="28" rx="14" fill="#1d1d1f"/>
+<text x="287" y="224" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Default</text>
+<text x="92" y="298" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#1d1d1f" text-anchor="start" letter-spacing="-1.6">100</text>
+<text x="201" y="296" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="500" fill="#6e6e73" text-anchor="start">skills</text>
+<text x="92" y="340" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">Everything: 72 custom + 28</text>
+<text x="92" y="363" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">upstream. Maximum</text>
+<text x="92" y="386" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">capability.</text>
+<rect x="86" y="414" width="244" height="66" rx="12" fill="#ffffff" stroke="#e5e5ea" stroke-width="1.2"/>
+<text x="100" y="440" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="600" fill="#0071e3" text-anchor="start">$</text>
+<text x="114" y="440" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">bash install.sh</text>
+<text x="114" y="464" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">--pack top80</text>
+<rect x="366" y="186" width="276" height="312" rx="20" fill="#f5f5f7"/>
+<text x="388" y="228" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.3">vibecoder</text>
+<text x="388" y="298" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#1d1d1f" text-anchor="start" letter-spacing="-1.6">100</text>
+<text x="497" y="296" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="500" fill="#6e6e73" text-anchor="start">skills</text>
+<text x="388" y="340" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">Ship apps fast. Vibe-first</text>
+<text x="388" y="363" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">building kit.</text>
+<rect x="382" y="414" width="244" height="66" rx="12" fill="#ffffff" stroke="#e5e5ea" stroke-width="1.2"/>
+<text x="396" y="440" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="600" fill="#0071e3" text-anchor="start">$</text>
+<text x="410" y="440" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">bash install.sh</text>
+<text x="410" y="464" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">--pack vibecoder</text>
+<rect x="662" y="186" width="276" height="312" rx="20" fill="#f5f5f7"/>
+<text x="684" y="228" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.3">minimal</text>
+<text x="684" y="298" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#1d1d1f" text-anchor="start" letter-spacing="-1.6">9</text>
+<text x="727" y="296" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="500" fill="#6e6e73" text-anchor="start">skills</text>
+<text x="684" y="340" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">Fast setup. Core design</text>
+<text x="684" y="363" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">and UX psychology.</text>
+<rect x="678" y="414" width="244" height="66" rx="12" fill="#ffffff" stroke="#e5e5ea" stroke-width="1.2"/>
+<text x="692" y="440" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="600" fill="#0071e3" text-anchor="start">$</text>
+<text x="706" y="440" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">bash install.sh</text>
+<text x="706" y="464" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">--pack minimal</text>
+<rect x="958" y="186" width="276" height="312" rx="20" fill="#f5f5f7"/>
+<text x="980" y="228" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.3">builder</text>
+<text x="980" y="298" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#1d1d1f" text-anchor="start" letter-spacing="-1.6">23</text>
+<text x="1056" y="296" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="500" fill="#6e6e73" text-anchor="start">skills</text>
+<text x="980" y="340" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">Full-stack apps,</text>
+<text x="980" y="363" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">dashboards and data.</text>
+<rect x="974" y="414" width="244" height="66" rx="12" fill="#ffffff" stroke="#e5e5ea" stroke-width="1.2"/>
+<text x="988" y="440" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="600" fill="#0071e3" text-anchor="start">$</text>
+<text x="1002" y="440" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">bash install.sh</text>
+<text x="1002" y="464" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">--pack builder</text>
+<rect x="1254" y="186" width="276" height="312" rx="20" fill="#f5f5f7"/>
+<text x="1276" y="228" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.3">creator</text>
+<text x="1276" y="298" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#1d1d1f" text-anchor="start" letter-spacing="-1.6">15</text>
+<text x="1352" y="296" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="500" fill="#6e6e73" text-anchor="start">skills</text>
+<text x="1276" y="340" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">Content, marketing, slides</text>
+<text x="1276" y="363" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">and video.</text>
+<rect x="1270" y="414" width="244" height="66" rx="12" fill="#ffffff" stroke="#e5e5ea" stroke-width="1.2"/>
+<text x="1284" y="440" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="600" fill="#0071e3" text-anchor="start">$</text>
+<text x="1298" y="440" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">bash install.sh</text>
+<text x="1298" y="464" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">--pack creator</text>
+<rect x="70" y="522" width="276" height="312" rx="20" fill="#f5f5f7"/>
+<text x="92" y="564" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.3">all</text>
+<text x="92" y="634" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#1d1d1f" text-anchor="start" letter-spacing="-1.6">48</text>
+<text x="168" y="632" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="500" fill="#6e6e73" text-anchor="start">skills</text>
+<text x="92" y="676" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">Focused core toolkit.</text>
+<rect x="86" y="750" width="244" height="66" rx="12" fill="#ffffff" stroke="#e5e5ea" stroke-width="1.2"/>
+<text x="100" y="776" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="600" fill="#0071e3" text-anchor="start">$</text>
+<text x="114" y="776" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">bash install.sh</text>
+<text x="114" y="800" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">--pack all</text>
+<rect x="366" y="522" width="276" height="312" rx="20" fill="#f5f5f7"/>
+<text x="388" y="564" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.3">token-optimized</text>
+<text x="388" y="634" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#1d1d1f" text-anchor="start" letter-spacing="-1.6">13</text>
+<text x="464" y="632" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="500" fill="#6e6e73" text-anchor="start">skills</text>
+<text x="388" y="676" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">Maximum token savings.</text>
+<rect x="382" y="750" width="244" height="66" rx="12" fill="#ffffff" stroke="#e5e5ea" stroke-width="1.2"/>
+<text x="396" y="776" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="600" fill="#0071e3" text-anchor="start">$</text>
+<text x="410" y="776" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">bash install.sh</text>
+<text x="410" y="800" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">--pack token-optimized</text>
+<rect x="662" y="522" width="276" height="312" rx="20" fill="#f5f5f7"/>
+<text x="684" y="564" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.3">precision</text>
+<text x="684" y="634" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#1d1d1f" text-anchor="start" letter-spacing="-1.6">10</text>
+<text x="760" y="632" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="500" fill="#6e6e73" text-anchor="start">skills</text>
+<text x="684" y="676" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">High-accuracy coding and</text>
+<text x="684" y="699" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">debugging.</text>
+<rect x="678" y="750" width="244" height="66" rx="12" fill="#ffffff" stroke="#e5e5ea" stroke-width="1.2"/>
+<text x="692" y="776" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="600" fill="#0071e3" text-anchor="start">$</text>
+<text x="706" y="776" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">bash install.sh</text>
+<text x="706" y="800" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">--pack precision</text>
+<rect x="958" y="522" width="276" height="312" rx="20" fill="#f5f5f7"/>
+<text x="980" y="564" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.3">swarm-ready</text>
+<text x="980" y="634" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#1d1d1f" text-anchor="start" letter-spacing="-1.6">10</text>
+<text x="1056" y="632" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="500" fill="#6e6e73" text-anchor="start">skills</text>
+<text x="980" y="676" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">Multi-agent projects and</text>
+<text x="980" y="699" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">large repos.</text>
+<rect x="974" y="750" width="244" height="66" rx="12" fill="#ffffff" stroke="#e5e5ea" stroke-width="1.2"/>
+<text x="988" y="776" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="600" fill="#0071e3" text-anchor="start">$</text>
+<text x="1002" y="776" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">bash install.sh</text>
+<text x="1002" y="800" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">--pack swarm-ready</text>
+<rect x="1254" y="522" width="276" height="312" rx="20" fill="#f5f5f7"/>
+<text x="1276" y="564" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.3">learning</text>
+<text x="1276" y="634" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="54" font-weight="700" fill="#1d1d1f" text-anchor="start" letter-spacing="-1.6">10</text>
+<text x="1352" y="632" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="500" fill="#6e6e73" text-anchor="start">skills</text>
+<text x="1276" y="676" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">Skill creation and prompt</text>
+<text x="1276" y="699" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">optimization.</text>
+<rect x="1270" y="750" width="244" height="66" rx="12" fill="#ffffff" stroke="#e5e5ea" stroke-width="1.2"/>
+<text x="1284" y="776" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="600" fill="#0071e3" text-anchor="start">$</text>
+<text x="1298" y="776" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">bash install.sh</text>
+<text x="1298" y="800" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="15" font-weight="500" fill="#1d1d1f" text-anchor="start">--pack learning</text>
 </svg>
