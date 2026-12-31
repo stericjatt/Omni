@@ -80,7 +80,6 @@ test_dry_run() {
     output=$(run_install_dry_run --pack minimal 2>&1)
     echo "$output"
 
-    # Verify dry-run message
     if echo "$output" | grep -q "Dry run complete — no files written"; then
         echo "PASS: Dry-run message found"
     else
@@ -88,14 +87,12 @@ test_dry_run() {
         return 1
     fi
 
-    # Verify no config files were created
     if [[ -f "$TEST_HOME/.config/opencode/opencode.json" ]]; then
         echo "FAIL: opencode.json created during dry-run"
         return 1
     fi
     echo "PASS: No config files created during dry-run"
 
-    # Verify no skills directories created
     if [[ -d "$TEST_HOME/.config/opencode/skills" ]]; then
         echo "FAIL: skills directory created during dry-run"
         return 1
@@ -108,41 +105,34 @@ test_full_install_minimal() {
     echo ""
     echo "--- Test 2: Full install (minimal pack) ---"
 
-    # Create mock target directories
     mkdir -p "$TEST_HOME/.config/opencode"
     mkdir -p "$TEST_HOME/.gemini"
 
     output=$(run_install --pack minimal --targets opencode,agy 2>&1)
     echo "$output"
 
-    # Check opencode config
     assert_file_exists "$TEST_HOME/.config/opencode/opencode.json"
     assert_valid_json "$TEST_HOME/.config/opencode/opencode.json"
     assert_file_contains "$TEST_HOME/.config/opencode/opencode.json" "omniroute"
     assert_file_contains "$TEST_HOME/.config/opencode/opencode.json" "playwright"
 
-    # Check AGY config
     assert_file_exists "$TEST_HOME/.gemini/config/config.json"
     assert_valid_json "$TEST_HOME/.gemini/config/config.json"
     assert_file_contains "$TEST_HOME/.gemini/config/config.json" "gateway"
 
-    # Check AGY MCP config
     assert_file_exists "$TEST_HOME/.gemini/config/mcp_config.json"
     assert_valid_json "$TEST_HOME/.gemini/config/mcp_config.json"
     assert_file_contains "$TEST_HOME/.gemini/config/mcp_config.json" "playwright"
 
-    # Check AGENTS.md
     assert_file_exists "$TEST_HOME/.config/opencode/AGENTS.md"
     assert_file_contains "$TEST_HOME/.config/opencode/AGENTS.md" "Frontier Execution Loop"
 
     assert_file_exists "$TEST_HOME/.gemini/config/AGENTS.md"
     assert_file_contains "$TEST_HOME/.gemini/config/AGENTS.md" "Frontier Execution Loop"
 
-    # Check skills installed
     assert_dir_exists "$TEST_HOME/.config/opencode/skills"
     assert_dir_exists "$TEST_HOME/.gemini/skills"
 
-    # Count skills (minimal pack has 9 skills + custom skills)
     opencode_skills=$(find "$TEST_HOME/.config/opencode/skills" -mindepth 1 -maxdepth 1 -type d | wc -l)
     agy_skills=$(find "$TEST_HOME/.gemini/skills" -mindepth 1 -maxdepth 1 -type d | wc -l)
     echo "OpenCode skills: $opencode_skills, AGY skills: $agy_skills"
@@ -165,12 +155,10 @@ test_config_json_validity() {
     run_install --pack minimal --targets opencode,agy --dry-run >/dev/null 2>&1 || true
     run_install --pack minimal --targets opencode,agy 2>&1 | tail -5
 
-    # Validate all JSON configs
     assert_valid_json "$TEST_HOME/.config/opencode/opencode.json"
     assert_valid_json "$TEST_HOME/.gemini/config/config.json"
     assert_valid_json "$TEST_HOME/.gemini/config/mcp_config.json"
 
-    # Check required fields in opencode.json
     python3 -c "
 import json
 with open('$TEST_HOME/.config/opencode/opencode.json') as f:
@@ -183,7 +171,6 @@ assert 'playwright' in data['mcp']
 print('PASS: opencode.json has required fields')
 "
 
-    # Check required fields in AGY config
     python3 -c "
 import json
 with open('$TEST_HOME/.gemini/config/config.json') as f:
@@ -194,7 +181,6 @@ assert 'url' in data['gateway']
 print('PASS: AGY config.json has required fields')
 "
 
-    # Check MCP config
     python3 -c "
 import json
 with open('$TEST_HOME/.gemini/config/mcp_config.json') as f:
@@ -215,7 +201,6 @@ test_rollback_restoration() {
     mkdir -p "$TEST_HOME/.claude"
     mkdir -p "$TEST_HOME/.codex"
 
-    # Create original files
     echo '{"original": "opencode"}' > "$TEST_HOME/.config/opencode/opencode.json"
     echo '{"original": "agy"}' > "$TEST_HOME/.gemini/config/config.json"
     echo '{"original": "mcp"}' > "$TEST_HOME/.gemini/config/mcp_config.json"
@@ -227,16 +212,14 @@ test_rollback_restoration() {
     echo "# Original bashrc" > "$TEST_HOME/.bashrc"
     echo "# Original zshrc" > "$TEST_HOME/.zshrc"
 
-    # Create skills directories with content
-    mkdir -p "$TEST_HOME/.config/opencode/skills/original-skill"
-    echo "skill" > "$TEST_HOME/.config/opencode/skills/original-skill/SKILL.md"
-    mkdir -p "$TEST_HOME/.gemini/skills/original-skill"
-    echo "skill" > "$TEST_HOME/.gemini/skills/original-skill/SKILL.md"
+    # Create skills directories with content (use a skill name omni-agent will overwrite)
+    mkdir -p "$TEST_HOME/.config/opencode/skills/caveman"
+    echo "original caveman skill" > "$TEST_HOME/.config/opencode/skills/caveman/SKILL.md"
+    mkdir -p "$TEST_HOME/.gemini/skills/caveman"
+    echo "original caveman skill" > "$TEST_HOME/.gemini/skills/caveman/SKILL.md"
 
-    # Run install to create backups
     run_install --pack minimal --targets opencode,agy,claude,codex 2>&1 | tail -5
 
-    # Verify backups were created
     if ls "$TEST_HOME/.config/opencode/opencode.json.bak."* 2>/dev/null; then
         echo "PASS: opencode.json backup created"
     else
@@ -244,24 +227,21 @@ test_rollback_restoration() {
         return 1
     fi
 
-    if ls "$TEST_HOME/.config/opencode/skills.bak."* 2>/dev/null; then
-        echo "PASS: skills directory backup created"
+    if ls "$TEST_HOME/.config/opencode/skills/caveman.bak."* 2>/dev/null; then
+        echo "PASS: skill directory backup created"
     else
-        echo "FAIL: skills directory backup not found"
+        echo "FAIL: skill directory backup not found"
         return 1
     fi
 
-    # Modify files to simulate changes
     echo '{"modified": "opencode"}' > "$TEST_HOME/.config/opencode/opencode.json"
     echo '{"modified": "agy"}' > "$TEST_HOME/.gemini/config/config.json"
-    rm -rf "$TEST_HOME/.config/opencode/skills"
-    mkdir -p "$TEST_HOME/.config/opencode/skills/new-skill"
-    echo "new" > "$TEST_HOME/.config/opencode/skills/new-skill/SKILL.md"
+    rm -rf "$TEST_HOME/.config/opencode/skills/caveman"
+    mkdir -p "$TEST_HOME/.config/opencode/skills/caveman"
+    echo "modified skill" > "$TEST_HOME/.config/opencode/skills/caveman/SKILL.md"
 
-    # Run rollback
     "$ROLLBACK_SCRIPT" 2>&1
 
-    # Verify restoration
     if grep -q "original" "$TEST_HOME/.config/opencode/opencode.json"; then
         echo "PASS: opencode.json restored"
     else
@@ -277,7 +257,7 @@ test_rollback_restoration() {
         return 1
     fi
 
-    if [[ -d "$TEST_HOME/.config/opencode/skills/original-skill" ]]; then
+    if grep -q "original caveman skill" "$TEST_HOME/.config/opencode/skills/caveman/SKILL.md" 2>/dev/null; then
         echo "PASS: skills directory restored"
     else
         echo "FAIL: skills directory not restored"
@@ -291,10 +271,8 @@ test_smoke_test_params() {
     echo ""
     echo "--- Test 5: Model smoke test parameters ---"
 
-    # Test that sync-models.py uses max_tokens >= 32 in payload
     python3 -c "
 import json
-# Simulate the test_combo payload from sync-models.py
 payload = {
     'model': 'auto/llama',
     'messages': [{'role': 'user', 'content': 'Reply with: OK'}],
@@ -304,13 +282,10 @@ assert payload['max_tokens'] >= 32, f'max_tokens {payload[\"max_tokens\"]} < 32'
 print('PASS: Smoke test uses max_tokens >= 32')
 "
 
-    # Test that AGY model entries have maxOutputTokens >= 32
     python3 -c "
-# Simulate AGY model entry creation
 m = {'context_length': 128000, 'max_output_tokens': 16384}
 ctx = int(m.get('context_length') or 128000)
 out = min(int(m.get('max_output_tokens') or 16384), ctx)
-# The smoke test requires at least 32 output tokens
 assert out >= 32, f'maxOutputTokens {out} < 32'
 print('PASS: AGY maxOutputTokens >= 32')
 "
@@ -321,7 +296,6 @@ test_pack_validation() {
     echo ""
     echo "--- Test 6: Pack validation ---"
 
-    # Test invalid pack
     output=$(run_install --pack invalidpack --targets opencode 2>&1 || true)
     if echo "$output" | grep -q "Invalid pack"; then
         echo "PASS: Invalid pack rejected"
@@ -331,7 +305,6 @@ test_pack_validation() {
         return 1
     fi
 
-    # Test valid packs
     for pack in minimal builder creator all top80; do
         output=$(run_install_dry_run --pack "$pack" --targets opencode 2>&1)
         if echo "$output" | grep -q "Dry run complete"; then
@@ -349,7 +322,6 @@ test_target_detection() {
     echo ""
     echo "--- Test 7: Target detection ---"
 
-    # Test explicit targets
     output=$(run_install_dry_run --pack minimal --targets opencode,agy 2>&1)
     if echo "$output" | grep -q "opencode" && echo "$output" | grep -q "agy"; then
         echo "PASS: Explicit targets detected"
@@ -359,10 +331,17 @@ test_target_detection() {
         return 1
     fi
 
-    # Test auto detection (no targets exist)
     rm -rf "$TEST_HOME/.config/opencode" "$TEST_HOME/.gemini"
     output=$(run_install_dry_run --pack minimal 2>&1)
-    if echo "$output" | grep -q "No target agent directories detected"; then
+    if command -v opencode >/dev/null 2>&1 || command -v agy >/dev/null 2>&1 || command -v claude >/dev/null 2>&1 || command -v codex >/dev/null 2>&1; then
+        if echo "$output" | grep -q "Targets:"; then
+            echo "PASS: Auto detection found installed CLIs"
+        else
+            echo "FAIL: Auto detection missed installed CLIs"
+            echo "$output"
+            return 1
+        fi
+    elif echo "$output" | grep -q "No target agent directories detected"; then
         echo "PASS: Auto detection reports no targets"
     else
         echo "FAIL: Auto detection failed"
@@ -371,7 +350,6 @@ test_target_detection() {
     fi
 }
 
-# Run all tests
 main() {
     local failed=0
 

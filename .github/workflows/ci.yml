@@ -1,0 +1,98 @@
+name: omni-agent CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  ci:
+    name: Lint, validate & test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate shell scripts
+        run: |
+          set -e
+          if [ -d omni-agent ]; then cd omni-agent; fi
+          for f in install.sh scripts/*.sh tests/*.sh; do
+            bash -n "$f"
+          done
+          echo "Shell syntax OK"
+
+      - name: Validate Python syntax
+        run: |
+          set -e
+          if [ -d omni-agent ]; then cd omni-agent; fi
+          python -m py_compile scripts/*.py omni-slash-commands.py tests/*.py
+          echo "Python syntax OK"
+
+      - name: Validate JSON and manifest integrity
+        run: |
+          set -e
+          if [ -d omni-agent ]; then cd omni-agent; fi
+          python - <<'PY'
+          import json, re
+          from pathlib import Path
+
+          for f in ["skills-manifest.json", "configs/agy.template.json", "configs/opencode.template.json"]:
+              json.loads(Path(f).read_text(encoding="utf-8"))
+              print(f"JSON OK: {f}")
+
+          m = json.loads(Path("skills-manifest.json").read_text(encoding="utf-8"))
+          custom = {p.name for p in Path("custom-skills").iterdir() if p.is_dir()}
+          upstream = {s["id"] for s in m["skills"]}
+          declared = set(m.get("custom_skills", []))
+          assert declared == custom, f"custom_skills mismatch: {sorted(declared ^ custom)}"
+          assert len(custom) + len(upstream) == 100, f"expected 100 skills, got {len(custom)}+{len(upstream)}"
+          for pack, ids in m["packs"].items():
+              missing = [i for i in ids if i not in custom and i not in upstream]
+              assert not missing, f"pack {pack} has unresolved skills: {missing}"
+              print(f"Pack {pack}: {len(ids)} skills OK")
+
+          for d in sorted(custom):
+              text = (Path("custom-skills") / d / "SKILL.md").read_text(encoding="utf-8", errors="ignore")
+              if text.startswith("---"):
+                  head = text.split("---", 2)[1]
+                  assert re.search(r"^name:\s*\S+", head, re.M) and re.search(r"^description:\s*\S+", head, re.M), f"{d}: missing name/description"
+              else:
+                  assert text.lstrip().startswith("# "), f"{d}: missing frontmatter or title"
+          print(f"Skill metadata OK ({len(custom)} custom skills)")
+          PY
+
+      - name: Run unit tests
+        run: |
+          set -e
+          if [ -d omni-agent ]; then cd omni-agent; fi
+          python -m pip install --quiet pytest
+          python -m pytest tests -q
+
+      - name: Run installer integration tests
+        run: |
+          set -e
+          if [ -d omni-agent ]; then cd omni-agent; fi
+          bash tests/test_install.sh
+
+      - name: Dry-run every pack
+        run: |
+          set -e
+          if [ -d omni-agent ]; then cd omni-agent; fi
+          mkdir -p "$HOME/.config/opencode"
+          for pack in minimal builder creator all top80 token-optimized precision swarm-ready learning vibecoder; do
+            ./install.sh --pack "$pack" --targets opencode --dry-run > /tmp/dry-$pack.log
+            grep -q "Dry run complete" /tmp/dry-$pack.log
+            echo "Dry-run OK: $pack"
+          done
+
+      - name: Run doctor
+        run: |
+          if [ -d omni-agent ]; then cd omni-agent; fi
+          ./scripts/doctor.sh
