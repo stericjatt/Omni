@@ -11,6 +11,8 @@ DRY_RUN=0
 USE_OMNIROUTE=1
 SWARM=0
 DASHBOARD=0
+TEAM_CONFIG=0
+DESKTOP_DASHBOARD=0
 PARALLEL_CLONES=8
 CACHE_DIR="${OMNI_AGENT_CACHE:-$HOME/.cache/omni-agent}"
 NO_CACHE=0
@@ -19,16 +21,27 @@ API_KEY="${OMNIROUTE_API_KEY:-sk_omniroute}"
 
 usage() {
   cat << 'HELP'
-Usage: ./install.sh [--pack top80|minimal|builder|creator|all|token-optimized|precision|swarm-ready|learning] [--targets auto|opencode,agy,claude,codex] [--no-omniroute] [--dry-run] [--swarm] [--dashboard] [--parallel N] [--cache-dir DIR] [--no-cache]
+Usage: ./install.sh [--pack top80|vibecoder|minimal|builder|creator|all|token-optimized|precision|swarm-ready|learning] 
+                    [--targets auto|opencode,agy,claude,codex] [--no-omniroute] [--dry-run] [--swarm] [--dashboard]
+                    [--team-config] [--desktop-dashboard] [--parallel N] [--cache-dir DIR] [--no-cache]
 
 Fully automated setup: installs curated GitHub skills, custom MIT skills,
 shared Frontier Execution Loop AGENTS.md, OmniRoute + OpenRouter :free models,
 Playwright MCP, live model sync with cross-CLI model translation, and runs doctor verification.
 
 Options:
-  --parallel N       Max parallel git clones (default: 8)
-  --cache-dir DIR    Cache directory for cloned repos (default: ~/.cache/omni-agent)
-  --no-cache         Disable cache, always fresh clone
+  --pack              Skill pack to install (default: top80)
+  --targets           Target agents (default: auto)
+  --no-omniroute      Disable OmniRoute gateway
+  --dry-run           Preview changes without applying
+  --swarm             Install swarm orchestrator
+  --dashboard         Install terminal dashboard
+  --team-config       Enable team config synchronization (Plexus-style)
+  --desktop-dashboard Enable desktop dashboard integration
+  --parallel N        Max parallel git clones (default: 8)
+  --cache-dir DIR     Cache directory for cloned repos (default: ~/.cache/omni-agent)
+  --no-cache          Disable cache, always fresh clone
+  --help, -h          Show this help
 HELP
 }
 
@@ -40,6 +53,8 @@ while [[ $# -gt 0 ]]; do
     --dry-run) DRY_RUN=1; shift ;;
     --swarm) SWARM=1; shift ;;
     --dashboard) DASHBOARD=1; shift ;;
+    --team-config) TEAM_CONFIG=1; shift ;;
+    --desktop-dashboard) DESKTOP_DASHBOARD=1; shift ;;
     --parallel) PARALLEL_CLONES="$2"; shift 2 ;;
     --cache-dir) CACHE_DIR="$2"; shift 2 ;;
     --no-cache) NO_CACHE=1; CACHE_DIR=""; shift ;;
@@ -54,7 +69,7 @@ timer_elapsed() { echo "$(echo "$(date +%s.%N) - $1" | bc -l 2>/dev/null || echo
 format_time() { printf "%.2fs" "$1"; }
 
 START_TOTAL=$(timer_start)
-echo "omni-agent installer | pack=$PACK | targets=$TARGETS | omniroute=$USE_OMNIROUTE | swarm=$SWARM | dashboard=$DASHBOARD | dry_run=$DRY_RUN | parallel=$PARALLEL_CLONES"
+echo "omni-agent installer | pack=$PACK | targets=$TARGETS | omniroute=$USE_OMNIROUTE | swarm=$SWARM | dashboard=$DASHBOARD | team-config=$TEAM_CONFIG | desktop-dashboard=$DESKTOP_DASHBOARD | dry_run=$DRY_RUN | parallel=$PARALLEL_CLONES"
 echo "Platform: $PLATFORM_OS ($PLATFORM_ARCH)"
 
 PYTHON_CMD="$(get_python_cmd)"
@@ -63,7 +78,7 @@ export PYTHON_CMD
 # Pass monotonic start time to Python
 PY_START=$(python3 -c "import time; print(time.perf_counter())")
 
-"$PYTHON_CMD" - "$SCRIPT_DIR" "$PACK" "$TARGETS" "$DRY_RUN" "$USE_OMNIROUTE" "$SWARM" "$DASHBOARD" "$PARALLEL_CLONES" "$CACHE_DIR" "$NO_CACHE" "$PY_START" "$BASE_URL" "$API_KEY" << 'PYEOF'
+"$PYTHON_CMD" - "$SCRIPT_DIR" "$PACK" "$TARGETS" "$DRY_RUN" "$USE_OMNIROUTE" "$SWARM" "$DASHBOARD" "$TEAM_CONFIG" "$DESKTOP_DASHBOARD" "$PARALLEL_CLONES" "$CACHE_DIR" "$NO_CACHE" "$PY_START" "$BASE_URL" "$API_KEY" << 'PYEOF'
 import json
 import os
 import shutil
@@ -83,12 +98,14 @@ dry_run = sys.argv[4] == "1"
 use_omniroute = sys.argv[5] == "1"
 swarm = sys.argv[6] == "1"
 dashboard = sys.argv[7] == "1"
-parallel_clones = int(sys.argv[8])
-cache_dir = sys.argv[9]
-no_cache = sys.argv[10] == "1"
-start_total = float(sys.argv[11])
-BASE_URL = sys.argv[12]
-API_KEY = sys.argv[13]
+team_config = sys.argv[8] == "1"
+desktop_dashboard = sys.argv[9] == "1"
+parallel_clones = int(sys.argv[10])
+cache_dir = sys.argv[11]
+no_cache = sys.argv[12] == "1"
+start_total = float(sys.argv[13])
+BASE_URL = sys.argv[14]
+API_KEY = sys.argv[15]
 
 manifest = json.loads((repo_dir / "skills-manifest.json").read_text(encoding="utf-8"))
 if pack not in manifest["packs"]:
@@ -98,7 +115,6 @@ selected_ids = set(manifest["packs"][pack])
 
 # Cross-platform home and config detection
 def get_home_dir():
-    # Use HOME env var first (for testing), then platform default
     home_env = os.environ.get("HOME")
     if home_env:
         return Path(home_env)
@@ -154,12 +170,21 @@ def backup(path: Path):
 stage_timers = {}
 def stage_start(name):
     stage_timers[name] = time.perf_counter()
-    print(f"[{name}] Starting...")
+    print(f"\033[0;36m[{name}]\033[0m Starting...")
 
 def stage_end(name):
     if name in stage_timers:
         elapsed = time.perf_counter() - stage_timers[name]
-        print(f"[{name}] Completed in {elapsed:.2f}s")
+        print(f"\033[0;32m[{name}]\033[0m Completed in {elapsed:.2f}s")
+
+def print_progress(name, current, total, bar_length=20):
+    if total <= 0:
+        return
+    filled = int(bar_length * current / total)
+    bar = "[" + "#" * filled + "-" * (bar_length - filled) + "]"
+    print(f"\033[0;36m[{name}]\033[0m {bar} {current}/{total}", end="\r")
+    if current == total:
+        print()
 
 # 1. Detect targets with cross-platform paths
 mapping = {
@@ -215,12 +240,27 @@ if dashboard:
     print(f"[dashboard] Installed terminal_dashboard.py to {len(target_dirs)} target(s)")
     stage_end("terminal_dashboard")
 
-def backup(path: Path):
-    if path.exists():
-        if path.is_dir():
-            shutil.move(str(path), f"{path}.bak.{ts}")
-        else:
-            shutil.copy2(path, f"{path}.bak.{ts}")
+if team_config:
+    stage_start("team_config")
+    for label, sdir in target_dirs.items():
+        sdir.mkdir(parents=True, exist_ok=True)
+        dst = sdir / "team-config-sync"
+        if dst.exists():
+            backup(dst)
+        shutil.copytree(repo_dir / "custom-skills" / "team-config-sync", dst)
+    print(f"[team-config] Installed team-config-sync to {len(target_dirs)} target(s)")
+    stage_end("team_config")
+
+if desktop_dashboard:
+    stage_start("desktop_dashboard")
+    for label, sdir in target_dirs.items():
+        sdir.mkdir(parents=True, exist_ok=True)
+        dst = sdir / "desktop-dashboard"
+        if dst.exists():
+            backup(dst)
+        shutil.copytree(repo_dir / "custom-skills" / "desktop-dashboard", dst)
+    print(f"[desktop-dashboard] Installed desktop-dashboard to {len(target_dirs)} target(s)")
+    stage_end("desktop_dashboard")
 
 def omniroute_live(url="http://127.0.0.1:20128/v1/models"):
     try:
@@ -380,14 +420,12 @@ cloned = {}
 upstream_installed = 0
 upstream_cap = manifest.get("top80_max_upstream_skills") if pack == "top80" else None
 
-# Prepare cache directory
 if cache_dir and not no_cache:
     cache_path = Path(cache_dir)
     cache_path.mkdir(parents=True, exist_ok=True)
 else:
     cache_path = None
 
-# Get unique repos to clone
 repos_to_clone = []
 for entry in manifest["skills"]:
     if entry["id"] not in selected_ids:
@@ -397,54 +435,43 @@ for entry in manifest["skills"]:
         repos_to_clone.append((url, entry))
 
 def clone_repo(url, entry, dest_repo):
+    """Return the path of a ready repo clone, or None on failure. Reads cached repos in place (no full copy)."""
     if cache_path and not no_cache:
-        # Use cached repo if available
         cache_repo_name = url.replace("https://", "").replace("/", "_").replace(".git", "")
         cached_repo = cache_path / cache_repo_name
         if cached_repo.exists():
-            # Update existing cache
             print(f"Updating cached repo: {url}")
-            res = subprocess.run(["git", "-C", str(cached_repo), "pull", "--depth", "1"], capture_output=True, text=True, timeout=60)
-            if res.returncode == 0:
-                # Copy from cache to temp
-                shutil.copytree(cached_repo, dest_repo, ignore=shutil.ignore_patterns(".git"))
-                return True
-        # Fresh clone into cache
+            subprocess.run(["git", "-C", str(cached_repo), "pull", "--depth", "1", "--quiet"], capture_output=True, text=True, timeout=60)
+            return str(cached_repo)
         print(f"Cloning {url} (cached)...")
-        res = subprocess.run(["git", "clone", "--depth", "1", url, str(cached_repo)], capture_output=True, text=True, timeout=120)
+        res = subprocess.run(["git", "clone", "--depth", "1", "--quiet", url, str(cached_repo)], capture_output=True, text=True, timeout=120)
         if res.returncode == 0:
-            shutil.copytree(cached_repo, dest_repo, ignore=shutil.ignore_patterns(".git"))
-            return True
-        else:
-            print(f"  [SKIP] Failed to clone {url}: {res.stderr.strip()[:120]}")
-            return False
+            return str(cached_repo)
+        print(f"  [SKIP] Failed to clone {url}: {res.stderr.strip()[:120]}")
+        return None
     else:
-        # Direct clone without cache
         print(f"Cloning {url} ...")
-        res = subprocess.run(["git", "clone", "--depth", "1", url, str(dest_repo)], capture_output=True, text=True, timeout=120)
+        res = subprocess.run(["git", "clone", "--depth", "1", "--quiet", url, str(dest_repo)], capture_output=True, text=True, timeout=120)
         if res.returncode == 0:
-            return True
-        else:
-            print(f"  [SKIP] Failed to clone {url}: {res.stderr.strip()[:120]}")
-            return False
+            return str(dest_repo)
+        print(f"  [SKIP] Failed to clone {url}: {res.stderr.strip()[:120]}")
+        return None
 
 with tempfile.TemporaryDirectory(prefix="omni-agent-") as tmp:
     tmp_path = Path(tmp)
-    
-    # Clone repos in parallel
     clone_futures = {}
     with ThreadPoolExecutor(max_workers=parallel_clones) as executor:
         for url, entry in repos_to_clone:
             dest_repo = tmp_path / f"repo_{len(clone_futures)}"
             future = executor.submit(clone_repo, url, entry, dest_repo)
             clone_futures[future] = (url, entry, dest_repo)
-        
         for future in as_completed(clone_futures):
             url, entry, dest_repo = clone_futures[future]
-            success = future.result()
-            cloned[url] = dest_repo if success else None
+            repo_path = future.result()
+            cloned[url] = Path(repo_path) if repo_path else None
 
-    # Process each skill entry
+    total_skills = sum(1 for e in manifest["skills"] if e["id"] in selected_ids)
+    current_skill = 0
     for entry in manifest["skills"]:
         if entry["id"] not in selected_ids:
             continue
@@ -464,7 +491,6 @@ with tempfile.TemporaryDirectory(prefix="omni-agent-") as tmp:
         else:
             p = src_root / mode
             src_dirs = [(p, entry["name"])] if (p / "SKILL.md").is_file() else []
-
         for src_d, out_name in src_dirs:
             if upstream_cap is not None and upstream_installed >= upstream_cap:
                 break
@@ -479,7 +505,9 @@ with tempfile.TemporaryDirectory(prefix="omni-agent-") as tmp:
                     shutil.move(str(dst), f"{dst}.bak.{ts}")
                 shutil.copytree(actual_src, dst, ignore=shutil.ignore_patterns(".git"))
             upstream_installed += 1
-        print(f"  [OK] {entry['id']} ({len(src_dirs)} skill folder(s))")
+            current_skill += 1
+            print_progress("git_clones", current_skill, total_skills)
+            print(f"  [OK] {entry['id']} ({len(src_dirs)} skill folder(s))")
 
 print(f"Installed {len(list((target_dirs[list(target_dirs)[0]]).iterdir()))} total skills in target dir")
 print(f"Upstream skills installed: {upstream_installed}")
@@ -489,11 +517,8 @@ stage_end("git_clones")
 
 # 7. Auto-sync live models with cross-CLI translation if OmniRoute is reachable
 if use_omniroute and omniroute_live():
-    # Use model_translator for cross-CLI translation
     subprocess.run([sys.executable, str(repo_dir / "scripts/model_translator.py"), "--base-url", BASE_URL, "--api-key", API_KEY], check=False)
-    # Legacy sync for backward compat
     subprocess.run([sys.executable, str(repo_dir / "scripts/sync-models.py")], check=False)
-
 
 # 8. Auto-run doctor verification
 subprocess.run([str(repo_dir / "scripts/doctor.sh")], check=False)
