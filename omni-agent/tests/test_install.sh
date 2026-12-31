@@ -1,15 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Integration tests for install.sh
-# Tests full install flow, dry-run mode, rollback restoration, config JSON validity
-
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(dirname "$SCRIPT_DIR")"
 INSTALL_SCRIPT="$REPO_DIR/install.sh"
 ROLLBACK_SCRIPT="$REPO_DIR/scripts/rollback.sh"
 
-# Test setup
 TEST_HOME=$(mktemp -d -t omni-agent-test-XXXXXX)
 export HOME="$TEST_HOME"
 
@@ -22,17 +18,14 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# Helper: run install script with args
 run_install() {
-    "$INSTALL_SCRIPT" "$@" 2>&1
+    bash "$INSTALL_SCRIPT" "$@" 2>&1
 }
 
-# Helper: run install script in dry-run mode
 run_install_dry_run() {
-    "$INSTALL_SCRIPT" --dry-run "$@" 2>&1
+    bash "$INSTALL_SCRIPT" --dry-run "$@" 2>&1
 }
 
-# Helper: check file exists
 assert_file_exists() {
     local file="$1"
     if [[ ! -f "$file" ]]; then
@@ -42,7 +35,6 @@ assert_file_exists() {
     echo "PASS: File exists: $file"
 }
 
-# Helper: check directory exists
 assert_dir_exists() {
     local dir="$1"
     if [[ ! -d "$dir" ]]; then
@@ -52,7 +44,6 @@ assert_dir_exists() {
     echo "PASS: Directory exists: $dir"
 }
 
-# Helper: validate JSON file
 assert_valid_json() {
     local file="$1"
     if ! python3 -c "import json; json.load(open('$file'))" 2>/dev/null; then
@@ -62,7 +53,6 @@ assert_valid_json() {
     echo "PASS: Valid JSON: $file"
 }
 
-# Helper: check file contains string
 assert_file_contains() {
     local file="$1"
     local pattern="$2"
@@ -73,26 +63,22 @@ assert_file_contains() {
     echo "PASS: File contains '$pattern': $file"
 }
 
-# Test 1: Dry-run mode (no files written)
 test_dry_run() {
     echo ""
     echo "--- Test 1: Dry-run mode ---"
     output=$(run_install_dry_run --pack minimal 2>&1)
     echo "$output"
-
     if echo "$output" | grep -q "Dry run complete — no files written"; then
         echo "PASS: Dry-run message found"
     else
         echo "FAIL: Dry-run message not found"
         return 1
     fi
-
     if [[ -f "$TEST_HOME/.config/opencode/opencode.json" ]]; then
         echo "FAIL: opencode.json created during dry-run"
         return 1
     fi
     echo "PASS: No config files created during dry-run"
-
     if [[ -d "$TEST_HOME/.config/opencode/skills" ]]; then
         echo "FAIL: skills directory created during dry-run"
         return 1
@@ -100,39 +86,29 @@ test_dry_run() {
     echo "PASS: No skills directories created during dry-run"
 }
 
-# Test 2: Full install flow (minimal pack)
 test_full_install_minimal() {
     echo ""
     echo "--- Test 2: Full install (minimal pack) ---"
-
     mkdir -p "$TEST_HOME/.config/opencode"
     mkdir -p "$TEST_HOME/.gemini"
-
     output=$(run_install --pack minimal --targets opencode,agy 2>&1)
     echo "$output"
-
     assert_file_exists "$TEST_HOME/.config/opencode/opencode.json"
     assert_valid_json "$TEST_HOME/.config/opencode/opencode.json"
     assert_file_contains "$TEST_HOME/.config/opencode/opencode.json" "omniroute"
     assert_file_contains "$TEST_HOME/.config/opencode/opencode.json" "playwright"
-
     assert_file_exists "$TEST_HOME/.gemini/config/config.json"
     assert_valid_json "$TEST_HOME/.gemini/config/config.json"
     assert_file_contains "$TEST_HOME/.gemini/config/config.json" "gateway"
-
     assert_file_exists "$TEST_HOME/.gemini/config/mcp_config.json"
     assert_valid_json "$TEST_HOME/.gemini/config/mcp_config.json"
     assert_file_contains "$TEST_HOME/.gemini/config/mcp_config.json" "playwright"
-
     assert_file_exists "$TEST_HOME/.config/opencode/AGENTS.md"
     assert_file_contains "$TEST_HOME/.config/opencode/AGENTS.md" "Frontier Execution Loop"
-
     assert_file_exists "$TEST_HOME/.gemini/config/AGENTS.md"
     assert_file_contains "$TEST_HOME/.gemini/config/AGENTS.md" "Frontier Execution Loop"
-
     assert_dir_exists "$TEST_HOME/.config/opencode/skills"
     assert_dir_exists "$TEST_HOME/.gemini/skills"
-
     opencode_skills=$(find "$TEST_HOME/.config/opencode/skills" -mindepth 1 -maxdepth 1 -type d | wc -l)
     agy_skills=$(find "$TEST_HOME/.gemini/skills" -mindepth 1 -maxdepth 1 -type d | wc -l)
     echo "OpenCode skills: $opencode_skills, AGY skills: $agy_skills"
@@ -144,21 +120,16 @@ test_full_install_minimal() {
     fi
 }
 
-# Test 3: Config JSON validity
 test_config_json_validity() {
     echo ""
     echo "--- Test 3: Config JSON validity ---"
-
     mkdir -p "$TEST_HOME/.config/opencode"
     mkdir -p "$TEST_HOME/.gemini/config"
-
     run_install --pack minimal --targets opencode,agy --dry-run >/dev/null 2>&1 || true
     run_install --pack minimal --targets opencode,agy 2>&1 | tail -5
-
     assert_valid_json "$TEST_HOME/.config/opencode/opencode.json"
     assert_valid_json "$TEST_HOME/.gemini/config/config.json"
     assert_valid_json "$TEST_HOME/.gemini/config/mcp_config.json"
-
     python3 -c "
 import json
 with open('$TEST_HOME/.config/opencode/opencode.json') as f:
@@ -170,7 +141,6 @@ assert 'mcp' in data
 assert 'playwright' in data['mcp']
 print('PASS: opencode.json has required fields')
 "
-
     python3 -c "
 import json
 with open('$TEST_HOME/.gemini/config/config.json') as f:
@@ -180,7 +150,6 @@ assert data['gateway']['enabled'] == True
 assert 'url' in data['gateway']
 print('PASS: AGY config.json has required fields')
 "
-
     python3 -c "
 import json
 with open('$TEST_HOME/.gemini/config/mcp_config.json') as f:
@@ -191,16 +160,13 @@ print('PASS: MCP config has required fields')
 "
 }
 
-# Test 4: Rollback restoration
 test_rollback_restoration() {
     echo ""
     echo "--- Test 4: Rollback restoration ---"
-
     mkdir -p "$TEST_HOME/.config/opencode"
     mkdir -p "$TEST_HOME/.gemini/config"
     mkdir -p "$TEST_HOME/.claude"
     mkdir -p "$TEST_HOME/.codex"
-
     echo '{"original": "opencode"}' > "$TEST_HOME/.config/opencode/opencode.json"
     echo '{"original": "agy"}' > "$TEST_HOME/.gemini/config/config.json"
     echo '{"original": "mcp"}' > "$TEST_HOME/.gemini/config/mcp_config.json"
@@ -211,37 +177,29 @@ test_rollback_restoration() {
     echo "# Original AGENTS" > "$TEST_HOME/.codex/AGENTS.md"
     echo "# Original bashrc" > "$TEST_HOME/.bashrc"
     echo "# Original zshrc" > "$TEST_HOME/.zshrc"
-
-    # Create skills directories with content (use a skill name omni-agent will overwrite)
     mkdir -p "$TEST_HOME/.config/opencode/skills/caveman"
     echo "original caveman skill" > "$TEST_HOME/.config/opencode/skills/caveman/SKILL.md"
     mkdir -p "$TEST_HOME/.gemini/skills/caveman"
     echo "original caveman skill" > "$TEST_HOME/.gemini/skills/caveman/SKILL.md"
-
     run_install --pack minimal --targets opencode,agy,claude,codex 2>&1 | tail -5
-
     if ls "$TEST_HOME/.config/opencode/opencode.json.bak."* 2>/dev/null; then
         echo "PASS: opencode.json backup created"
     else
         echo "FAIL: opencode.json backup not found"
         return 1
     fi
-
     if ls "$TEST_HOME/.config/opencode/skills/caveman.bak."* 2>/dev/null; then
         echo "PASS: skill directory backup created"
     else
         echo "FAIL: skill directory backup not found"
         return 1
     fi
-
     echo '{"modified": "opencode"}' > "$TEST_HOME/.config/opencode/opencode.json"
     echo '{"modified": "agy"}' > "$TEST_HOME/.gemini/config/config.json"
     rm -rf "$TEST_HOME/.config/opencode/skills/caveman"
     mkdir -p "$TEST_HOME/.config/opencode/skills/caveman"
     echo "modified skill" > "$TEST_HOME/.config/opencode/skills/caveman/SKILL.md"
-
-    "$ROLLBACK_SCRIPT" 2>&1
-
+    bash "$ROLLBACK_SCRIPT" 2>&1
     if grep -q "original" "$TEST_HOME/.config/opencode/opencode.json"; then
         echo "PASS: opencode.json restored"
     else
@@ -249,14 +207,12 @@ test_rollback_restoration() {
         cat "$TEST_HOME/.config/opencode/opencode.json"
         return 1
     fi
-
     if grep -q "original" "$TEST_HOME/.gemini/config/config.json"; then
         echo "PASS: AGY config.json restored"
     else
         echo "FAIL: AGY config.json not restored"
         return 1
     fi
-
     if grep -q "original caveman skill" "$TEST_HOME/.config/opencode/skills/caveman/SKILL.md" 2>/dev/null; then
         echo "PASS: skills directory restored"
     else
@@ -266,11 +222,9 @@ test_rollback_restoration() {
     fi
 }
 
-# Test 5: Model smoke test parameters (max_tokens >= 32)
 test_smoke_test_params() {
     echo ""
     echo "--- Test 5: Model smoke test parameters ---"
-
     python3 -c "
 import json
 payload = {
@@ -281,7 +235,6 @@ payload = {
 assert payload['max_tokens'] >= 32, f'max_tokens {payload[\"max_tokens\"]} < 32'
 print('PASS: Smoke test uses max_tokens >= 32')
 "
-
     python3 -c "
 m = {'context_length': 128000, 'max_output_tokens': 16384}
 ctx = int(m.get('context_length') or 128000)
@@ -291,11 +244,9 @@ print('PASS: AGY maxOutputTokens >= 32')
 "
 }
 
-# Test 6: Pack validation
 test_pack_validation() {
     echo ""
     echo "--- Test 6: Pack validation ---"
-
     output=$(run_install --pack invalidpack --targets opencode 2>&1 || true)
     if echo "$output" | grep -q "Invalid pack"; then
         echo "PASS: Invalid pack rejected"
@@ -304,7 +255,6 @@ test_pack_validation() {
         echo "$output"
         return 1
     fi
-
     for pack in minimal builder creator all top80; do
         output=$(run_install_dry_run --pack "$pack" --targets opencode 2>&1)
         if echo "$output" | grep -q "Dry run complete"; then
@@ -317,11 +267,9 @@ test_pack_validation() {
     done
 }
 
-# Test 7: Target detection
 test_target_detection() {
     echo ""
     echo "--- Test 7: Target detection ---"
-
     output=$(run_install_dry_run --pack minimal --targets opencode,agy 2>&1)
     if echo "$output" | grep -q "opencode" && echo "$output" | grep -q "agy"; then
         echo "PASS: Explicit targets detected"
@@ -330,7 +278,6 @@ test_target_detection() {
         echo "$output"
         return 1
     fi
-
     rm -rf "$TEST_HOME/.config/opencode" "$TEST_HOME/.gemini"
     output=$(run_install_dry_run --pack minimal 2>&1)
     if command -v opencode >/dev/null 2>&1 || command -v agy >/dev/null 2>&1 || command -v claude >/dev/null 2>&1 || command -v codex >/dev/null 2>&1; then
@@ -352,7 +299,6 @@ test_target_detection() {
 
 main() {
     local failed=0
-
     test_dry_run || failed=1
     test_full_install_minimal || failed=1
     test_config_json_validity || failed=1
@@ -360,7 +306,6 @@ main() {
     test_smoke_test_params || failed=1
     test_pack_validation || failed=1
     test_target_detection || failed=1
-
     echo ""
     echo "=== Test Summary ==="
     if [[ $failed -eq 0 ]]; then
