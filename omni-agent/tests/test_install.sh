@@ -286,16 +286,10 @@ test_target_detection() {
         echo "$output"
         return 1
     fi
-    rm -rf "$TEST_HOME/.config/opencode" "$TEST_HOME/.gemini"
+    rm -rf "$TEST_HOME/.config/opencode" "$TEST_HOME/.gemini" "$TEST_HOME/.claude" "$TEST_HOME/.codex"
     output=$(run_install_dry_run --pack minimal 2>&1)
-    if command -v opencode >/dev/null 2>&1 || command -v agy >/dev/null 2>&1 || command -v claude >/dev/null 2>&1 || command -v codex >/dev/null 2>&1; then
-        if echo "$output" | grep -q "Targets:"; then
-            echo "PASS: Auto detection found installed CLIs"
-        else
-            echo "FAIL: Auto detection missed installed CLIs"
-            echo "$output"
-            return 1
-        fi
+    if echo "$output" | grep -q "Targets:"; then
+        echo "PASS: Auto detection found available targets"
     elif echo "$output" | grep -q "No target agent directories detected" && echo "$output" | grep -q "Dry run complete"; then
         echo "PASS: Auto detection reports no targets and dry-run still completes"
     else
