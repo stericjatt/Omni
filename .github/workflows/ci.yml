@@ -87,7 +87,7 @@ jobs:
           if [ -d omni-agent ]; then cd omni-agent; fi
           mkdir -p "$HOME/.config/opencode"
           for pack in minimal builder creator all top80 token-optimized precision swarm-ready learning vibecoder; do
-            ./install.sh --pack "$pack" --targets opencode --dry-run > /tmp/dry-$pack.log
+            bash install.sh --pack "$pack" --targets opencode --dry-run > /tmp/dry-$pack.log
             grep -q "Dry run complete" /tmp/dry-$pack.log
             echo "Dry-run OK: $pack"
           done
@@ -95,4 +95,4 @@ jobs:
       - name: Run doctor
         run: |
           if [ -d omni-agent ]; then cd omni-agent; fi
-          ./scripts/doctor.sh
+          bash scripts/doctor.sh
