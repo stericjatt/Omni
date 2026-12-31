@@ -53,7 +53,7 @@ while [[ $# -gt 0 ]]; do
     --no-omniroute) USE_OMNIROUTE=0; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     --swarm) SWARM=1; shift ;;
-    --dashboard) DASHBOARD=1; shift ;
+    --dashboard) DASHBOARD=1; shift ;;
     --team-config) TEAM_CONFIG=1; shift ;;
     --desktop-dashboard) DESKTOP_DASHBOARD=1; shift ;;
     --parallel) PARALLEL_CLONES="$2"; shift 2 ;;
