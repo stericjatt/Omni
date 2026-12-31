@@ -124,14 +124,17 @@ if use_omniroute:
         print("[omniroute] Already live on http://127.0.0.1:20128")
 
 # 3. Export OMNIROUTE_API_KEY placeholder cleanly to shell profile if unset
+rc_modified = []
 for rc_name in (".bashrc", ".zshrc"):
     rc = home / rc_name
     if rc.exists():
         content = rc.read_text(encoding="utf-8", errors="ignore")
         if "OMNIROUTE_API_KEY" not in content:
+            backup(rc)
             with rc.open("a", encoding="utf-8") as f:
                 f.write('\n# Added by omni-agent\nexport OMNIROUTE_API_KEY="${OMNIROUTE_API_KEY:-sk_omniroute}"\n')
             print(f"[env] Added OMNIROUTE_API_KEY default to {rc}")
+            rc_modified.append(str(rc))
 
 # 4. Non-destructively merge OmniRoute, OpenRouter :free & Playwright MCP into configs
 tpl_oc = json.loads((repo_dir / "configs/opencode.template.json").read_text(encoding="utf-8"))
@@ -139,7 +142,10 @@ if "opencode" in target_dirs:
     oc_path = home / ".config/opencode/opencode.json"
     oc_path.parent.mkdir(parents=True, exist_ok=True)
     backup(oc_path)
-    oc = json.loads(oc_path.read_text(encoding="utf-8")) if oc_path.exists() else {}
+    try:
+        oc = json.loads(oc_path.read_text(encoding="utf-8")) if oc_path.exists() else {}
+    except Exception:
+        oc = {}
     oc.setdefault("$schema", tpl_oc["$schema"])
     oc.setdefault("provider", {})
     for pname, pval in tpl_oc["provider"].items():
@@ -159,14 +165,18 @@ if "agy" in target_dirs:
     agy_cfg_path = home / ".gemini/config/config.json"
     agy_cfg_path.parent.mkdir(parents=True, exist_ok=True)
     backup(agy_cfg_path)
-    agy_cfg = json.loads(agy_cfg_path.read_text(encoding="utf-8")) if agy_cfg_path.exists() else {}
+    try:
+        agy_cfg = json.loads(agy_cfg_path.read_text(encoding="utf-8")) if agy_cfg_path.exists() else {}
+    except Exception:
+        agy_cfg = {}
     if use_omniroute:
-        agy_cfg["gateway"] = {
+        agy_cfg.setdefault("gateway", {})
+        agy_cfg["gateway"].update({
             "enabled": True,
             "url": "http://127.0.0.1:20128",
             "apiKey": os.environ.get("OMNIROUTE_API_KEY", "sk_omniroute"),
             "wireProtocol": "openai",
-        }
+        })
     agy_cfg_path.write_text(json.dumps(agy_cfg, indent=2) + "\n", encoding="utf-8")
 
     agy_mcp_path = home / ".gemini/config/mcp_config.json"
@@ -183,7 +193,10 @@ if "claude" in target_dirs:
         claude_settings_path = home / ".claude/settings.json"
         claude_settings_path.parent.mkdir(parents=True, exist_ok=True)
         backup(claude_settings_path)
-        claude_cfg = json.loads(claude_settings_path.read_text(encoding="utf-8")) if claude_settings_path.exists() else {}
+        try:
+            claude_cfg = json.loads(claude_settings_path.read_text(encoding="utf-8")) if claude_settings_path.exists() else {}
+        except Exception:
+            claude_cfg = {}
         claude_cfg.setdefault("env", {})
         claude_cfg["env"].setdefault("ANTHROPIC_BASE_URL", "http://127.0.0.1:20128")
         claude_cfg["env"].setdefault("ANTHROPIC_AUTH_TOKEN", os.environ.get("OMNIROUTE_API_KEY", "sk_omniroute"))
@@ -199,7 +212,11 @@ for label, sdir in target_dirs.items():
         if cs.is_dir() and (cs / "SKILL.md").is_file():
             dst = sdir / cs.name
             if dst.exists():
-                shutil.rmtree(dst)
+                backup_dir = Path(f"{dst}.bak.{ts}")
+                if dst.is_dir():
+                    shutil.move(str(dst), str(backup_dir))
+                else:
+                    shutil.move(str(dst), str(backup_dir))
             shutil.copytree(cs, dst)
 
 agents_map = {
@@ -261,10 +278,14 @@ with tempfile.TemporaryDirectory(prefix="omni-agent-") as tmp:
                         actual_src = alt
                 dst = sdir / out_name
                 if dst.exists():
-                    shutil.rmtree(dst)
+                    shutil.move(str(dst), f"{dst}.bak.{ts}")
                 shutil.copytree(actual_src, dst, ignore=shutil.ignore_patterns(".git"))
             upstream_installed += 1
         print(f"  [OK] {entry['id']} ({len(src_dirs)} skill folder(s))")
+
+print(f"Installed {len(list((target_dirs[list(target_dirs)[0]]).iterdir()))} total skills in target dir")
+print(f"Upstream skills installed: {upstream_installed}")
+print(f"Custom skills installed: {len([cs for cs in (repo_dir / 'custom-skills').iterdir() if cs.is_dir() and (cs / 'SKILL.md').is_file()])}")
 
 # 7. Auto-sync live models if OmniRoute is reachable
 if use_omniroute and omniroute_live():

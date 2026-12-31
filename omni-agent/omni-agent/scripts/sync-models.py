@@ -51,22 +51,41 @@ def main():
 
     print(f"[sync-models] Found {len(raw_models)} live models on {BASE_URL}")
     combos = [m["id"] for m in raw_models if isinstance(m, dict) and str(m.get("id", "")).startswith("auto")]
-    # Cap to 12 models to avoid overwhelming the picker
-    combos = combos[:12]
-    working_default = None
+    # Cap to at most 14 candidates before smoke-testing
+    combos = combos[:14]
+    working = []
     for cid in combos:
         ok, info = test_combo(cid)
         status = "PASS" if ok else "SKIP"
         print(f"  [{status}] {cid} ({info})")
-        if ok and working_default is None:
-            working_default = cid
+        if ok:
+            working.append(cid)
 
-    if not working_default and raw_models:
-        working_default = raw_models[0]["id"]
-    print(f"[sync-models] Selected default: {working_default}")
+    # Cap AGY's synced models.list to at most 12-14 verified working models
+    working = working[:14]
+    working_default = working[0] if working else None
+
+    if working_default is None:
+        print("[sync-models] No verified working combo; defaultModelId left unchanged.")
+    else:
+        print(f"[sync-models] Selected default: {working_default}")
 
     if "--dry-run" in sys.argv:
         return
+
+    # Build AGY model entries from working combos only
+    model_index = {m.get("id"): m for m in raw_models if isinstance(m, dict)}
+    agy_list = []
+    for mid in working:
+        m = model_index.get(mid, {})
+        ctx = int(m.get("context_length") or m.get("max_input_tokens") or 128000)
+        out = min(int(m.get("max_output_tokens") or 16384), ctx)
+        agy_list.append({
+            "modelId": mid,
+            "displayName": mid,
+            "maxTokens": ctx,
+            "maxOutputTokens": out,
+        })
 
     # Update OpenCode if present
     oc_path = Path.home() / ".config/opencode/opencode.json"
@@ -87,7 +106,8 @@ def main():
             "options": {"baseURL": f"{BASE_URL}/v1", "apiKey": "{env:OMNIROUTE_API_KEY}"},
             "models": oc_models,
         }
-        oc["model"] = f"omniroute/{working_default}"
+        if working_default:
+            oc["model"] = f"omniroute/{working_default}"
         oc_path.write_text(json.dumps(oc, indent=2) + "\n", encoding="utf-8")
         print(f"[sync-models] Updated {oc_path}")
 
@@ -96,17 +116,15 @@ def main():
     if agy_path.exists():
         agy = json.loads(agy_path.read_text(encoding="utf-8"))
         agy["gateway"] = {"enabled": True, "url": BASE_URL, "apiKey": API_KEY, "wireProtocol": "openai"}
+        existing = agy.get("models", {})
+        existing_list = existing.get("list", [])
+        # Preserve native Google models (non-auto/* entries) untouched
+        native_models = [e for e in existing_list if not str(e.get("modelId", "")).startswith("auto")]
+        # Merged list: native Google models first, then verified working synced models
+        merged_list = native_models + agy_list
         agy["models"] = {
-            "defaultModelId": working_default,
-            "list": [
-                {
-                    "modelId": m["id"],
-                    "displayName": m["id"],
-                    "maxTokens": int(m.get("context_length") or m.get("max_input_tokens") or 128000),
-                    "maxOutputTokens": int(m.get("max_output_tokens") or 16384),
-                }
-                for m in raw_models[:14] if m.get("id")
-            ],
+            "defaultModelId": existing.get("defaultModelId") if working_default is None else working_default,
+            "list": merged_list,
         }
         agy_path.write_text(json.dumps(agy, indent=2) + "\n", encoding="utf-8")
         print(f"[sync-models] Updated {agy_path}")
