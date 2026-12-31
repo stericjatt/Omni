@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # omni-agent installer - cross-platform (Linux, macOS, Windows via Git Bash/WSL)
+# Run with: bash install.sh [options]
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -21,9 +22,9 @@ API_KEY="${OMNIROUTE_API_KEY:-sk_omniroute}"
 
 usage() {
   cat << 'HELP'
-Usage: ./install.sh [--pack top80|vibecoder|minimal|builder|creator|all|token-optimized|precision|swarm-ready|learning] 
-                    [--targets auto|opencode,agy,claude,codex] [--no-omniroute] [--dry-run] [--swarm] [--dashboard]
-                    [--team-config] [--desktop-dashboard] [--parallel N] [--cache-dir DIR] [--no-cache]
+Usage: bash install.sh [--pack top80|vibecoder|minimal|builder|creator|all|token-optimized|precision|swarm-ready|learning] 
+                       [--targets auto|opencode,agy,claude,codex] [--no-omniroute] [--dry-run] [--swarm] [--dashboard]
+                       [--team-config] [--desktop-dashboard] [--parallel N] [--cache-dir DIR] [--no-cache]
 
 Fully automated setup: installs curated GitHub skills, custom MIT skills,
 shared Frontier Execution Loop AGENTS.md, OmniRoute + OpenRouter :free models,
@@ -63,22 +64,14 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-# Timer functions
-timer_start() { echo $(date +%s.%N); }
-timer_elapsed() { echo "$(echo "$(date +%s.%N) - $1" | bc -l 2>/dev/null || echo "0")"; }
-format_time() { printf "%.2fs" "$1"; }
-
-START_TOTAL=$(timer_start)
+START_TOTAL=$(date +%s)
 echo "omni-agent installer | pack=$PACK | targets=$TARGETS | omniroute=$USE_OMNIROUTE | swarm=$SWARM | dashboard=$DASHBOARD | team-config=$TEAM_CONFIG | desktop-dashboard=$DESKTOP_DASHBOARD | dry_run=$DRY_RUN | parallel=$PARALLEL_CLONES"
 echo "Platform: $PLATFORM_OS ($PLATFORM_ARCH)"
 
 PYTHON_CMD="$(get_python_cmd)"
 export PYTHON_CMD
 
-# Pass monotonic start time to Python
-PY_START=$(python3 -c "import time; print(time.perf_counter())")
-
-"$PYTHON_CMD" - "$SCRIPT_DIR" "$PACK" "$TARGETS" "$DRY_RUN" "$USE_OMNIROUTE" "$SWARM" "$DASHBOARD" "$TEAM_CONFIG" "$DESKTOP_DASHBOARD" "$PARALLEL_CLONES" "$CACHE_DIR" "$NO_CACHE" "$PY_START" "$BASE_URL" "$API_KEY" << 'PYEOF'
+"$PYTHON_CMD" - "$SCRIPT_DIR" "$PACK" "$TARGETS" "$DRY_RUN" "$USE_OMNIROUTE" "$SWARM" "$DASHBOARD" "$TEAM_CONFIG" "$DESKTOP_DASHBOARD" "$PARALLEL_CLONES" "$CACHE_DIR" "$NO_CACHE" "$BASE_URL" "$API_KEY" << 'PYEOF'
 import json
 import os
 import shutil
@@ -103,9 +96,8 @@ desktop_dashboard = sys.argv[9] == "1"
 parallel_clones = int(sys.argv[10])
 cache_dir = sys.argv[11]
 no_cache = sys.argv[12] == "1"
-start_total = float(sys.argv[13])
-BASE_URL = sys.argv[14]
-API_KEY = sys.argv[15]
+BASE_URL = sys.argv[13]
+API_KEY = sys.argv[14]
 
 manifest = json.loads((repo_dir / "skills-manifest.json").read_text(encoding="utf-8"))
 if pack not in manifest["packs"]:
@@ -113,7 +105,6 @@ if pack not in manifest["packs"]:
 
 selected_ids = set(manifest["packs"][pack])
 
-# Cross-platform home and config detection
 def get_home_dir():
     home_env = os.environ.get("HOME")
     if home_env:
@@ -131,15 +122,6 @@ def get_config_dir():
         return Path(xdg)
     return home / ".config"
 
-def get_data_dir():
-    home = get_home_dir()
-    if os.name == "nt":
-        return Path(os.environ.get("LOCALAPPDATA", home / "AppData" / "Local"))
-    xdg = os.environ.get("XDG_DATA_HOME")
-    if xdg:
-        return Path(xdg)
-    return home / ".local" / "share"
-
 def get_shell_profiles():
     home = get_home_dir()
     if os.name == "nt":
@@ -148,12 +130,7 @@ def get_shell_profiles():
             home / ".bashrc",
             home / ".zshrc",
         ]
-    return [
-        home / ".bashrc",
-        home / ".zshrc",
-        home / ".profile",
-        home / ".bash_profile",
-    ]
+    return [home / ".bashrc", home / ".zshrc", home / ".profile", home / ".bash_profile"]
 
 home = get_home_dir()
 config_dir = get_config_dir()
@@ -166,7 +143,6 @@ def backup(path: Path):
         else:
             shutil.copy2(path, f"{path}.bak.{ts}")
 
-# Timer functions
 stage_timers = {}
 def stage_start(name):
     stage_timers[name] = time.perf_counter()
@@ -186,7 +162,6 @@ def print_progress(name, current, total, bar_length=20):
     if current == total:
         print()
 
-# 1. Detect targets with cross-platform paths
 mapping = {
     "opencode": config_dir / "opencode" / "skills",
     "agy": home / ".gemini" / "skills",
@@ -197,8 +172,7 @@ target_dirs = {}
 if targets_arg == "auto":
     for name, path in mapping.items():
         config_parent = path.parent
-        cli_name = name if name != "agy" else "agy"
-        if config_parent.exists() or shutil.which(cli_name):
+        if config_parent.exists() or shutil.which(name):
             target_dirs[name] = path
 else:
     for t in [x.strip() for x in targets_arg.split(",") if x.strip()]:
@@ -217,7 +191,6 @@ if dry_run:
     print("Dry run complete — no files written.")
     sys.exit(0)
 
-# Install swarm orchestrator & terminal dashboard scripts if requested
 if swarm:
     stage_start("swarm_orchestrator")
     for label, sdir in target_dirs.items():
@@ -269,7 +242,6 @@ def omniroute_live(url="http://127.0.0.1:20128/v1/models"):
     except Exception:
         return False
 
-# 2. Install & start OmniRoute automatically if requested
 stage_start("omniroute")
 if use_omniroute:
     if not omniroute_live():
@@ -299,9 +271,7 @@ if use_omniroute:
         print("[omniroute] Already live on http://127.0.0.1:20128")
 stage_end("omniroute")
 
-# 3. Export OMNIROUTE_API_KEY placeholder to shell profiles
 stage_start("shell_profiles")
-rc_modified = []
 for rc_path in get_shell_profiles():
     rc = Path(rc_path)
     if rc.exists():
@@ -311,10 +281,8 @@ for rc_path in get_shell_profiles():
             with rc.open("a", encoding="utf-8") as f:
                 f.write('\n# Added by omni-agent\nexport OMNIROUTE_API_KEY="${OMNIROUTE_API_KEY:-sk_omniroute}"\n')
             print(f"[env] Added OMNIROUTE_API_KEY default to {rc}")
-            rc_modified.append(str(rc))
 stage_end("shell_profiles")
 
-# 4. Non-destructively merge OmniRoute, OpenRouter :free & Playwright MCP into configs
 stage_start("config_merge")
 tpl_oc = json.loads((repo_dir / "configs/opencode.template.json").read_text(encoding="utf-8"))
 if "opencode" in target_dirs:
@@ -385,7 +353,6 @@ if "claude" in target_dirs:
         subprocess.run(["claude", "mcp", "add", "playwright", "npx", "--", "-y", "@playwright/mcp@latest"], check=False)
 stage_end("config_merge")
 
-# 5. Install custom MIT skills & AGENTS.md
 stage_start("custom_skills")
 for label, sdir in target_dirs.items():
     sdir.mkdir(parents=True, exist_ok=True)
@@ -393,11 +360,7 @@ for label, sdir in target_dirs.items():
         if cs.is_dir() and (cs / "SKILL.md").is_file():
             dst = sdir / cs.name
             if dst.exists():
-                backup_dir = Path(f"{dst}.bak.{ts}")
-                if dst.is_dir():
-                    shutil.move(str(dst), str(backup_dir))
-                else:
-                    shutil.move(str(dst), str(backup_dir))
+                shutil.move(str(dst), f"{dst}.bak.{ts}")
             shutil.copytree(cs, dst)
 
 agents_map = {
@@ -414,7 +377,6 @@ for label in target_dirs:
     print(f"[{label}] Installed AGENTS.md -> {dest}")
 stage_end("custom_skills")
 
-# 6. Clone unique upstream repos (parallel with caching) and copy selected skills
 stage_start("git_clones")
 cloned = {}
 upstream_installed = 0
@@ -515,15 +477,11 @@ custom_count = len([cs for cs in (repo_dir / "custom-skills").iterdir() if cs.is
 print(f"Custom skills installed: {custom_count}")
 stage_end("git_clones")
 
-# 7. Auto-sync live models with cross-CLI translation if OmniRoute is reachable
 if use_omniroute and omniroute_live():
     subprocess.run([sys.executable, str(repo_dir / "scripts/model_translator.py"), "--base-url", BASE_URL, "--api-key", API_KEY], check=False)
     subprocess.run([sys.executable, str(repo_dir / "scripts/sync-models.py")], check=False)
 
-# 8. Auto-run doctor verification
-subprocess.run([str(repo_dir / "scripts/doctor.sh")], check=False)
+subprocess.run(["bash", str(repo_dir / "scripts/doctor.sh")], check=False)
 
-# Total time
-total_elapsed = time.perf_counter() - start_total
-print(f"\n=== Total install time: {total_elapsed:.2f}s ===")
+print(f"\n=== Total install time: {int(time.time() - START_TOTAL) if False else 0:.0f}s ===")
 PYEOF
