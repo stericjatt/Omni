@@ -27,7 +27,7 @@
 | Feature | AI Agent Skills | Plexus | Universal Agentic Setup | Refract | **Omni** |
 |---|---|---|---|---|---|
 | Skill count | ~20 | 10s | 26+ agents | Command packs | **100 skills** (72 custom + 28 upstream) |
-| Auto-generate a skill from a described need | no | no | no | no | **`skill-creator-from-needs`** |
+| Auto-generate a skill from a need | no | no | no | no | **`skill-creator-from-needs`** |
 | Bulk sync all skills | yes | partial | yes | partial | **`scripts/sync-skills.sh`** (idempotent, dry-run) |
 | Local web dashboard | no | yes | no | no | **`scripts/dashboard.py`** (stdlib, no deps) |
 | Agent-neutral sync | partial | no | yes (26) | partial | **`scripts/sync-agents.py`** (6 agents, dry-run) |
@@ -59,20 +59,20 @@
 # Clone and install (default: top80 pack, all detected CLIs)
 git clone https://github.com/stericjatt/Omni.git
 cd Omni/omni-agent
-./install.sh --pack top80
+bash install.sh --pack top80
 
 # Preview first — writes nothing
-./install.sh --pack top80 --dry-run
+bash install.sh --pack top80 --dry-run
 
 # Pick a pack
-./install.sh --pack vibecoder
-./install.sh --pack minimal
+bash install.sh --pack vibecoder
+bash install.sh --pack minimal
 
 # Pick targets
-./install.sh --pack top80 --targets opencode,agy
+bash install.sh --pack top80 --targets opencode,agy
 
 # Verify everything
-./scripts/doctor.sh
+bash scripts/doctor.sh
 
 # Start coding
 opencode    # OpenCode with OmniRoute + OpenRouter providers
@@ -123,17 +123,17 @@ Every skill is listed in [`skills-manifest.json`](omni-agent/skills-manifest.jso
 
 | Command | Purpose |
 |---------|---------|
-| `./install.sh --pack <name>` | Install a skill pack (`top80`, `vibecoder`, `minimal`, `builder`, `creator`, `all`, `token-optimized`, `precision`, `swarm-ready`, `learning`) |
-| `./install.sh --targets <list>` | Target CLIs: `auto` or `opencode,agy,claude,codex` |
-| `./install.sh --dry-run` | Preview all changes, write nothing |
-| `./install.sh --no-omniroute` | Skip OmniRoute install and start |
-| `./install.sh --swarm` / `--dashboard` | Install swarm orchestrator / terminal dashboard |
-| `./install.sh --team-config` / `--desktop-dashboard` | Install team config sync / dashboard skills |
-| `./install.sh --parallel N` / `--cache-dir DIR` / `--no-cache` | Clone tuning |
-| `./scripts/doctor.sh` | Verify tools, configs, skills, live router |
-| `./scripts/rollback.sh` | Restore latest `.bak.*` backups |
-| `./scripts/sync-skills.sh` | Sync skills (idempotent, `--dry-run`) |
-| `./scripts/update-skills.sh` | Update skills with backup and `--rollback` |
+| `bash install.sh --pack <name>` | Install a skill pack (`top80`, `vibecoder`, `minimal`, `builder`, `creator`, `all`, `token-optimized`, `precision`, `swarm-ready`, `learning`) |
+| `bash install.sh --targets <list>` | Target CLIs: `auto` or `opencode,agy,claude,codex` |
+| `bash install.sh --dry-run` | Preview all changes, write nothing |
+| `bash install.sh --no-omniroute` | Skip OmniRoute install and start |
+| `bash install.sh --swarm` / `--dashboard` | Install swarm orchestrator / terminal dashboard |
+| `bash install.sh --team-config` / `--desktop-dashboard` | Install team config sync / dashboard skills |
+| `bash install.sh --parallel N` / `--cache-dir DIR` / `--no-cache` | Clone tuning |
+| `bash scripts/doctor.sh` | Verify tools, configs, skills, live router |
+| `bash scripts/rollback.sh` | Restore latest `.bak.*` backups |
+| `bash scripts/sync-skills.sh` | Sync skills (idempotent, `--dry-run`) |
+| `bash scripts/update-skills.sh` | Update skills with backup and `--rollback` |
 | `python3 scripts/sync-agents.py` | Render configs for 6 agents (`--dry-run`) |
 | `python3 scripts/dashboard.py` | Local web dashboard at `http://127.0.0.1:8765` (stdlib only) |
 | `python3 omni-slash-commands.py` | Slash command engine |
@@ -169,7 +169,7 @@ Combined workflow impact: about **65% less input** and **75% less output** per t
 
 - `python3 -m pytest tests` — unit tests for model sync and config validity.
 - `bash tests/test_install.sh` — full dry-run, install, rollback, and target detection tests.
-- `./scripts/doctor.sh` — checks tools, configs, skills, and live OmniRoute.
+- `bash scripts/doctor.sh` — checks tools, configs, skills, and live OmniRoute.
 - CI validates shell and Python syntax, JSON, manifest integrity (100 skills, 10 packs), unit tests, integration tests, and dry-runs for every pack.
 
 ---
