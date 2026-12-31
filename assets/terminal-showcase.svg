@@ -1,61 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
-<rect width="1600" height="640" fill="#0d1117"/>
-<text x="800" y="64" text-anchor="middle" font-size="42" font-weight="800" fill="#e6edf3">One install. Every agent.</text>
-<text x="800" y="100" text-anchor="middle" font-size="21" fill="#8b949e">Real commands. No config editing.</text>
-<g>
-<rect x="30" y="126" width="500" height="478" rx="14" fill="#161b22" stroke="#30363d" stroke-width="2"/>
-<path d="M44,126 H516 Q530,126 530,140 V172 H30 V140 Q30,126 44,126 Z" fill="#1f2630"/>
-<circle cx="54" cy="149" r="6" fill="#ff5f57"/><circle cx="74" cy="149" r="6" fill="#febc2e"/><circle cx="94" cy="149" r="6" fill="#28c840"/>
-<text x="280" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#e6edf3">1  Install</text>
-<g font-family="Hack, 'DejaVu Sans Mono', monospace" font-size="16">
-<text x="52" y="216" fill="#3fb950">$ bash install.sh --pack top80</text>
-<text x="52" y="274" fill="#58a6ff">[omniroute] Live on :20128</text>
-<text x="52" y="303" fill="#e6edf3">[opencode] merged OmniRoute + :free</text>
-<text x="52" y="332" fill="#e6edf3">[agy] merged gateway + Playwright MCP</text>
-<text x="52" y="361" fill="#e6edf3">[claude] merged ANTHROPIC_BASE_URL</text>
-<text x="52" y="390" fill="#e6edf3">[skills] installed 100 skills</text>
-<text x="52" y="419" fill="#e6edf3">[config] AGENTS.md -&gt; all 4 CLIs</text>
-<text x="52" y="448" fill="#39c5cf">[sync] auto/llama default model</text>
-<text x="52" y="477" fill="#3fb950">[doctor] all checks passed</text>
-<text x="52" y="535" fill="#e3b341">Ready. Run: opencode</text>
-</g>
-</g>
-<g>
-<rect x="550" y="126" width="500" height="478" rx="14" fill="#161b22" stroke="#30363d" stroke-width="2"/>
-<path d="M564,126 H1036 Q1050,126 1050,140 V172 H550 V140 Q550,126 564,126 Z" fill="#1f2630"/>
-<circle cx="574" cy="149" r="6" fill="#ff5f57"/><circle cx="594" cy="149" r="6" fill="#febc2e"/><circle cx="614" cy="149" r="6" fill="#28c840"/>
-<text x="800" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#e6edf3">2  Verify</text>
-<g font-family="Hack, 'DejaVu Sans Mono', monospace" font-size="16">
-<text x="572" y="216" fill="#3fb950">$ bash scripts/doctor.sh</text>
-<text x="572" y="274" fill="#8b949e">Platform: linux (x64)</text>
-<text x="572" y="303" fill="#e6edf3">  [OK] git   [OK] node   [OK] python3</text>
-<text x="572" y="332" fill="#e6edf3">  [OK] opencode  agy  claude  codex</text>
-<text x="572" y="361" fill="#3fb950">  [LIVE] OmniRoute :20128</text>
-<text x="572" y="390" fill="#8b949e">--- Config checks ---</text>
-<text x="572" y="419" fill="#3fb950">  [VALID JSON] opencode.json</text>
-<text x="572" y="448" fill="#3fb950">  [VALID JSON] AGY config.json</text>
-<text x="572" y="477" fill="#3fb950">  [OK] skills: 100 SKILL.md folders</text>
-<text x="572" y="506" fill="#3fb950">  [OK] Playwright MCP configured</text>
-<text x="572" y="564" fill="#3fb950">All systems ready.</text>
-</g>
-</g>
-<g>
-<rect x="1070" y="126" width="500" height="478" rx="14" fill="#161b22" stroke="#30363d" stroke-width="2"/>
-<path d="M1084,126 H1556 Q1570,126 1570,140 V172 H1070 V140 Q1070,126 1084,126 Z" fill="#1f2630"/>
-<circle cx="1094" cy="149" r="6" fill="#ff5f57"/><circle cx="1114" cy="149" r="6" fill="#febc2e"/><circle cx="1134" cy="149" r="6" fill="#28c840"/>
-<text x="1320" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#e6edf3">3  Sync</text>
-<g font-family="Hack, 'DejaVu Sans Mono', monospace" font-size="16">
-<text x="1092" y="216" fill="#3fb950">$ python3 scripts/sync-agents.py</text>
-<text x="1092" y="274" fill="#8b949e">Targets: 6 agents</text>
-<text x="1092" y="303" fill="#e6edf3">  opencode   config + skills</text>
-<text x="1092" y="332" fill="#e6edf3">  agy        config + skills</text>
-<text x="1092" y="361" fill="#e6edf3">  claude     settings + CLAUDE.md</text>
-<text x="1092" y="390" fill="#e6edf3">  codex      AGENTS.md + skills</text>
-<text x="1092" y="419" fill="#e6edf3">  cursor     rules + skills</text>
-<text x="1092" y="448" fill="#e6edf3">  gemini     config + skills</text>
-<text x="1092" y="506" fill="#3fb950">$ python3 scripts/dashboard.py</text>
-<text x="1092" y="535" fill="#39c5cf">Dashboard: http://127.0.0.1:8765</text>
-<text x="1092" y="564" fill="#e3b341">Dry-run safe. Idempotent.</text>
-</g>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#ffffff"/>
+<text x="72" y="88" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="46" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-1.2">One install. Every agent.</text>
+<text x="72" y="130" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#6e6e73" text-anchor="start">Real commands. No config editing.</text>
+<rect x="72" y="172" width="1456" height="664" rx="24" fill="#0b0b0c" stroke="#2c2c2e" stroke-width="1.5"/>
+<circle cx="106" cy="206" r="6" fill="#3a3a3c"/>
+<circle cx="128" cy="206" r="6" fill="#3a3a3c"/>
+<circle cx="150" cy="206" r="6" fill="#3a3a3c"/>
+<text x="800.0" y="212" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="19" font-weight="500" fill="#86868b" text-anchor="middle">omni-agent</text>
+<line x1="73" y1="234" x2="1527" y2="234" stroke="#242426" stroke-width="1.5" stroke-linecap="round"/>
+<text x="110" y="280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#ffffff" text-anchor="start" letter-spacing="-0.2">1  Install</text>
+<text x="110" y="326" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="600" fill="#2997ff" text-anchor="start">$</text>
+<text x="128" y="326" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="500" fill="#ffffff" text-anchor="start">bash install.sh --pack top80</text>
+<text x="110" y="356" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="400" fill="#8e8e93" text-anchor="start">[omniroute] Live on :20128</text>
+<text x="110" y="386" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="400" fill="#8e8e93" text-anchor="start">[opencode] merged OmniRoute + :free</text>
+<text x="110" y="416" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="400" fill="#8e8e93" text-anchor="start">[agy] merged gateway + Playwright MCP</text>
+<text x="110" y="446" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="400" fill="#8e8e93" text-anchor="start">[claude] merged ANTHROPIC_BASE_URL</text>
+<text x="110" y="476" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="400" fill="#8e8e93" text-anchor="start">[skills] installed 100 skills</text>
+<text x="110" y="506" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="400" fill="#8e8e93" text-anchor="start">[config] AGENTS.md -&gt; all 4 CLIs</text>
+<text x="110" y="536" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="400" fill="#8e8e93" text-anchor="start">[sync] auto/llama default model</text>
+<text x="110" y="566" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="500" fill="#d2d2d7" text-anchor="start">[doctor] all checks passed</text>
+<text x="110" y="596" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="600" fill="#ffffff" text-anchor="start">Ready. Run: opencode | agy | claude | codex</text>
+<line x1="574" y1="264" x2="574" y2="802" stroke="#242426" stroke-width="1.5" stroke-linecap="round"/>
+<text x="598" y="280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#ffffff" text-anchor="start" letter-spacing="-0.2">2  Verify</text>
+<text x="598" y="326" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="600" fill="#2997ff" text-anchor="start">$</text>
+<text x="616" y="326" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="500" fill="#ffffff" text-anchor="start">bash scripts/doctor.sh</text>
+<text x="598" y="356" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="400" fill="#8e8e93" text-anchor="start">Platform: linux (x64)</text>
+<text x="598" y="386" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="500" fill="#d2d2d7" text-anchor="start">[OK] git   [OK] node   [OK] python3</text>
+<text x="598" y="416" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="500" fill="#d2d2d7" text-anchor="start">[OK] opencode  agy  claude  codex</text>
+<text x="598" y="446" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="500" fill="#d2d2d7" text-anchor="start">[LIVE] OmniRoute :20128</text>
+<text x="598" y="476" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="400" fill="#6e6e73" text-anchor="start">--- Config checks ---</text>
+<text x="598" y="506" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="500" fill="#d2d2d7" text-anchor="start">[VALID JSON] opencode.json</text>
+<text x="598" y="536" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="500" fill="#d2d2d7" text-anchor="start">[VALID JSON] AGY config.json</text>
+<text x="598" y="566" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="500" fill="#d2d2d7" text-anchor="start">[OK] skills: 100 SKILL.md folders</text>
+<text x="598" y="596" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="500" fill="#d2d2d7" text-anchor="start">[OK] Playwright MCP configured</text>
+<text x="598" y="626" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="600" fill="#ffffff" text-anchor="start">All systems ready.</text>
+<line x1="1054" y1="264" x2="1054" y2="802" stroke="#242426" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1078" y="280" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#ffffff" text-anchor="start" letter-spacing="-0.2">3  Sync</text>
+<text x="1078" y="326" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="600" fill="#2997ff" text-anchor="start">$</text>
+<text x="1096" y="326" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="500" fill="#ffffff" text-anchor="start">python3 scripts/sync-agents.py</text>
+<text x="1078" y="356" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="400" fill="#8e8e93" text-anchor="start">Targets: 6 agents</text>
+<text x="1078" y="386" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="400" fill="#8e8e93" text-anchor="start">opencode   config + skills</text>
+<text x="1078" y="416" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="400" fill="#8e8e93" text-anchor="start">agy        config + skills</text>
+<text x="1078" y="446" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="400" fill="#8e8e93" text-anchor="start">claude     settings + CLAUDE.md</text>
+<text x="1078" y="476" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="400" fill="#8e8e93" text-anchor="start">codex      AGENTS.md + skills</text>
+<text x="1078" y="506" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="400" fill="#8e8e93" text-anchor="start">cursor     rules + skills</text>
+<text x="1078" y="536" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="400" fill="#8e8e93" text-anchor="start">gemini     config + skills</text>
+<text x="1078" y="566" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="600" fill="#2997ff" text-anchor="start">$</text>
+<text x="1096" y="566" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="500" fill="#ffffff" text-anchor="start">python3 scripts/dashboard.py</text>
+<text x="1078" y="596" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="400" fill="#8e8e93" text-anchor="start">Dashboard: http://127.0.0.1:8765</text>
+<text x="1078" y="626" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="600" fill="#ffffff" text-anchor="start">Dry-run safe. Idempotent.</text>
 </svg>

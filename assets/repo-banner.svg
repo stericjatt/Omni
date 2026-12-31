@@ -1,24 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
-<defs>
-<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#1c2430"/></pattern>
-<linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fb950" stop-opacity=".22"/><stop offset="1" stop-color="#3fb950" stop-opacity="0"/></linearGradient>
-</defs>
-<rect width="1280" height="360" fill="#0d1117"/>
-<rect width="1280" height="360" fill="url(#dots)"/>
-<circle cx="80" cy="110" r="180" fill="url(#glow)"/>
-<rect x="0" y="0" width="8" height="360" fill="#3fb950"/>
-<rect x="56" y="52" width="92" height="92" rx="22" fill="#1f6f34" stroke="#3fb950" stroke-width="3"/>
-<polygon points="112,64 82,108 101,108 94,132 126,92 106,92" fill="#d2f8d2"/>
-<text x="178" y="128" font-size="84" font-weight="800" fill="#e6edf3">omni-agent</text>
-<text x="184" y="174" font-size="30" fill="#8b949e">One command. Every agent. 100 skills.</text>
-<g font-size="19" font-weight="700" text-anchor="middle">
-<rect x="184" y="202" width="128" height="40" rx="20" fill="#161b22" stroke="#3fb950" stroke-width="2"/><text x="248" y="228" fill="#3fb950">100 skills</text>
-<rect x="324" y="202" width="120" height="40" rx="20" fill="#161b22" stroke="#f778ba" stroke-width="2"/><text x="384" y="228" fill="#f778ba">10 packs</text>
-<rect x="456" y="202" width="98" height="40" rx="20" fill="#161b22" stroke="#58a6ff" stroke-width="2"/><text x="505" y="228" fill="#58a6ff">4 CLIs</text>
-<rect x="566" y="202" width="84" height="40" rx="20" fill="#161b22" stroke="#f0883e" stroke-width="2"/><text x="608" y="228" fill="#f0883e">3 OS</text>
-<rect x="662" y="202" width="312" height="40" rx="20" fill="#161b22" stroke="#e3b341" stroke-width="2"/><text x="818" y="228" fill="#e3b341">65% in / 75% out token savings</text>
-</g>
-<rect x="56" y="276" width="452" height="50" rx="12" fill="#12261a" stroke="#3fb950" stroke-width="2"/>
-<text x="80" y="309" font-family="Hack, 'DejaVu Sans Mono', monospace" font-size="22" fill="#7ee787">$ bash install.sh --pack top80</text>
-<text x="1224" y="308" font-size="21" font-weight="700" fill="#8b949e" text-anchor="end">github.com/stericjatt/Omni</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560">
+<rect x="0" y="0" width="1600" height="560" rx="0" fill="#000000"/>
+<rect x="0" y="0" width="1600" height="560" rx="0" fill="#000000"/>
+<rect x="0" y="0" width="1600" height="2" rx="0" fill="#1d1d1f"/>
+<text x="96" y="132" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="34" font-weight="600" fill="#ffffff" text-anchor="start" letter-spacing="-0.5">omni-agent</text>
+<text x="96" y="268" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="104" font-weight="700" fill="#ffffff" text-anchor="start" letter-spacing="-4">omni-agent</text>
+<text x="100" y="340" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="38" font-weight="400" fill="#a1a1a6" text-anchor="start" letter-spacing="-0.6">One command. Every agent. 100 skills.</text>
+<rect x="982" y="108" width="522" height="378" rx="26" fill="#111113" stroke="#2c2c2e" stroke-width="1.5"/>
+<circle cx="1016" cy="144" r="6" fill="#48484a"/>
+<circle cx="1038" cy="144" r="6" fill="#48484a"/>
+<circle cx="1060" cy="144" r="6" fill="#48484a"/>
+<text x="1243.0" y="150" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="19" font-weight="500" fill="#86868b" text-anchor="middle">omni-agent · install</text>
+<line x1="983" y1="172" x2="1503" y2="172" stroke="#242426" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1018" y="222" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="25" font-weight="600" fill="#2997ff" text-anchor="start">$</text>
+<text x="1044" y="222" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="25" font-weight="500" fill="#ffffff" text-anchor="start">bash install.sh --pack top80</text>
+<text x="1018" y="270" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="500" fill="#86868b" text-anchor="start">omniroute</text>
+<text x="1138" y="270" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="400" fill="#d2d2d7" text-anchor="start">Live on :20128</text>
+<text x="1018" y="301" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="500" fill="#86868b" text-anchor="start">opencode</text>
+<text x="1138" y="301" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="400" fill="#d2d2d7" text-anchor="start">Providers + skills merged</text>
+<text x="1018" y="332" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="500" fill="#86868b" text-anchor="start">agy</text>
+<text x="1138" y="332" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="400" fill="#d2d2d7" text-anchor="start">Gateway + Playwright MCP</text>
+<text x="1018" y="363" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="500" fill="#86868b" text-anchor="start">claude</text>
+<text x="1138" y="363" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="400" fill="#d2d2d7" text-anchor="start">ANTHROPIC_BASE_URL set</text>
+<text x="1018" y="394" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="500" fill="#86868b" text-anchor="start">skills</text>
+<text x="1138" y="394" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="400" fill="#d2d2d7" text-anchor="start">100 installed</text>
+<circle cx="1025" cy="457" r="5" fill="#2997ff"/>
+<text x="1042" y="464" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="500" fill="#f5f5f7" text-anchor="start">Doctor: all checks passed</text>
+<line x1="96" y1="512" x2="1504" y2="512" stroke="#262628" stroke-width="1.5" stroke-linecap="round"/>
+<text x="96" y="550" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#f5f5f7" text-anchor="start">100 skills</text>
+<text x="244" y="550" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#f5f5f7" text-anchor="start">10 packs</text>
+<text x="376" y="550" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#f5f5f7" text-anchor="start">4 CLIs</text>
+<text x="492" y="550" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#f5f5f7" text-anchor="start">3 OS</text>
+<text x="606" y="550" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="400" fill="#86868b" text-anchor="start">65% less input / 75% less output</text>
+<text x="1504" y="550" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="500" fill="#86868b" text-anchor="end">github.com/stericjatt/Omni</text>
 </svg>

@@ -1,68 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="800" viewBox="0 0 1400 800" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
-<defs>
-<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8b949e"/></marker>
-<style>
-.title{font-size:34px;font-weight:800;fill:#e6edf3}.sub{font-size:17px;fill:#8b949e}.h{font-size:19px;font-weight:700;fill:#e6edf3}.t{font-size:14px;fill:#e6edf3}.m{font-size:13px;fill:#8b949e}.mono{font-family:Hack,'DejaVu Sans Mono',monospace;font-size:14px;fill:#7ee787}.box{fill:#161b22;stroke:#30363d;stroke-width:2;rx:16}
-</style>
-</defs>
-<rect width="1400" height="800" fill="#0d1117"/>
-<text x="700" y="56" text-anchor="middle" class="title">How Omni works</text>
-<text x="700" y="86" text-anchor="middle" class="sub">One script configures every CLI, skill pack, router and MCP server.</text>
-<rect x="60" y="130" width="170" height="90" class="box"/>
-<text x="145" y="168" text-anchor="middle" class="h">You</text>
-<text x="145" y="193" text-anchor="middle" class="m">Run one command</text>
-<line x1="230" y1="175" x2="316" y2="175" stroke="#8b949e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<rect x="320" y="118" width="460" height="114" class="box" stroke="#3fb950"/>
-<text x="550" y="152" text-anchor="middle" class="h">install.sh</text>
-<text x="550" y="180" text-anchor="middle" class="mono">bash install.sh --pack top80</text>
-<text x="550" y="207" text-anchor="middle" class="m">Detect OS, shell and CLIs · merge configs · install skills · add Playwright MCP</text>
-<line x1="550" y1="232" x2="550" y2="268" stroke="#8b949e" stroke-width="2.5"/>
-<line x1="205" y1="268" x2="1195" y2="268" stroke="#8b949e" stroke-width="2.5"/>
-<line x1="205" y1="268" x2="205" y2="316" stroke="#8b949e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<line x1="535" y1="268" x2="535" y2="316" stroke="#8b949e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<line x1="865" y1="268" x2="865" y2="316" stroke="#8b949e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<line x1="1195" y1="268" x2="1195" y2="316" stroke="#8b949e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<rect x="60" y="320" width="290" height="122" class="box" stroke="#58a6ff"/><rect x="60" y="320" width="290" height="8" fill="#58a6ff"/>
-<text x="84" y="362" class="h" fill="#58a6ff">OpenCode</text>
-<text x="84" y="390" class="t">~/.config/opencode/</text>
-<text x="84" y="412" class="m">Providers + AGENTS.md + MCP</text>
-<text x="84" y="430" class="m">100 skills installed</text>
-<rect x="390" y="320" width="290" height="122" class="box" stroke="#bc8cff"/><rect x="390" y="320" width="290" height="8" fill="#bc8cff"/>
-<text x="414" y="362" class="h" fill="#bc8cff">AGY</text>
-<text x="414" y="390" class="t">~/.gemini/config/</text>
-<text x="414" y="412" class="m">Gateway + native Google models</text>
-<text x="414" y="430" class="m">Playwright MCP + 100 skills</text>
-<rect x="720" y="320" width="290" height="122" class="box" stroke="#f0883e"/><rect x="720" y="320" width="290" height="8" fill="#f0883e"/>
-<text x="744" y="362" class="h" fill="#f0883e">Claude Code</text>
-<text x="744" y="390" class="t">~/.claude/settings.json</text>
-<text x="744" y="412" class="m">ANTHROPIC_BASE_URL -&gt; OmniRoute</text>
-<text x="744" y="430" class="m">CLAUDE.md + Playwright MCP</text>
-<rect x="1050" y="320" width="290" height="122" class="box" stroke="#c9d1d9"/><rect x="1050" y="320" width="290" height="8" fill="#c9d1d9"/>
-<text x="1074" y="362" class="h">Codex CLI</text>
-<text x="1074" y="390" class="t">~/.codex/</text>
-<text x="1074" y="412" class="m">AGENTS.md + skills</text>
-<text x="1074" y="430" class="m">OpenAI-compatible config</text>
-<line x1="205" y1="442" x2="205" y2="498" stroke="#8b949e" stroke-width="2.5"/><line x1="535" y1="442" x2="535" y2="498" stroke="#8b949e" stroke-width="2.5"/><line x1="865" y1="442" x2="865" y2="498" stroke="#8b949e" stroke-width="2.5"/><line x1="1195" y1="442" x2="1195" y2="498" stroke="#8b949e" stroke-width="2.5"/>
-<line x1="205" y1="486" x2="1195" y2="486" stroke="#8b949e" stroke-width="2.5"/>
-<line x1="700" y1="486" x2="700" y2="498" stroke="#8b949e" stroke-width="2.5"/>
-<rect x="60" y="502" width="1280" height="112" class="box" stroke="#e3b341"/><rect x="60" y="502" width="8" height="112" fill="#e3b341"/>
-<text x="700" y="540" text-anchor="middle" class="h" fill="#e3b341">OmniRoute :20128</text>
-<text x="700" y="568" text-anchor="middle" class="t">Live auto/* models · OpenRouter :free models · automatic failover · local models</text>
-<text x="700" y="594" text-anchor="middle" class="m">scripts/sync-agents.py also renders configs for Cursor and Gemini (6 agents total)</text>
-<line x1="60" y1="175" x2="32" y2="175" stroke="#8b949e" stroke-width="2.5"/><line x1="32" y1="175" x2="32" y2="678" stroke="#8b949e" stroke-width="2.5"/><line x1="32" y1="678" x2="60" y2="678" stroke="#8b949e" stroke-width="2.5" marker-end="url(#arrow)"/>
-<rect x="60" y="624" width="405" height="136" class="box" stroke="#f778ba"/>
-<text x="84" y="660" class="h" fill="#f778ba">10 skill packs</text>
-<text x="84" y="688" class="t">100 skills: 72 custom (MIT) + 28 upstream</text>
-<text x="84" y="712" class="m">top80 · vibecoder · minimal · builder · creator</text>
-<text x="84" y="732" class="m">all · token-optimized · precision · swarm-ready · learning</text>
-<rect x="497" y="624" width="405" height="136" class="box" stroke="#39c5cf"/>
-<text x="521" y="660" class="h" fill="#39c5cf">Token-lean loop</text>
-<text x="521" y="688" class="t">Short answers · bounded reads · exact diffs</text>
-<text x="521" y="712" class="m">AGENTS.md rules installed for every CLI</text>
-<text x="521" y="732" class="m">65% less input · 75% less output vs baseline</text>
-<rect x="934" y="624" width="406" height="136" class="box" stroke="#3fb950"/>
-<text x="958" y="660" class="h" fill="#3fb950">Safe to run again</text>
-<text x="958" y="688" class="t">Timestamped backups · one-command rollback</text>
-<text x="958" y="712" class="m">doctor checks · --dry-run preview</text>
-<text x="958" y="732" class="m">pytest + installer tests + CI on every push</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040">
+<rect x="0" y="0" width="1600" height="1040" rx="0" fill="#ffffff"/>
+<text x="72" y="84" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="46" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-1.2">How Omni works</text>
+<text x="72" y="126" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" font-weight="400" fill="#6e6e73" text-anchor="start">One script configures every CLI, skill pack, router and MCP server.</text>
+<rect x="72" y="196" width="350" height="282" rx="20" fill="#f5f5f7"/>
+<text x="98" y="240" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="500" fill="#6e6e73" text-anchor="start">Start here</text>
+<text x="98" y="284" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.4">Run one command</text>
+<text x="98" y="320" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="21" font-weight="600" fill="#1d1d1f" text-anchor="start">install.sh</text>
+<rect x="96" y="342" width="302" height="48" rx="12" fill="#ffffff" stroke="#e5e5ea" stroke-width="1.2"/>
+<text x="110" y="373" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="600" fill="#0071e3" text-anchor="start">$</text>
+<text x="126" y="373" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="500" fill="#1d1d1f" text-anchor="start">bash install.sh --pack top80</text>
+<text x="98" y="424" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#6e6e73" text-anchor="start">Detect OS, shell and CLIs · merge configs</text>
+<text x="98" y="448" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#6e6e73" text-anchor="start">· install skills · add Playwright MCP</text>
+<text x="530" y="198" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="500" fill="#6e6e73" text-anchor="start">Configured clients</text>
+<rect x="530" y="218" width="450" height="106" rx="20" fill="#f5f5f7"/>
+<text x="554" y="254" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.3">OpenCode</text>
+<text x="956" y="253" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="400" fill="#86868b" text-anchor="end">~/.config/opencode/</text>
+<text x="554" y="284" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">Providers + AGENTS.md + MCP</text>
+<text x="554" y="308" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">100 skills installed</text>
+<rect x="530" y="338" width="450" height="106" rx="20" fill="#f5f5f7"/>
+<text x="554" y="374" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.3">AGY</text>
+<text x="956" y="373" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="400" fill="#86868b" text-anchor="end">~/.gemini/config/</text>
+<text x="554" y="404" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">Gateway + native Google models</text>
+<text x="554" y="428" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">Playwright MCP + 100 skills</text>
+<rect x="530" y="458" width="450" height="106" rx="20" fill="#f5f5f7"/>
+<text x="554" y="494" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.3">Claude Code</text>
+<text x="956" y="493" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="400" fill="#86868b" text-anchor="end">~/.claude/settings.json</text>
+<text x="554" y="524" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">ANTHROPIC_BASE_URL -&gt; OmniRoute</text>
+<text x="554" y="548" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">CLAUDE.md + Playwright MCP</text>
+<rect x="530" y="578" width="450" height="106" rx="20" fill="#f5f5f7"/>
+<text x="554" y="614" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="23" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.3">Codex CLI</text>
+<text x="956" y="613" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17" font-weight="400" fill="#86868b" text-anchor="end">~/.codex/</text>
+<text x="554" y="644" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">AGENTS.md + skills</text>
+<text x="554" y="668" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">OpenAI-compatible config</text>
+<text x="530" y="718" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="400" fill="#86868b" text-anchor="start">scripts/sync-agents.py also renders configs for</text>
+<text x="530" y="740" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="400" fill="#86868b" text-anchor="start">Cursor and Gemini (6 agents total)</text>
+<rect x="1072" y="196" width="456" height="196" rx="20" fill="#f5f5f7"/>
+<text x="1096" y="236" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.3">OmniRoute</text>
+<text x="1504" y="235" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="20" font-weight="600" fill="#0071e3" text-anchor="end">:20128</text>
+<text x="1096" y="272" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">Live auto/* models · OpenRouter :free models</text>
+<text x="1096" y="298" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">automatic failover · local models</text>
+<circle cx="1103" cy="338" r="5" fill="#0071e3"/>
+<text x="1118" y="344" font-family="'SF Mono', ui-monospace, Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="17.5" font-weight="500" fill="#6e6e73" text-anchor="start">Live on 127.0.0.1:20128</text>
+<rect x="1072" y="412" width="456" height="260" rx="20" fill="#f5f5f7"/>
+<text x="1096" y="452" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.3">10 skill packs</text>
+<text x="1096" y="488" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#6e6e73" text-anchor="start">100 skills: 72 custom (MIT) + 28 upstream</text>
+<line x1="1096" y1="512" x2="1504" y2="512" stroke="#e0e0e5" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1096" y="544" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17.5" font-weight="400" fill="#6e6e73" text-anchor="start">top80 · vibecoder · minimal · builder</text>
+<text x="1096" y="572" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17.5" font-weight="400" fill="#6e6e73" text-anchor="start">creator · all · token-optimized · precision</text>
+<text x="1096" y="600" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17.5" font-weight="400" fill="#6e6e73" text-anchor="start">swarm-ready · learning</text>
+<text x="1096" y="642" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#86868b" text-anchor="start">Every pack validated in CI</text>
+<path d="M422 337 H516" stroke="#86868b" stroke-width="2" stroke-dasharray="5 7" fill="none"/>
+<path d="M512 331 L522 337 L512 343" stroke="#86868b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M980 450 H1058" stroke="#86868b" stroke-width="2" fill="none"/>
+<path d="M1054 444 L1064 450 L1054 456" stroke="#86868b" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="72" y="786" width="700" height="206" rx="20" fill="#f5f5f7"/>
+<text x="100" y="830" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.3">Token-lean loop</text>
+<text x="100" y="870" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#6e6e73" text-anchor="start">Short answers · bounded reads · exact diffs</text>
+<text x="100" y="900" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#6e6e73" text-anchor="start">AGENTS.md rules installed for every CLI</text>
+<line x1="100" y1="924" x2="744" y2="924" stroke="#e0e0e5" stroke-width="1.2" stroke-linecap="round"/>
+<text x="100" y="960" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="500" fill="#1d1d1f" text-anchor="start">65% less input · 75% less output vs baseline</text>
+<rect x="828" y="786" width="700" height="206" rx="20" fill="#f5f5f7"/>
+<text x="856" y="830" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.3">Safe to run again</text>
+<text x="856" y="870" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#6e6e73" text-anchor="start">Timestamped backups · one-command rollback</text>
+<text x="856" y="900" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="400" fill="#6e6e73" text-anchor="start">doctor checks · --dry-run preview</text>
+<line x1="856" y1="924" x2="1500" y2="924" stroke="#e0e0e5" stroke-width="1.2" stroke-linecap="round"/>
+<text x="856" y="960" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="19" font-weight="500" fill="#1d1d1f" text-anchor="start">pytest + installer tests + CI on every push</text>
 </svg>
