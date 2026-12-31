@@ -1,10 +1,5 @@
 #!/usr/bin/env bash
 # sync-skills.sh - Idempotently update all Omni skills (custom + upstream)
-#
-# - Pulls latest for every upstream skill repo listed in skills-manifest.json
-# - Re-installs (re-syncs) all custom skills under custom-skills/
-# - Safe to re-run: skips repos with clean working trees, only writes on change
-# - Runs sync-agents.py afterwards if present (agent-neutral config render)
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -18,7 +13,6 @@ info() { printf '\033[0;32m[INFO]\033[0m %s\n' "$*"; }
 
 have() { command -v "$1" >/dev/null 2>&1; }
 
-# --- help ---
 if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
   cat <<'EOF'
 Usage: sync-skills.sh [--dry-run] [--help]
@@ -29,9 +23,6 @@ Options:
   --dry-run    Show what would be synced without making changes
   --help, -h   Show this help
 
-Environment:
-  OMNI_DASHBOARD_PORT  Port for local dashboard (default 8765)
-
 Examples:
   sync-skills.sh              # Full sync
   sync-skills.sh --dry-run    # Preview changes
@@ -39,20 +30,17 @@ EOF
   exit 0
 fi
 
-# --- dry-run flag ---
 DRY_RUN=false
 if [[ "${1:-}" == "--dry-run" ]]; then
   DRY_RUN=true
   log "DRY RUN MODE - no changes will be made"
 fi
 
-# --- read upstream skill repos from manifest ---
 if ! have python3; then
   err "python3 is required to read the manifest"
   exit 1
 fi
 
-# Print each upstream skill as: id<TAB>repo<TAB>path
 UPSTREAM_LIST=$(python3 - "$MANIFEST" <<'PY'
 import json, sys
 m=json.load(open(sys.argv[1]))
@@ -61,51 +49,35 @@ for s in m.get("skills", []):
 PY
 )
 
-log "Found $(printf '%s\n' "$UPSTREAM_LIST" | grep -c . ) upstream skills in manifest"
-
-# --- sync each upstream repo ---
-UPSTREAM_COUNT=$(printf '%s\n' "$UPSTREAM_LIST" | grep -c .)
-if [ "$UPSTREAM_COUNT" -gt 0 ]; then
-  log "Syncing $UPSTREAM_COUNT upstream skills..."
-  PROGRESS=0
-fi
+UPSTREAM_COUNT=$(printf '%s\n' "$UPSTREAM_LIST" | grep -c . || true)
+log "Found $UPSTREAM_COUNT upstream skills in manifest"
 
 while IFS=$'\t' read -r id repo path; do
   [ -z "$id" ] && continue
   [ -z "$repo" ] && { warn "skip $id: no repo"; continue; }
 
-  PROGRESS=$((PROGRESS + 1))
-  if [ "$UPSTREAM_COUNT" -gt 0 ]; then
-    PROGRESS_BAR="["
-    for ((i=1; i<=20; i++)); do
-      if [ "$((i * UPSTREAM_COUNT / 20))" -ge "$PROGRESS" ]; then
-        PROGRESS_BAR+="#"
-      else
-        PROGRESS_BAR+="-"
-      fi
-    done
-    PROGRESS_BAR+="]"
-    printf '\033[0;36m[SYNC]\033[0m %s %s (%d/%d)\n' "$PROGRESS_BAR" "$id" "$PROGRESS" "$UPSTREAM_COUNT"
-  else
-    log "Syncing $id"
-  fi
-
-  target="$ROOT_DIR/$path"
   clone_dir="$ROOT_DIR/.upstream/$id"
+  if [ "$DRY_RUN" = true ]; then
+    if [ -d "$clone_dir/.git" ]; then
+      log "Would update $id ($repo)"
+    else
+      log "Would clone $id ($repo)"
+    fi
+    continue
+  fi
 
   if [ ! -d "$clone_dir/.git" ]; then
     log "cloning $id ($repo)"
     mkdir -p "$ROOT_DIR/.upstream"
-    if ! git clone --depth 1 --quiet "$repo" "$clone_dir" 2>/tmp/sync-clone-err; then
-      err "clone failed for $id: $(cat /tmp/sync-clone-err)"
+    if ! git clone --depth 1 --quiet "$repo" "$clone_dir"; then
+      err "clone failed for $id"
       continue
     fi
     info "cloned $id"
   else
     log "pulling $id"
-    if ! git -C "$clone_dir" pull --ff-only --quiet 2>/tmp/sync-pull-err; then
-      # fast-forward failed (local changes); leave alone, report
-      warn "pull non-ff for $id: $(cat /tmp/sync-pull-err | head -1)"
+    if ! git -C "$clone_dir" pull --ff-only --quiet; then
+      warn "pull non-ff for $id (local changes) - skipped"
     else
       info "pulled $id"
     fi
@@ -116,51 +88,22 @@ if [ "$UPSTREAM_COUNT" -gt 0 ]; then
   log "\033[0;32m[SUCCESS]\033[0m Synced $UPSTREAM_COUNT upstream skills"
 fi
 
-# --- re-install / re-sync custom skills ---
-CUSTOM_COUNT=$(ls -1 "$CUSTOM_DIR" 2>/dev/null | wc -l)
-if [ "$CUSTOM_COUNT" -gt 0 ]; then
-  log "Re-syncing $CUSTOM_COUNT custom skills..."
-  PROGRESS=0
-fi
-
 if [ -d "$CUSTOM_DIR" ]; then
+  CUSTOM_COUNT=$(find "$CUSTOM_DIR" -mindepth 1 -maxdepth 1 -type d | wc -l)
+  MISSING=0
   for d in "$CUSTOM_DIR"/*/; do
-    name="$(basename "$d")"
-    skill_md="$d/SKILL.md"
-    if [ ! -f "$skill_md" ]; then
-      warn "skip $name: no SKILL.md"
-      continue
-    fi
-    # Custom skills are file-based; touch nothing unless content differs.
-    # Idempotent: just verify the SKILL.md is present and valid frontmatter.
-    PROGRESS=$((PROGRESS + 1))
-    if [ "$CUSTOM_COUNT" -gt 0 ]; then
-      PROGRESS_BAR="["
-      for ((i=1; i<=20; i++)); do
-        if [ "$((i * CUSTOM_COUNT / 20))" -ge "$PROGRESS" ]; then
-          PROGRESS_BAR+="#"
-        else
-          PROGRESS_BAR+="-"
-        fi
-      done
-      PROGRESS_BAR+="]"
-      printf '\033[0;36m[SYNC]\033[0m %s %s (%d/%d)\n' "$PROGRESS_BAR" "$name" "$PROGRESS" "$CUSTOM_COUNT"
-    else
-      log "custom OK: $name"
-    fi
+    [ -f "$d/SKILL.md" ] || { warn "skip $(basename "$d"): no SKILL.md"; MISSING=$((MISSING + 1)); }
   done
+  info "Verified $CUSTOM_COUNT custom skills ($MISSING missing SKILL.md)"
 fi
 
-if [ "$CUSTOM_COUNT" -gt 0 ]; then
-  log "\033[0;32m[SUCCESS]\033[0m Verified $CUSTOM_COUNT custom skills"
-fi
-
-# --- run agent-neutral sync if available ---
-if [ -f "$ROOT_DIR/scripts/sync-agents.py" ]; then
+if [ "$DRY_RUN" = true ]; then
+  if [ -f "$ROOT_DIR/scripts/sync-agents.py" ]; then
+    python3 "$ROOT_DIR/scripts/sync-agents.py" --dry-run
+  fi
+elif [ -f "$ROOT_DIR/scripts/sync-agents.py" ]; then
   log "Running agent-neutral sync"
-  python3 "$ROOT_DIR/scripts/sync-agents.py" "${1:-}"
-else
-  log "scripts/sync-agents.py not found; skipping agent sync"
+  python3 "$ROOT_DIR/scripts/sync-agents.py"
 fi
 
 log "\033[0;32m[SUCCESS]\033[0m All done."
