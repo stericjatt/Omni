@@ -3,6 +3,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 source "$SCRIPT_DIR/platform.sh"
 
 echo "=== omni-agent rollback ==="
@@ -10,30 +11,35 @@ echo "Platform: $PLATFORM_OS ($PLATFORM_ARCH)"
 
 PYTHON_CMD="$(get_python_cmd)"
 
-"$PYTHON_CMD" - << 'PY'
+OMNI_REPO_ROOT="$REPO_ROOT" "$PYTHON_CMD" << 'PY'
 import os
 import shutil
+import sys
 from pathlib import Path
 
 home = Path(os.environ.get("HOME", os.environ.get("USERPROFILE", "")))
-if os.name == "nt":
+
+# Config directory
+if sys.platform == "win32":
     config_dir = Path(os.environ.get("LOCALAPPDATA", str(home / "AppData" / "Local")))
+elif sys.platform == "darwin":
+    config_dir = Path(os.environ.get("XDG_CONFIG_HOME", str(home / ".config")))
 else:
     config_dir = Path(os.environ.get("XDG_CONFIG_HOME", str(home / ".config")))
 
-claude_dir = Path(os.environ.get("HOME", os.environ.get("USERPROFILE", "")))
-if os.name == "nt":
-    claude_dir = claude_dir / "AppData" / "Roaming" / "claude"
-elif os.uname().sysname == "Darwin":
-    claude_dir = claude_dir / "Library" / "Application Support" / "claude"
+# Claude directory
+if sys.platform == "win32":
+    claude_dir = home / "AppData" / "Roaming" / "claude"
+elif sys.platform == "darwin":
+    claude_dir = home / "Library" / "Application Support" / "claude"
 else:
     claude_dir = home / ".claude"
 
-codex_dir = Path(os.environ.get("HOME", os.environ.get("USERPROFILE", "")))
-if os.name == "nt":
-    codex_dir = codex_dir / ".codex"
-elif os.uname().sysname == "Darwin":
-    codex_dir = codex_dir / "Library" / "Application Support" / "codex"
+# Codex directory
+if sys.platform == "win32":
+    codex_dir = home / ".codex"
+elif sys.platform == "darwin":
+    codex_dir = home / "Library" / "Application Support" / "codex"
 else:
     codex_dir = home / ".codex"
 
@@ -47,10 +53,45 @@ def restore_latest(target: Path):
                 shutil.rmtree(target)
             shutil.move(str(latest), str(target))
         else:
-            shutil.copy2(latest, target)
+            try:
+                shutil.copy2(latest, target)
+            except OSError as e:
+                print(f"Warning: could not restore {target}: {e}")
         print(f"Restored {target} <- {latest}")
     else:
         print(f"No backup found for {target}")
+
+def restore_skills_dir(target_dir: Path):
+    # Skills dirs: install.sh backs up INDIVIDUAL skill folders as skill.bak.TIMESTAMP
+    # inside the skills/ parent directory, NOT the skills dir itself
+    # So we look for *.bak.* files inside the skills directory
+    if not target_dir.exists():
+        print(f"Target skills dir does not exist: {target_dir}")
+        return
+    skill_backups = sorted(target_dir.glob("*.bak.*"), key=lambda p: p.stat().st_mtime, reverse=True)
+    if skill_backups:
+        # Group by skill name (before .bak.)
+        from collections import defaultdict
+        by_skill = defaultdict(list)
+        for bak in skill_backups:
+            # Only process directories (skills are directories, not files)
+            if not bak.is_dir():
+                continue
+            skill_name = bak.name.split(".bak.")[0]
+            by_skill[skill_name].append(bak)
+        
+        for skill_name, backups in by_skill.items():
+            latest = backups[0]
+            dst = target_dir / skill_name
+            if dst.exists():
+                shutil.rmtree(dst)
+            if latest.is_dir():
+                shutil.move(str(latest), str(dst))
+            else:
+                shutil.copy2(latest, dst)
+            print(f"Restored {dst} <- {latest}")
+    else:
+        print(f"No skill backups found in {target_dir}")
 
 # Config files
 for target_path in [
@@ -67,22 +108,42 @@ for target_path in [
 ]:
     restore_latest(target_path)
 
-# Skills directories
+# Skills directories - restore individual skill backups
 for target_dir in [
     config_dir / "opencode" / "skills",
     home / ".gemini" / "skills",
     claude_dir / "skills",
     codex_dir / "skills",
 ]:
-    backups = sorted(target_dir.parent.glob(f"{target_dir.name}.bak.*"), key=lambda p: p.stat().st_mtime, reverse=True)
+    restore_skills_dir(target_dir)
+
+# Restore repo's custom-skills directory (source of truth) - backed up as custom-skills.bak.TIMESTAMP at repo root
+repo_root = Path(os.environ.get("OMNI_REPO_ROOT", str(Path.cwd())))
+repo_root = repo_root.expanduser()
+# Also check common locations if OMNI_REPO_ROOT not set
+repo_locations = [
+    repo_root,
+    Path.cwd(),
+]
+repo_custom_skills_restored = False
+for rl in repo_locations:
+    if not rl:
+        continue
+    repo_root = rl if rl.is_dir() else rl.parent
+    # Look for backup at repo root: custom-skills.bak.TIMESTAMP
+    backups = sorted(repo_root.glob("custom-skills.bak.*"), key=lambda p: p.stat().st_mtime, reverse=True)
     if backups:
-        latest_bak = backups[0]
-        if target_dir.exists():
-            shutil.rmtree(target_dir)
-        shutil.move(str(latest_bak), str(target_dir))
-        print(f"Restored {target_dir} <- {latest_bak}")
-    else:
-        print(f"No backup found for {target_dir}")
+        latest = backups[0]
+        target = repo_root / "custom-skills"
+        if target.exists():
+            shutil.rmtree(target)
+        shutil.move(str(latest), str(target))
+        print(f"Restored repo custom-skills <-> {latest}")
+        repo_custom_skills_restored = True
+        break
+
+if not repo_custom_skills_restored:
+    print("No repo custom-skills backup found to restore")
 
 print("Rollback complete.")
 PY
