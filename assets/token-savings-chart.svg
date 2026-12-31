@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
+<rect width="1200" height="900" fill="#0d1117"/>
+<text x="600" y="48" text-anchor="middle" font-size="26" font-weight="800" fill="#e6edf3">Token and cost impact</text>
+<g>
+<rect x="50" y="80" width="530" height="360" rx="14" fill="#161b22" stroke="#30363d"/>
+<text x="315" y="116" text-anchor="middle" font-size="17" font-weight="700" fill="#e6edf3">Tokens per typical task</text>
+<line x1="110" y1="410" x2="550" y2="410" stroke="#30363d"/>
+<g font-size="12" fill="#8b949e"><text x="104" y="414" text-anchor="end">0</text><text x="104" y="368" text-anchor="end">5k</text><text x="104" y="322" text-anchor="end">10k</text><text x="104" y="276" text-anchor="end">15k</text><text x="104" y="230" text-anchor="end">20k</text><text x="104" y="184" text-anchor="end">25k</text></g>
+<g stroke="#21262d"><line x1="110" y1="364" x2="550" y2="364"/><line x1="110" y1="318" x2="550" y2="318"/><line x1="110" y1="272" x2="550" y2="272"/><line x1="110" y1="226" x2="550" y2="226"/><line x1="110" y1="180" x2="550" y2="180"/></g>
+<rect x="170" y="198" width="44" height="212" fill="#e5534b"/><rect x="218" y="343" width="44" height="67" fill="#3fb950"/>
+<text x="192" y="190" text-anchor="middle" font-size="12" fill="#e6edf3">23,000</text><text x="240" y="335" text-anchor="middle" font-size="12" fill="#e6edf3">7,250</text>
+<rect x="320" y="272" width="44" height="138" fill="#e5534b"/><rect x="368" y="362" width="44" height="48" fill="#3fb950"/>
+<text x="342" y="264" text-anchor="middle" font-size="12" fill="#e6edf3">15,000</text><text x="390" y="354" text-anchor="middle" font-size="12" fill="#e6edf3">5,250</text>
+<rect x="470" y="337" width="44" height="73" fill="#e5534b"/><rect x="518" y="392" width="44" height="18" fill="#3fb950"/>
+<text x="492" y="329" text-anchor="middle" font-size="12" fill="#e6edf3">8,000</text><text x="540" y="384" text-anchor="middle" font-size="12" fill="#e6edf3">2,000</text>
+<g font-size="13" fill="#8b949e" text-anchor="middle"><text x="216" y="432">Total</text><text x="366" y="432">Input</text><text x="516" y="432">Output</text></g>
+<rect x="420" y="132" width="12" height="12" fill="#e5534b"/><text x="438" y="143" font-size="12" fill="#e6edf3">Baseline</text>
+<rect x="420" y="150" width="12" height="12" fill="#3fb950"/><text x="438" y="161" font-size="12" fill="#e6edf3">omni-agent</text>
+</g>
+<g>
+<rect x="620" y="80" width="530" height="360" rx="14" fill="#161b22" stroke="#30363d"/>
+<text x="885" y="116" text-anchor="middle" font-size="17" font-weight="700" fill="#e6edf3">Reduction with omni-agent</text>
+<g font-size="14" fill="#8b949e" text-anchor="end"><text x="870" y="186">Total</text><text x="870" y="256">Input</text><text x="870" y="326">Output</text></g>
+<line x1="885" y1="145" x2="885" y2="390" stroke="#30363d"/>
+<rect x="885" y="160" width="196" height="42" rx="4" fill="#3fb950"/><text x="895" y="187" font-size="14" font-weight="700" fill="#0d1117">-68%</text>
+<rect x="885" y="230" width="188" height="42" rx="4" fill="#39c5cf"/><text x="895" y="257" font-size="14" font-weight="700" fill="#0d1117">-65%</text>
+<rect x="885" y="300" width="217" height="42" rx="4" fill="#3fb950"/><text x="895" y="327" font-size="14" font-weight="700" fill="#0d1117">-75%</text>
+<g font-size="12" fill="#8b949e"><text x="885" y="412" text-anchor="middle">100%</text><text x="1053" y="412" text-anchor="middle">50%</text><text x="1102" y="412" text-anchor="middle">0%</text></g>
+</g>
+<g>
+<rect x="50" y="470" width="530" height="360" rx="14" fill="#161b22" stroke="#30363d"/>
+<text x="315" y="506" text-anchor="middle" font-size="17" font-weight="700" fill="#e6edf3">Cost per 100 tasks (USD estimate)</text>
+<line x1="230" y1="530" x2="230" y2="805" stroke="#30363d"/>
+<g font-size="12.5" fill="#e6edf3" text-anchor="end"><text x="220" y="564">omni-agent (OpenRouter :free)</text><text x="220" y="610">omni-agent (paid)</text><text x="220" y="656">Manual mix</text><text x="220" y="702">Manual Claude 3.5</text><text x="220" y="748">Manual GPT-4o</text></g>
+<text x="240" y="564" font-size="13" font-weight="700" fill="#3fb950">$0 FREE</text>
+<rect x="230" y="590" width="58" height="30" rx="4" fill="#39c5cf"/><text x="296" y="611" font-size="13" fill="#e6edf3">$9.60</text>
+<rect x="230" y="636" width="180" height="30" rx="4" fill="#e5534b"/><text x="418" y="657" font-size="13" fill="#e6edf3">$30</text>
+<rect x="230" y="682" width="252" height="30" rx="4" fill="#e5534b"/><text x="490" y="703" font-size="13" fill="#e6edf3">$42</text>
+<rect x="230" y="728" width="300" height="30" rx="4" fill="#e5534b"/><text x="538" y="749" font-size="13" fill="#e6edf3">$50</text>
+<g font-size="12" fill="#8b949e"><text x="230" y="790" text-anchor="middle">0</text><text x="290" y="790" text-anchor="middle">$10</text><text x="350" y="790" text-anchor="middle">$20</text><text x="410" y="790" text-anchor="middle">$30</text><text x="470" y="790" text-anchor="middle">$40</text><text x="530" y="790" text-anchor="middle">$50</text></g>
+</g>
+<g>
+<rect x="620" y="470" width="530" height="360" rx="14" fill="#161b22" stroke="#30363d"/>
+<text x="885" y="506" text-anchor="middle" font-size="17" font-weight="700" fill="#e6edf3">Free tokens per day (OpenRouter :free)</text>
+<line x1="760" y1="540" x2="760" y2="790" stroke="#30363d"/>
+<g font-size="13" fill="#e6edf3" text-anchor="end"><text x="750" y="648">Conservative</text><text x="750" y="576">Typical</text></g>
+<rect x="760" y="558" width="233" height="36" rx="4" fill="#39c5cf"/><text x="1001" y="581" font-size="14" font-weight="700" fill="#e6edf3">500k</text>
+<rect x="760" y="630" width="93" height="36" rx="4" fill="#1f6feb"/><text x="861" y="653" font-size="14" font-weight="700" fill="#e6edf3">200k</text>
+<g font-size="12" fill="#8b949e" text-anchor="middle"><text x="760" y="764">0</text><text x="807" y="764">100k</text><text x="853" y="764">200k</text><text x="900" y="764">300k</text><text x="947" y="764">400k</text><text x="993" y="764">500k</text><text x="1040" y="764">600k</text></g>
+<text x="885" y="800" text-anchor="middle" font-size="13" fill="#8b949e">Tokens per day</text>
+</g>
+<text x="600" y="866" text-anchor="middle" font-size="13" fill="#8b949e">Estimates: free tier depends on provider availability; savings depend on task type.</text>
+</svg>

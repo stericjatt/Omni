@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
+<rect width="1400" height="620" fill="#0d1117"/>
+<text x="700" y="46" text-anchor="middle" font-size="30" font-weight="800" fill="#e6edf3">10 skill packs. 100 skills.</text>
+<text x="700" y="76" text-anchor="middle" font-size="14" fill="#8b949e">Every skill is MIT custom or pulled live from its upstream repo. Validated in CI.</text>
+<g>
+<rect x="38" y="100" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="54" y="100" width="220" height="5" rx="2.5" fill="#3fb950"/>
+<text x="56" y="140" font-size="21" font-weight="800" fill="#e6edf3">top80</text>
+<text x="56" y="160" font-size="10.5" font-weight="700" fill="#3fb950">DEFAULT</text>
+<rect x="188" y="146" width="86" height="24" rx="12" fill="#0d1117" stroke="#3fb950" stroke-width="1.5"/><text x="231" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3fb950">100 skills</text>
+<text x="56" y="196" font-size="12.5" fill="#e6edf3">Everything: 72 custom + 28</text>
+<text x="56" y="216" font-size="12.5" fill="#e6edf3">upstream. Maximum capability.</text>
+<text x="56" y="306" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack top80</text>
+</g>
+<g>
+<rect x="306" y="100" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="322" y="100" width="220" height="5" rx="2.5" fill="#f778ba"/>
+<text x="324" y="140" font-size="21" font-weight="800" fill="#e6edf3">vibecoder</text>
+<rect x="456" y="146" width="86" height="24" rx="12" fill="#0d1117" stroke="#f778ba" stroke-width="1.5"/><text x="499" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f778ba">100 skills</text>
+<text x="324" y="196" font-size="12.5" fill="#e6edf3">Ship apps fast. Vibe-first</text>
+<text x="324" y="216" font-size="12.5" fill="#e6edf3">building kit.</text>
+<text x="324" y="306" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack vibecoder</text>
+</g>
+<g>
+<rect x="574" y="100" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="590" y="100" width="220" height="5" rx="2.5" fill="#58a6ff"/>
+<text x="592" y="140" font-size="21" font-weight="800" fill="#e6edf3">minimal</text>
+<rect x="734" y="146" width="76" height="24" rx="12" fill="#0d1117" stroke="#58a6ff" stroke-width="1.5"/><text x="772" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#58a6ff">9 skills</text>
+<text x="592" y="196" font-size="12.5" fill="#e6edf3">Fast setup. Core design and</text>
+<text x="592" y="216" font-size="12.5" fill="#e6edf3">UX psychology.</text>
+<text x="592" y="306" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack minimal</text>
+</g>
+<g>
+<rect x="842" y="100" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="858" y="100" width="220" height="5" rx="2.5" fill="#f0883e"/>
+<text x="860" y="140" font-size="21" font-weight="800" fill="#e6edf3">builder</text>
+<rect x="994" y="146" width="86" height="24" rx="12" fill="#0d1117" stroke="#f0883e" stroke-width="1.5"/><text x="1037" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#f0883e">23 skills</text>
+<text x="860" y="196" font-size="12.5" fill="#e6edf3">Full-stack apps, dashboards</text>
+<text x="860" y="216" font-size="12.5" fill="#e6edf3">and data.</text>
+<text x="860" y="306" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack builder</text>
+</g>
+<g>
+<rect x="1110" y="100" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="1126" y="100" width="220" height="5" rx="2.5" fill="#bc8cff"/>
+<text x="1128" y="140" font-size="21" font-weight="800" fill="#e6edf3">creator</text>
+<rect x="1262" y="146" width="86" height="24" rx="12" fill="#0d1117" stroke="#bc8cff" stroke-width="1.5"/><text x="1305" y="163" text-anchor="middle" font-size="11.5" font-weight="700" fill="#bc8cff">15 skills</text>
+<text x="1128" y="196" font-size="12.5" fill="#e6edf3">Content, marketing, slides</text>
+<text x="1128" y="216" font-size="12.5" fill="#e6edf3">and video.</text>
+<text x="1128" y="306" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack creator</text>
+</g>
+<g>
+<rect x="38" y="350" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="54" y="350" width="220" height="5" rx="2.5" fill="#39c5cf"/>
+<text x="56" y="390" font-size="21" font-weight="800" fill="#e6edf3">all</text>
+<rect x="198" y="396" width="76" height="24" rx="12" fill="#0d1117" stroke="#39c5cf" stroke-width="1.5"/><text x="236" y="413" text-anchor="middle" font-size="11.5" font-weight="700" fill="#39c5cf">48 skills</text>
+<text x="56" y="446" font-size="12.5" fill="#e6edf3">Focused core toolkit.</text>
+<text x="56" y="556" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack all</text>
+</g>
+<g>
+<rect x="306" y="350" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="322" y="350" width="220" height="5" rx="2.5" fill="#e3b341"/>
+<text x="324" y="390" font-size="19" font-weight="800" fill="#e6edf3">token-optimized</text>
+<rect x="466" y="396" width="76" height="24" rx="12" fill="#0d1117" stroke="#e3b341" stroke-width="1.5"/><text x="504" y="413" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e3b341">13 skills</text>
+<text x="324" y="446" font-size="12.5" fill="#e6edf3">Maximum token savings.</text>
+<text x="324" y="556" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack token-optimized</text>
+</g>
+<g>
+<rect x="574" y="350" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="590" y="350" width="220" height="5" rx="2.5" fill="#e5534b"/>
+<text x="592" y="390" font-size="21" font-weight="800" fill="#e6edf3">precision</text>
+<rect x="734" y="396" width="76" height="24" rx="12" fill="#0d1117" stroke="#e5534b" stroke-width="1.5"/><text x="772" y="413" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e5534b">10 skills</text>
+<text x="592" y="446" font-size="12.5" fill="#e6edf3">High-accuracy coding and</text>
+<text x="592" y="466" font-size="12.5" fill="#e6edf3">debugging.</text>
+<text x="592" y="556" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack precision</text>
+</g>
+<g>
+<rect x="842" y="350" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="858" y="350" width="220" height="5" rx="2.5" fill="#af7ff2"/>
+<text x="860" y="390" font-size="21" font-weight="800" fill="#e6edf3">swarm-ready</text>
+<rect x="1000" y="396" width="80" height="24" rx="12" fill="#0d1117" stroke="#af7ff2" stroke-width="1.5"/><text x="1040" y="413" text-anchor="middle" font-size="11.5" font-weight="700" fill="#af7ff2">10 skills</text>
+<text x="860" y="446" font-size="12.5" fill="#e6edf3">Multi-agent projects and</text>
+<text x="860" y="466" font-size="12.5" fill="#e6edf3">large repos.</text>
+<text x="860" y="556" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack swarm-ready</text>
+</g>
+<g>
+<rect x="1110" y="350" width="252" height="232" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<rect x="1126" y="350" width="220" height="5" rx="2.5" fill="#7ee787"/>
+<text x="1128" y="390" font-size="21" font-weight="800" fill="#e6edf3">learning</text>
+<rect x="1262" y="396" width="76" height="24" rx="12" fill="#0d1117" stroke="#7ee787" stroke-width="1.5"/><text x="1300" y="413" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7ee787">10 skills</text>
+<text x="1128" y="446" font-size="12.5" fill="#e6edf3">Skill creation and prompt</text>
+<text x="1128" y="466" font-size="12.5" fill="#e6edf3">optimization.</text>
+<text x="1128" y="556" font-family="Hack, monospace" font-size="10.5" fill="#7ee787">$ bash install.sh --pack learning</text>
+</g>
+</svg>

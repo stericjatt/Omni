@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="640" viewBox="0 0 1600 640" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
+<rect width="1600" height="640" fill="#0d1117"/>
+<text x="800" y="64" text-anchor="middle" font-size="42" font-weight="800" fill="#e6edf3">One install. Every agent.</text>
+<text x="800" y="100" text-anchor="middle" font-size="21" fill="#8b949e">Real commands. No config editing.</text>
+<g>
+<rect x="30" y="126" width="500" height="478" rx="14" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+<path d="M44,126 H516 Q530,126 530,140 V172 H30 V140 Q30,126 44,126 Z" fill="#1f2630"/>
+<circle cx="54" cy="149" r="6" fill="#ff5f57"/><circle cx="74" cy="149" r="6" fill="#febc2e"/><circle cx="94" cy="149" r="6" fill="#28c840"/>
+<text x="280" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#e6edf3">1  Install</text>
+<g font-family="Hack, 'DejaVu Sans Mono', monospace" font-size="16">
+<text x="52" y="216" fill="#3fb950">$ bash install.sh --pack top80</text>
+<text x="52" y="274" fill="#58a6ff">[omniroute] Live on :20128</text>
+<text x="52" y="303" fill="#e6edf3">[opencode] merged OmniRoute + :free</text>
+<text x="52" y="332" fill="#e6edf3">[agy] merged gateway + Playwright MCP</text>
+<text x="52" y="361" fill="#e6edf3">[claude] merged ANTHROPIC_BASE_URL</text>
+<text x="52" y="390" fill="#e6edf3">[skills] installed 100 skills</text>
+<text x="52" y="419" fill="#e6edf3">[config] AGENTS.md -&gt; all 4 CLIs</text>
+<text x="52" y="448" fill="#39c5cf">[sync] auto/llama default model</text>
+<text x="52" y="477" fill="#3fb950">[doctor] all checks passed</text>
+<text x="52" y="535" fill="#e3b341">Ready. Run: opencode</text>
+</g>
+</g>
+<g>
+<rect x="550" y="126" width="500" height="478" rx="14" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+<path d="M564,126 H1036 Q1050,126 1050,140 V172 H550 V140 Q550,126 564,126 Z" fill="#1f2630"/>
+<circle cx="574" cy="149" r="6" fill="#ff5f57"/><circle cx="594" cy="149" r="6" fill="#febc2e"/><circle cx="614" cy="149" r="6" fill="#28c840"/>
+<text x="800" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#e6edf3">2  Verify</text>
+<g font-family="Hack, 'DejaVu Sans Mono', monospace" font-size="16">
+<text x="572" y="216" fill="#3fb950">$ bash scripts/doctor.sh</text>
+<text x="572" y="274" fill="#8b949e">Platform: linux (x64)</text>
+<text x="572" y="303" fill="#e6edf3">  [OK] git   [OK] node   [OK] python3</text>
+<text x="572" y="332" fill="#e6edf3">  [OK] opencode  agy  claude  codex</text>
+<text x="572" y="361" fill="#3fb950">  [LIVE] OmniRoute :20128</text>
+<text x="572" y="390" fill="#8b949e">--- Config checks ---</text>
+<text x="572" y="419" fill="#3fb950">  [VALID JSON] opencode.json</text>
+<text x="572" y="448" fill="#3fb950">  [VALID JSON] AGY config.json</text>
+<text x="572" y="477" fill="#3fb950">  [OK] skills: 100 SKILL.md folders</text>
+<text x="572" y="506" fill="#3fb950">  [OK] Playwright MCP configured</text>
+<text x="572" y="564" fill="#3fb950">All systems ready.</text>
+</g>
+</g>
+<g>
+<rect x="1070" y="126" width="500" height="478" rx="14" fill="#161b22" stroke="#30363d" stroke-width="2"/>
+<path d="M1084,126 H1556 Q1570,126 1570,140 V172 H1070 V140 Q1070,126 1084,126 Z" fill="#1f2630"/>
+<circle cx="1094" cy="149" r="6" fill="#ff5f57"/><circle cx="1114" cy="149" r="6" fill="#febc2e"/><circle cx="1134" cy="149" r="6" fill="#28c840"/>
+<text x="1320" y="156" text-anchor="middle" font-size="20" font-weight="700" fill="#e6edf3">3  Sync</text>
+<g font-family="Hack, 'DejaVu Sans Mono', monospace" font-size="16">
+<text x="1092" y="216" fill="#3fb950">$ python3 scripts/sync-agents.py</text>
+<text x="1092" y="274" fill="#8b949e">Targets: 6 agents</text>
+<text x="1092" y="303" fill="#e6edf3">  opencode   config + skills</text>
+<text x="1092" y="332" fill="#e6edf3">  agy        config + skills</text>
+<text x="1092" y="361" fill="#e6edf3">  claude     settings + CLAUDE.md</text>
+<text x="1092" y="390" fill="#e6edf3">  codex      AGENTS.md + skills</text>
+<text x="1092" y="419" fill="#e6edf3">  cursor     rules + skills</text>
+<text x="1092" y="448" fill="#e6edf3">  gemini     config + skills</text>
+<text x="1092" y="506" fill="#3fb950">$ python3 scripts/dashboard.py</text>
+<text x="1092" y="535" fill="#39c5cf">Dashboard: http://127.0.0.1:8765</text>
+<text x="1092" y="564" fill="#e3b341">Dry-run safe. Idempotent.</text>
+</g>
+</g>
+</svg>
