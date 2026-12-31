@@ -1,0 +1,124 @@
+# Getting Started with omni-agent
+
+## Prerequisites
+
+Before installing omni-agent, ensure you have:
+
+- **Node.js 18+** (for npm/npx and OmniRoute)
+- **Python 3.8+** (for sync-models.py and model translator)
+- **Git** (for cloning skill repositories)
+- One or more of these CLIs:
+  - [OpenCode](https://github.com/sst/opencode)
+  - [Antigravity (AGY)](https://github.com/google/antigravity)
+  - [Claude Code](https://github.com/anthropics/claude-code)
+  - [Codex CLI](https://github.com/openai/codex)
+
+## Installation
+
+### Quick Install (Recommended)
+
+```bash
+git clone https://github.com/stericjatt/Omni.git
+cd Omni/omni-agent
+./install.sh --pack top80
+```
+
+This installs:
+- **80 skills** (22 custom MIT + 58 curated upstream)
+- **OmniRoute** local proxy with 20+ free models
+- **Playwright MCP** for browser automation
+- **AGENTS.md** with Frontier Execution Loop rules
+- Cross-platform configs for all 4 CLIs
+
+### Preview First (Dry Run)
+
+```bash
+./install.sh --pack top80 --dry-run
+```
+
+Shows exactly what would change without writing anything.
+
+### Choose a Different Pack
+
+```bash
+./install.sh --pack minimal    # 9 core skills only
+./install.sh --pack builder    # Full-stack development
+./install.sh --pack creator    # Content & marketing
+./install.sh --pack all        # Everything in manifest
+```
+
+### Target Specific CLIs
+
+```bash
+./install.sh --targets opencode,agy    # Only OpenCode + AGY
+./install.sh --targets claude,codex    # Only Claude + Codex
+```
+
+## Post-Install
+
+After installation completes:
+
+1. **Restart your shell** or source your profile:
+   ```bash
+   source ~/.bashrc  # or ~/.zshrc
+   ```
+
+2. **Start OmniRoute** (if not auto-started):
+   ```bash
+   omniroute start
+   ```
+
+3. **Verify with doctor**:
+   ```bash
+   ./scripts/doctor.sh
+   ```
+
+4. **Launch your CLI** and start coding:
+   ```bash
+   opencode        # or agy, claude, codex
+   ```
+
+## What Gets Installed
+
+### Config Files (with timestamped backups)
+
+| CLI | Config Location | What's Added |
+|-----|-----------------|--------------|
+| OpenCode | `~/.config/opencode/opencode.json` | Providers, models, MCP, AGENTS.md |
+| AGY | `~/.gemini/config/config.json` | Gateway, verified models, native Google preserved |
+| AGY | `~/.gemini/config/mcp_config.json` | Playwright MCP |
+| Claude Code | `~/.claude/settings.json` | ANTHROPIC_BASE_URL, Playwright MCP |
+| Codex | `~/.codex/AGENTS.md` | Frontier Execution Loop rules |
+
+### Skills (80 total in top80)
+
+**Custom MIT Skills (22)**: caveman, fable-*, mem-search, cost-*, verification-*, etc.
+
+**Upstream Skills (58)**: From hotosm, obra, roundpilot, anthropic, herk, and others.
+
+### Models (via OmniRoute)
+
+- **auto/*** - Auto-routed to best free model
+- **openrouter/*:free** - 20+ free models from OpenRouter
+- **Native Google** - Preserved in AGY (not overridden)
+
+## Uninstall / Rollback
+
+```bash
+# Restore all configs from latest backup
+./scripts/rollback.sh
+
+# Or manually remove:
+# rm -rf ~/.config/opencode/skills ~/.gemini/skills ~/.claude/skills ~/.codex/skills
+# rm ~/.config/opencode/opencode.json ~/.gemini/config/config.json ~/.claude/settings.json ~/.codex/AGENTS.md
+```
+
+## Troubleshooting
+
+See [Troubleshooting Guide](troubleshooting.md) for common issues.
+
+## Next Steps
+
+- Read [Configuration Guide](configuration.md) to customize
+- Review [Model Compatibility](model-compatibility.md) for CLI-specific model IDs
+- Explore [Skill Packs](skill-packs.md) to choose the right pack

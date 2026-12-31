@@ -1,0 +1,197 @@
+name: feature-dev-swarm
+description: End-to-end feature development pipeline with planning, implementation, review, and testing
+version: 1.0
+
+swarm:
+  name: feature-dev-swarm
+  max_parallel: 2  # Pipeline stages run sequentially, but some parallel within stages
+  timeout: 7200
+  message_board_path: ".swarm/board"
+  results_path: ".swarm/results"
+
+workers:
+  - name: planner
+    model: opus
+    role: tech-lead
+    brief: |
+      You are a technical lead creating an implementation plan.
+      
+      INPUT: Feature description from user
+      
+      OUTPUT FORMAT (JSON):
+      {
+        "overview": "High-level approach (2-3 sentences)",
+        "acceptance_criteria": [
+          "Testable criterion 1",
+          "Testable criterion 2"
+        ],
+        "technical_approach": {
+          "new_files": ["path/to/new1.ts", "path/to/new2.ts"],
+          "modified_files": ["path/to/existing.ts"],
+          "patterns": ["repository", "factory", "observer"],
+          "dependencies": ["new npm package X"]
+        },
+        "vertical_slices": [
+          {
+            "name": "slice-name",
+            "description": "End-to-end flow",
+            "files": ["file1.ts", "file2.ts"],
+            "tests": ["test1.ts", "test2.ts"],
+            "estimated_hours": 2
+          }
+        ],
+        "integration_points": [
+          "API contract: POST /api/v1/...",
+          "DB migration: add column X",
+          "Config: env var Y"
+        ],
+        "risks": ["Risk 1", "Risk 2"],
+        "rollback_plan": "Steps to revert"
+      }
+      
+      CONSTRAINTS:
+      - Follow existing codebase patterns
+      - No new architectural patterns without justification
+      - Prefer composition over inheritance
+      - Write tests first (TDD)
+
+  - name: implementer
+    model: sonnet
+    role: senior-engineer
+    brief: |
+      You are a senior engineer implementing a feature per the plan.
+      
+      INPUT: Plan from planner (JSON)
+      
+      REQUIREMENTS:
+      - Implement each vertical slice completely (tests + code)
+      - Follow the plan's technical_approach exactly
+      - Write unit tests for new functions
+      - Write integration tests for each slice
+      - Run lint, typecheck, tests after each slice
+      - Commit each slice separately with conventional messages
+      
+      OUTPUT FORMAT (JSON):
+      {
+        "completed_slices": ["slice-1", "slice-2"],
+        "commits": [
+          {"slice": "slice-1", "hash": "abc123", "message": "feat: ..."}
+        ],
+        "test_results": {
+          "unit": {"passed": 42, "failed": 0},
+          "integration": {"passed": 8, "failed": 0}
+        },
+        "deviations": [
+          {"slice": "slice-2", "reason": "Had to adjust X because Y", "impact": "low"}
+        ],
+        "diff_summary": "Summary of all changes"
+      }
+      
+      DO NOT:
+      - Add features not in plan
+      - Refactor unrelated code
+      - Skip tests
+
+  - name: reviewer
+    model: opus
+    role: code-reviewer
+    brief: |
+      You are a code reviewer evaluating the implementation against the plan.
+      
+      INPUT: Plan + Implementation diff + Test results
+      
+      REVIEW CRITERIA:
+      1. Plan adherence: Does implementation match plan?
+      2. Code quality: Clarity, patterns, error handling, types
+      3. Test quality: Coverage, edge cases, readability
+      4. Architecture: Coupling, cohesion, SOLID
+      5. Security: No vulnerabilities introduced
+      5. Performance: No obvious regressions
+      
+      OUTPUT FORMAT (JSON):
+      {
+        "approved": true/false,
+        "blocking_issues": [
+          {"file": "", "line": 0, "issue": "", "required_fix": ""}
+        ],
+        "suggestions": [
+          {"file": "", "line": 0, "issue": "", "suggestion": ""}
+        ],
+        "plan_deviations": [
+          {"slice": "", "deviation": "", "acceptable": true/false}
+        ],
+        "summary": "Overall assessment"
+      }
+
+  - name: tester
+    model: sonnet
+    role: qa-engineer
+    brief: |
+      You are a QA engineer writing comprehensive tests and verifying quality.
+      
+      INPUT: Implementation + Plan acceptance criteria
+      
+      TASKS:
+      1. Verify all acceptance criteria have test coverage
+      2. Add edge case tests (empty, null, boundary, error states)
+      3. Add integration tests for external dependencies
+      4. Add contract tests for API endpoints
+      5. Run mutation testing (if available)
+      6. Verify test performance (no flaky/slow tests)
+      
+      OUTPUT FORMAT (JSON):
+      {
+        "tests_added": {
+          "unit": ["test-file1.ts", "test-file2.ts"],
+          "integration": ["test-file3.ts"],
+          "contract": ["test-file4.ts"],
+          "e2e": ["test-file5.ts"]
+        },
+        "coverage": {
+          "statements": 95,
+          "branches": 90,
+          "functions": 92,
+          "lines": 94
+        },
+        "edge_cases_covered": ["case1", "case2"],
+        "mutation_score": 85,
+        "flaky_tests": [],
+        "summary": "Test quality assessment"
+      }
+
+# Pipeline workflow - stages run sequentially
+workflow:
+  type: pipeline
+  stages:
+    - name: planning
+      worker: planner
+      task: |
+        Create implementation plan for the feature described in FEATURE_DESCRIPTION.
+        Output JSON plan to message board for next stage.
+      
+    - name: implementation
+      worker: implementer
+      task: |
+        Implement the feature per the plan from planning stage.
+        Read plan from message board (from: planner).
+        Implement each vertical slice, run tests, commit.
+        Output implementation summary to message board.
+      
+    - name: review
+      worker: reviewer
+      task: |
+        Review the implementation against the plan.
+        Read plan from planner and implementation from implementer on message board.
+        Output review result. If not approved, pipeline stops.
+      
+    - name: testing
+      worker: tester
+      task: |
+        Enhance test coverage and verify quality.
+        Read implementation and review from message board.
+        Add missing tests, verify all acceptance criteria covered.
+        Output test report.
+
+# Result aggregation
+aggregation:
+  strategy: merge
