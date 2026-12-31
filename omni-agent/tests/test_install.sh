@@ -12,6 +12,8 @@ ROLLBACK_SCRIPT="$REPO_DIR/scripts/rollback.sh"
 # Test setup
 TEST_HOME=$(mktemp -d -t omni-agent-test-XXXXXX)
 export HOME="$TEST_HOME"
+# Isolate from the host's XDG layout so target detection and paths are deterministic
+unset XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME XDG_STATE_HOME
 # Never download or start a real OmniRoute during tests
 export OMNIROUTE_SKIP_INSTALL=1
 
