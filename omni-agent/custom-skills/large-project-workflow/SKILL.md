@@ -1,3 +1,8 @@
+---
+name: large-project-workflow
+description: Use for large multi-file projects that need worktree isolation, vertical slices, integration checkpoints, and safe rollback points.
+---
+
 # Large Project Workflow Skill
 
 Patterns for managing large projects with git worktree isolation, vertical slice delivery, integration checkpoints, and rollback strategies.
