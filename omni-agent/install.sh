@@ -137,12 +137,23 @@ home = get_home_dir()
 config_dir = get_config_dir()
 ts = datetime.now().strftime("%Y%m%d_%H%M%S")
 
+def backup_target(path: Path) -> Path:
+    """Return a unique .bak.<timestamp> path so rapid reruns never collide."""
+    base = f"{path}.bak.{ts}"
+    candidate = Path(base)
+    n = 1
+    while candidate.exists():
+        candidate = Path(f"{base}_{n}")
+        n += 1
+    return candidate
+
 def backup(path: Path):
     if path.exists():
+        dst = backup_target(path)
         if path.is_dir():
-            shutil.move(str(path), f"{path}.bak.{ts}")
+            shutil.move(str(path), str(dst))
         else:
-            shutil.copy2(path, f"{path}.bak.{ts}")
+            shutil.copy2(path, dst)
 
 stage_timers = {}
 def stage_start(name):
@@ -365,7 +376,7 @@ for label, sdir in target_dirs.items():
         if cs.is_dir() and (cs / "SKILL.md").is_file():
             dst = sdir / cs.name
             if dst.exists():
-                shutil.move(str(dst), f"{dst}.bak.{ts}")
+                shutil.move(str(dst), str(backup_target(dst)))
             shutil.copytree(cs, dst)
 
 agents_map = {
@@ -469,7 +480,7 @@ with tempfile.TemporaryDirectory(prefix="omni-agent-") as tmp:
                         actual_src = alt
                 dst = sdir / out_name
                 if dst.exists():
-                    shutil.move(str(dst), f"{dst}.bak.{ts}")
+                    shutil.move(str(dst), str(backup_target(dst)))
                 shutil.copytree(actual_src, dst, ignore=shutil.ignore_patterns(".git"))
             upstream_installed += 1
             current_skill += 1
