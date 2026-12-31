@@ -9,17 +9,21 @@ PACK="top80"
 TARGETS="auto"
 DRY_RUN=0
 USE_OMNIROUTE=1
+SWARM=0
+DASHBOARD=0
 PARALLEL_CLONES=8
 CACHE_DIR="${OMNI_AGENT_CACHE:-$HOME/.cache/omni-agent}"
 NO_CACHE=0
+BASE_URL="${OMNIROUTE_BASE_URL:-http://127.0.0.1:20128}"
+API_KEY="${OMNIROUTE_API_KEY:-sk_omniroute}"
 
 usage() {
   cat << 'HELP'
-Usage: ./install.sh [--pack top80|minimal|builder|creator|all] [--targets auto|opencode,agy,claude,codex] [--no-omniroute] [--dry-run] [--parallel N] [--cache-dir DIR] [--no-cache]
+Usage: ./install.sh [--pack top80|minimal|builder|creator|all|token-optimized|precision|swarm-ready|learning] [--targets auto|opencode,agy,claude,codex] [--no-omniroute] [--dry-run] [--swarm] [--dashboard] [--parallel N] [--cache-dir DIR] [--no-cache]
 
 Fully automated setup: installs curated GitHub skills, custom MIT skills,
 shared Frontier Execution Loop AGENTS.md, OmniRoute + OpenRouter :free models,
-Playwright MCP, live model sync, and runs doctor verification.
+Playwright MCP, live model sync with cross-CLI model translation, and runs doctor verification.
 
 Options:
   --parallel N       Max parallel git clones (default: 8)
@@ -34,6 +38,8 @@ while [[ $# -gt 0 ]]; do
     --targets) TARGETS="$2"; shift 2 ;;
     --no-omniroute) USE_OMNIROUTE=0; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
+    --swarm) SWARM=1; shift ;;
+    --dashboard) DASHBOARD=1; shift ;;
     --parallel) PARALLEL_CLONES="$2"; shift 2 ;;
     --cache-dir) CACHE_DIR="$2"; shift 2 ;;
     --no-cache) NO_CACHE=1; CACHE_DIR=""; shift ;;
@@ -48,7 +54,7 @@ timer_elapsed() { echo "$(echo "$(date +%s.%N) - $1" | bc -l 2>/dev/null || echo
 format_time() { printf "%.2fs" "$1"; }
 
 START_TOTAL=$(timer_start)
-echo "omni-agent installer | pack=$PACK | targets=$TARGETS | omniroute=$USE_OMNIROUTE | dry_run=$DRY_RUN | parallel=$PARALLEL_CLONES"
+echo "omni-agent installer | pack=$PACK | targets=$TARGETS | omniroute=$USE_OMNIROUTE | swarm=$SWARM | dashboard=$DASHBOARD | dry_run=$DRY_RUN | parallel=$PARALLEL_CLONES"
 echo "Platform: $PLATFORM_OS ($PLATFORM_ARCH)"
 
 PYTHON_CMD="$(get_python_cmd)"
@@ -57,7 +63,7 @@ export PYTHON_CMD
 # Pass monotonic start time to Python
 PY_START=$(python3 -c "import time; print(time.perf_counter())")
 
-"$PYTHON_CMD" - "$SCRIPT_DIR" "$PACK" "$TARGETS" "$DRY_RUN" "$USE_OMNIROUTE" "$PARALLEL_CLONES" "$CACHE_DIR" "$NO_CACHE" "$PY_START" << 'PYEOF'
+"$PYTHON_CMD" - "$SCRIPT_DIR" "$PACK" "$TARGETS" "$DRY_RUN" "$USE_OMNIROUTE" "$SWARM" "$DASHBOARD" "$PARALLEL_CLONES" "$CACHE_DIR" "$NO_CACHE" "$PY_START" "$BASE_URL" "$API_KEY" << 'PYEOF'
 import json
 import os
 import shutil
@@ -75,10 +81,14 @@ pack = sys.argv[2]
 targets_arg = sys.argv[3]
 dry_run = sys.argv[4] == "1"
 use_omniroute = sys.argv[5] == "1"
-parallel_clones = int(sys.argv[6])
-cache_dir = sys.argv[7]
-no_cache = sys.argv[8] == "1"
-start_total = float(sys.argv[9])
+swarm = sys.argv[6] == "1"
+dashboard = sys.argv[7] == "1"
+parallel_clones = int(sys.argv[8])
+cache_dir = sys.argv[9]
+no_cache = sys.argv[10] == "1"
+start_total = float(sys.argv[11])
+BASE_URL = sys.argv[12]
+API_KEY = sys.argv[13]
 
 manifest = json.loads((repo_dir / "skills-manifest.json").read_text(encoding="utf-8"))
 if pack not in manifest["packs"]:
@@ -133,6 +143,13 @@ home = get_home_dir()
 config_dir = get_config_dir()
 ts = datetime.now().strftime("%Y%m%d_%H%M%S")
 
+def backup(path: Path):
+    if path.exists():
+        if path.is_dir():
+            shutil.move(str(path), f"{path}.bak.{ts}")
+        else:
+            shutil.copy2(path, f"{path}.bak.{ts}")
+
 # Timer functions
 stage_timers = {}
 def stage_start(name):
@@ -175,9 +192,35 @@ if dry_run:
     print("Dry run complete — no files written.")
     sys.exit(0)
 
+# Install swarm orchestrator & terminal dashboard scripts if requested
+if swarm:
+    stage_start("swarm_orchestrator")
+    for label, sdir in target_dirs.items():
+        sdir.mkdir(parents=True, exist_ok=True)
+        dst = sdir / "swarm-orchestrator"
+        if dst.exists():
+            backup(dst)
+        shutil.copy2(repo_dir / "scripts/swarm_orchestrator.py", dst)
+    print(f"[swarm] Installed swarm_orchestrator.py to {len(target_dirs)} target(s)")
+    stage_end("swarm_orchestrator")
+
+if dashboard:
+    stage_start("terminal_dashboard")
+    for label, sdir in target_dirs.items():
+        sdir.mkdir(parents=True, exist_ok=True)
+        dst = sdir / "terminal-dashboard"
+        if dst.exists():
+            backup(dst)
+        shutil.copy2(repo_dir / "scripts/terminal_dashboard.py", dst)
+    print(f"[dashboard] Installed terminal_dashboard.py to {len(target_dirs)} target(s)")
+    stage_end("terminal_dashboard")
+
 def backup(path: Path):
     if path.exists():
-        shutil.copy2(path, f"{path}.bak.{ts}")
+        if path.is_dir():
+            shutil.move(str(path), f"{path}.bak.{ts}")
+        else:
+            shutil.copy2(path, f"{path}.bak.{ts}")
 
 def omniroute_live(url="http://127.0.0.1:20128/v1/models"):
     try:
@@ -269,7 +312,7 @@ if "agy" in target_dirs:
         agy_cfg.setdefault("gateway", {})
         agy_cfg["gateway"].update({
             "enabled": True,
-            "url": "http://127.0.1.1:20128",
+            "url": "http://127.0.0.1:20128",
             "apiKey": os.environ.get("OMNIROUTE_API_KEY", "sk_omniroute"),
             "wireProtocol": "openai",
         })
@@ -444,9 +487,13 @@ custom_count = len([cs for cs in (repo_dir / "custom-skills").iterdir() if cs.is
 print(f"Custom skills installed: {custom_count}")
 stage_end("git_clones")
 
-# 7. Auto-sync live models if OmniRoute is reachable
+# 7. Auto-sync live models with cross-CLI translation if OmniRoute is reachable
 if use_omniroute and omniroute_live():
+    # Use model_translator for cross-CLI translation
+    subprocess.run([sys.executable, str(repo_dir / "scripts/model_translator.py"), "--base-url", BASE_URL, "--api-key", API_KEY], check=False)
+    # Legacy sync for backward compat
     subprocess.run([sys.executable, str(repo_dir / "scripts/sync-models.py")], check=False)
+
 
 # 8. Auto-run doctor verification
 subprocess.run([str(repo_dir / "scripts/doctor.sh")], check=False)

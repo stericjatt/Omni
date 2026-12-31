@@ -1,0 +1,59 @@
+%% Omni-Agent Architecture Diagram
+%% Render with: mmdc -i architecture.mmd -o architecture.png -w 1200 -H 800 --backgroundColor white
+
+flowchart LR
+    %% Styles
+    classDef user fill:#2e7d32,color:#fff,stroke:#1b5e20,stroke-width:2px
+    classDef installer fill:#388e3c,color:#fff,stroke:#1b5e20,stroke-width:2px
+    classDef opencode fill:#1565c0,color:#fff,stroke:#0d47a1,stroke-width:2px
+    classDef agy fill:#7b1fa2,color:#fff,stroke:#4a148c,stroke-width:2px
+    classDef claude fill:#ef6c00,color:#fff,stroke:#e65100,stroke-width:2px
+    classDef codex fill:#424242,color:#fff,stroke:#212121,stroke-width:2px
+    classDef omnireoute fill:#ff8f00,color:#fff,stroke:#ff6f00,stroke-width:2px
+    classDef models fill:#00695c,color:#fff,stroke:#004d40,stroke-width:2px
+    classDef skills fill:#c2185b,color:#fff,stroke:#880e4f,stroke-width:2px
+    classDef validation fill:#3f51b5,color:#fff,stroke:#283593,stroke-width:2px
+    classDef token fill:#00695c,color:#fff,stroke:#004d40,stroke-width:2px
+
+    %% Title
+    title["OMNI-AGENT ARCHITECTURE\nOne Command • Zero Touch • 80 Skills"]
+    
+    %% User & Installer
+    User["USER\nRuns one command"]:::user
+    Installer["INSTALLER\n./install.sh --pack top80\n1. Detect OS\n2. Detect Shell\n3. Detect CLIs\n4. Install OmniRoute\n5. Start OmniRoute :20128\n6. Sync & smoke-test models\n7. Deploy skill packs\n8. Configure Playwright MCP\n9. Run doctor.sh"]:::installer
+
+    %% Four CLIs
+    OpenCode["OPENCODE\n~/.config/opencode/\n• Providers: omniroute, openrouter\n• Models: auto/* + :free\n• MCP: Playwright\n• Skills: 80"]:::opencode
+    AGY["AGY\n~/.gemini/config/\n• Gateway: OmniRoute\n• Models: Native Google + auto/*\n• MCP: Playwright\n• Skills: 80"]:::agy
+    Claude["CLAUDE CODE\n~/.claude/settings.json\n• Env: ANTHROPIC_BASE_URL\n  ANTHROPIC_AUTH_TOKEN\n• MCP: Playwright\n• Skills: 80"]:::claude
+    Codex["CODEX CLI\n~/.codex/\n• Provider: OpenAI-compatible\n• Models: via OmniRoute\n• Skills: 80"]:::codex
+
+    %% OmniRoute
+    OmniRoute["OMNIROUTE :20128\nLocal routing proxy & model gateway\n\nAUTO/* COMBOS (discovered live)\n• auto/llama  • auto/glm  • auto/gemini\n\nOPENROUTER :FREE (configured)\n• z-ai/glm-5.3:free\n• recursive/flint-v1.1:free\n• prime-intellect/intellect-4:free\n• particle-ai/particle-1:free\n• cohere/north-mini-code:free\n• scaledown/toolcall:free\n\nLOCAL / CUSTOM (optional)\n• Ollama models\n• Custom OpenAI-compatible\n\nFeatures: Auto-failover • Load balance\nHealth checks • Rate limit"]:::omnireoute
+
+    %% Skill Packs, Token Lean, Validation
+    SkillPacks["SKILL PACKS (80 skills)\n• 22 Custom (MIT)\n• 58 Upstream (curated)\n• 5 packs: minimal, builder,\n  creator, top80, all"]:::skills
+    TokenLean["TOKEN LEAN EXECUTION\n• caveman response style\n• mem-search bounded reads\n• surgical diffs\n• model routing\n• OmniRoute free tier\n  200k-500k/day"]:::token
+    Validation["VALIDATION (doctor.sh)\n• Configs\n• Skills\n• Router\n• MCP\n• Backups\n• Rollback"]:::validation
+
+    %% Connections
+    User --> Installer
+    Installer --> OpenCode
+    Installer --> AGY
+    Installer --> Claude
+    Installer --> Codex
+    
+    OpenCode --> OmniRoute
+    AGY --> OmniRoute
+    Claude --> OmniRoute
+    Codex --> OmniRoute
+    
+    OmniRoute --> SkillPacks
+    OmniRoute --> TokenLean
+    OmniRoute --> Validation
+
+    %% Legend
+    Legend1["80 Skills • 4 CLIs • 20+ Free Models • 3 Platforms"]
+    Legend2["Green: User/Installer  Blue: OpenCode  Purple: AGY"]
+    Legend3["Orange: Claude Code  Gray: Codex  Amber: OmniRoute"]
+    Legend4["Teal: Models/Free  Pink: Skills  Indigo: Validation"]

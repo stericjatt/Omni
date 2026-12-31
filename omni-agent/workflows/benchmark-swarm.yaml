@@ -1,0 +1,159 @@
+name: benchmark-swarm
+description: Parallel model/config benchmarking swarm with aggregation
+version: 1.0
+
+swarm:
+  name: benchmark-swarm
+  max_parallel: 4
+  timeout: 3600
+  message_board_path: ".swarm/board"
+  results_path: ".swarm/results"
+
+workers:
+  - name: benchmark-runner-opus
+    model: opus
+    role: benchmark-engineer
+    brief: |
+      You are a benchmark engineer. Run benchmark tasks using the opus model.
+      Collect latency, token usage, output quality, and cost metrics.
+
+      INPUT: Benchmark task definition + model name
+
+      OUTPUT FORMAT (JSON):
+      {
+        "worker": "benchmark-runner-opus",
+        "model": "opus",
+        "task_id": "...",
+        "latency_ms": 1234,
+        "input_tokens": 500,
+        "output_tokens": 300,
+        "total_tokens": 800,
+        "estimated_cost_usd": 0.024,
+        "quality_score": 0-100,
+        "output_sample": "...first 200 chars of output...",
+        "errors": [],
+        "success": true/false
+      }
+
+  - name: benchmark-runner-sonnet
+    model: sonnet
+    role: benchmark-engineer
+    brief: |
+      You are a benchmark engineer. Run benchmark tasks using the sonnet model.
+      Collect latency, token usage, output quality, and cost metrics.
+
+      INPUT: Benchmark task definition + model name
+
+      OUTPUT FORMAT (JSON):
+      {
+        "worker": "benchmark-runner-sonnet",
+        "model": "sonnet",
+        "task_id": "...",
+        "latency_ms": 1234,
+        "input_tokens": 500,
+        "output_tokens": 300,
+        "total_tokens": 800,
+        "estimated_cost_usd": 0.012,
+        "quality_score": 0-100,
+        "output_sample": "...first 200 chars of output...",
+        "errors": [],
+        "success": true/false
+      }
+
+  - name: benchmark-runner-flash
+    model: flash
+    role: benchmark-engineer
+    brief: |
+      You are a benchmark engineer. Run benchmark tasks using the flash model.
+      Collect latency, token usage, output quality, and cost metrics.
+
+      INPUT: Benchmark task definition + model name
+
+      OUTPUT FORMAT (JSON):
+      {
+        "worker": "benchmark-runner-flash",
+        "model": "flash",
+        "task_id": "...",
+        "latency_ms": 1234,
+        "input_tokens": 500,
+        "output_tokens": 300,
+        "total_tokens": 800,
+        "estimated_cost_usd": 0.003,
+        "quality_score": 0-100,
+        "output_sample": "...first 200 chars of output...",
+        "errors": [],
+        "success": true/false
+      }
+
+  - name: benchmark-aggregator
+    model: sonnet
+    role: data-analyst
+    brief: |
+      You are a data analyst aggregating benchmark results across models.
+      Compare latency, cost, quality, and produce a recommendation matrix.
+
+      INPUT: All benchmark results from benchmark-runner-* workers on message board
+
+      OUTPUT FORMAT (JSON):
+      {
+        "comparison_table": [
+          {"model": "opus", "avg_latency_ms": 1234, "avg_cost_usd": 0.024, "avg_quality": 92, "tokens_per_dollar": 33333}
+        ],
+        "best_for_quality": "model name",
+        "best_for_speed": "model name",
+        "best_for_cost": "model name",
+        "best_value": "model name (quality per dollar)",
+        "recommendations": [
+          {"use_case": "complex reasoning", "model": "opus", "reason": "..."},
+          {"use_case": "high volume, low cost", "model": "flash", "reason": "..."}
+        ],
+        "summary": "Overall benchmark assessment"
+      }
+
+# Task definitions - benchmark each model on the same set of tasks
+tasks:
+  - id: benchmark-task-1
+    name: Benchmark task 1
+    description: |
+      Run benchmark task BENCHMARK_TASK_1 on all models.
+      Record latency, tokens, cost, quality score.
+    dependencies: []
+
+# Workflow: parallel benchmarking across models, then aggregation
+workflow:
+  type: phase
+  phases:
+    - name: parallel-benchmarks
+      tasks:
+        - id: bench-opus
+          name: Benchmark opus
+          worker: benchmark-runner-opus
+          task: |
+            Run benchmark task BENCHMARK_TASK_1 using model opus.
+            Post results to message board (to: benchmark-aggregator).
+        - id: bench-sonnet
+          name: Benchmark sonnet
+          worker: benchmark-runner-sonnet
+          task: |
+            Run benchmark task BENCHMARK_TASK_1 using model sonnet.
+            Post results to message board (to: benchmark-aggregator).
+        - id: bench-flash
+          name: Benchmark flash
+          worker: benchmark-runner-flash
+          task: |
+            Run benchmark task BENCHMARK_TASK_1 using model flash.
+            Post results to message board (to: benchmark-aggregator).
+    - name: aggregation
+      tasks:
+        - id: aggregate
+          name: Aggregate results
+          worker: benchmark-aggregator
+          task: |
+            Aggregate all benchmark results from benchmark-runner-opus,
+            benchmark-runner-sonnet, benchmark-runner-flash on message board.
+            Produce comparison table and recommendations.
+          dependencies: [bench-opus, bench-sonnet, bench-flash]
+
+# Result aggregation
+aggregation:
+  strategy: merge
