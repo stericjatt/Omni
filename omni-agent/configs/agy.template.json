@@ -1,0 +1,14 @@
+{
+  "gateway": {
+    "enabled": true,
+    "url": "http://127.0.0.1:20128",
+    "apiKey": "sk_omniroute",
+    "wireProtocol": "openai"
+  },
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    }
+  }
+}
