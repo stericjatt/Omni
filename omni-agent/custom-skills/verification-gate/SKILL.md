@@ -1,3 +1,8 @@
+---
+name: verification-gate
+description: Use before claiming work is complete to run verification commands and require evidence before assertions.
+---
+
 # verification-gate
 
 **Summary:** Hard stop before claiming work is complete — requires running verification commands and confirming output before making any success claims; evidence before assertions always.

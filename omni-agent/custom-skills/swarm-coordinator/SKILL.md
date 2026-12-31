@@ -1,3 +1,8 @@
+---
+name: swarm-coordinator
+description: Use to coordinate parallel agents on a shared message board, assign tasks, monitor progress, and aggregate results.
+---
+
 # swarm-coordinator
 
 **Summary:** Manages a swarm of agents working on a shared message board — spawns workers, assigns tasks, monitors progress, and aggregates results.

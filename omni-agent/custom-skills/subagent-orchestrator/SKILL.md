@@ -1,3 +1,8 @@
+---
+name: subagent-orchestrator
+description: Use to plan work, delegate independent tasks to subagents, review output, and integrate results with verification gates.
+---
+
 # subagent-orchestrator
 
 **Summary:** Orchestrates subagent-driven development — plans work, delegates to specialized subagents, reviews their output, and integrates results with verification gates.
