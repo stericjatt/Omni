@@ -1,19 +1,30 @@
 #!/usr/bin/env bash
+# omni-agent installer - cross-platform (Linux, macOS, Windows via Git Bash/WSL)
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/scripts/platform.sh"
+
 PACK="top80"
 TARGETS="auto"
 DRY_RUN=0
 USE_OMNIROUTE=1
+PARALLEL_CLONES=8
+CACHE_DIR="${OMNI_AGENT_CACHE:-$HOME/.cache/omni-agent}"
+NO_CACHE=0
 
 usage() {
   cat << 'HELP'
-Usage: ./install.sh [--pack top80|minimal|builder|creator|all] [--targets auto|opencode,agy,claude,codex] [--no-omniroute] [--dry-run]
+Usage: ./install.sh [--pack top80|minimal|builder|creator|all] [--targets auto|opencode,agy,claude,codex] [--no-omniroute] [--dry-run] [--parallel N] [--cache-dir DIR] [--no-cache]
 
 Fully automated setup: installs curated GitHub skills, custom MIT skills,
 shared Frontier Execution Loop AGENTS.md, OmniRoute + OpenRouter :free models,
 Playwright MCP, live model sync, and runs doctor verification.
+
+Options:
+  --parallel N       Max parallel git clones (default: 8)
+  --cache-dir DIR    Cache directory for cloned repos (default: ~/.cache/omni-agent)
+  --no-cache         Disable cache, always fresh clone
 HELP
 }
 
@@ -23,14 +34,30 @@ while [[ $# -gt 0 ]]; do
     --targets) TARGETS="$2"; shift 2 ;;
     --no-omniroute) USE_OMNIROUTE=0; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
+    --parallel) PARALLEL_CLONES="$2"; shift 2 ;;
+    --cache-dir) CACHE_DIR="$2"; shift 2 ;;
+    --no-cache) NO_CACHE=1; CACHE_DIR=""; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Unknown flag: $1"; usage; exit 1 ;;
   esac
 done
 
-echo "omni-agent installer | pack=$PACK | targets=$TARGETS | omniroute=$USE_OMNIROUTE | dry_run=$DRY_RUN"
+# Timer functions
+timer_start() { echo $(date +%s.%N); }
+timer_elapsed() { echo "$(echo "$(date +%s.%N) - $1" | bc -l 2>/dev/null || echo "0")"; }
+format_time() { printf "%.2fs" "$1"; }
 
-python3 - "$SCRIPT_DIR" "$PACK" "$TARGETS" "$DRY_RUN" "$USE_OMNIROUTE" << 'PY'
+START_TOTAL=$(timer_start)
+echo "omni-agent installer | pack=$PACK | targets=$TARGETS | omniroute=$USE_OMNIROUTE | dry_run=$DRY_RUN | parallel=$PARALLEL_CLONES"
+echo "Platform: $PLATFORM_OS ($PLATFORM_ARCH)"
+
+PYTHON_CMD="$(get_python_cmd)"
+export PYTHON_CMD
+
+# Pass monotonic start time to Python
+PY_START=$(python3 -c "import time; print(time.perf_counter())")
+
+"$PYTHON_CMD" - "$SCRIPT_DIR" "$PACK" "$TARGETS" "$DRY_RUN" "$USE_OMNIROUTE" "$PARALLEL_CLONES" "$CACHE_DIR" "$NO_CACHE" "$PY_START" << 'PYEOF'
 import json
 import os
 import shutil
@@ -39,6 +66,7 @@ import sys
 import tempfile
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 
@@ -47,32 +75,89 @@ pack = sys.argv[2]
 targets_arg = sys.argv[3]
 dry_run = sys.argv[4] == "1"
 use_omniroute = sys.argv[5] == "1"
+parallel_clones = int(sys.argv[6])
+cache_dir = sys.argv[7]
+no_cache = sys.argv[8] == "1"
+start_total = float(sys.argv[9])
 
 manifest = json.loads((repo_dir / "skills-manifest.json").read_text(encoding="utf-8"))
 if pack not in manifest["packs"]:
     raise SystemExit(f"Invalid pack '{pack}'. Choose from: {', '.join(manifest['packs'])}")
 
 selected_ids = set(manifest["packs"][pack])
-home = Path.home()
+
+# Cross-platform home and config detection
+def get_home_dir():
+    # Use HOME env var first (for testing), then platform default
+    home_env = os.environ.get("HOME")
+    if home_env:
+        return Path(home_env)
+    if os.name == "nt":
+        return Path(os.environ.get("USERPROFILE", ""))
+    return Path.home()
+
+def get_config_dir():
+    home = get_home_dir()
+    if os.name == "nt":
+        return Path(os.environ.get("LOCALAPPDATA", home / "AppData" / "Local"))
+    xdg = os.environ.get("XDG_CONFIG_HOME")
+    if xdg:
+        return Path(xdg)
+    return home / ".config"
+
+def get_data_dir():
+    home = get_home_dir()
+    if os.name == "nt":
+        return Path(os.environ.get("LOCALAPPDATA", home / "AppData" / "Local"))
+    xdg = os.environ.get("XDG_DATA_HOME")
+    if xdg:
+        return Path(xdg)
+    return home / ".local" / "share"
+
+def get_shell_profiles():
+    home = get_home_dir()
+    if os.name == "nt":
+        return [
+            home / "Documents" / "WindowsPowerShell" / "Microsoft.PowerShell_profile.ps1",
+            home / ".bashrc",
+            home / ".zshrc",
+        ]
+    return [
+        home / ".bashrc",
+        home / ".zshrc",
+        home / ".profile",
+        home / ".bash_profile",
+    ]
+
+home = get_home_dir()
+config_dir = get_config_dir()
 ts = datetime.now().strftime("%Y%m%d_%H%M%S")
 
-# 1. Detect targets
+# Timer functions
+stage_timers = {}
+def stage_start(name):
+    stage_timers[name] = time.perf_counter()
+    print(f"[{name}] Starting...")
+
+def stage_end(name):
+    if name in stage_timers:
+        elapsed = time.perf_counter() - stage_timers[name]
+        print(f"[{name}] Completed in {elapsed:.2f}s")
+
+# 1. Detect targets with cross-platform paths
 mapping = {
-    "opencode": home / ".config/opencode/skills",
-    "agy": home / ".gemini/skills",
-    "claude": home / ".claude/skills",
-    "codex": home / ".codex/skills",
+    "opencode": config_dir / "opencode" / "skills",
+    "agy": home / ".gemini" / "skills",
+    "claude": home / ".claude" / "skills",
+    "codex": home / ".codex" / "skills",
 }
 target_dirs = {}
 if targets_arg == "auto":
-    if (home / ".config/opencode").exists() or shutil.which("opencode"):
-        target_dirs["opencode"] = mapping["opencode"]
-    if (home / ".gemini").exists() or shutil.which("agy"):
-        target_dirs["agy"] = mapping["agy"]
-    if (home / ".claude").exists() or shutil.which("claude"):
-        target_dirs["claude"] = mapping["claude"]
-    if (home / ".codex").exists() or shutil.which("codex"):
-        target_dirs["codex"] = mapping["codex"]
+    for name, path in mapping.items():
+        config_parent = path.parent
+        cli_name = name if name != "agy" else "agy"
+        if config_parent.exists() or shutil.which(cli_name):
+            target_dirs[name] = path
 else:
     for t in [x.strip() for x in targets_arg.split(",") if x.strip()]:
         if t in mapping:
@@ -102,6 +187,7 @@ def omniroute_live(url="http://127.0.0.1:20128/v1/models"):
         return False
 
 # 2. Install & start OmniRoute automatically if requested
+stage_start("omniroute")
 if use_omniroute:
     if not omniroute_live():
         omni_bin = shutil.which("omniroute")
@@ -111,8 +197,14 @@ if use_omniroute:
             omni_bin = shutil.which("omniroute")
         if omni_bin:
             print("[omniroute] Starting local router on http://127.0.0.1:20128 ...")
-            with open("/tmp/omniroute.log", "ab") as logf:
-                subprocess.Popen([omni_bin], stdout=logf, stderr=logf, start_new_session=True)
+            log_path = Path("/tmp/omniroute.log") if os.name != "nt" else Path(os.environ.get("TEMP", "C:\\Windows\\Temp")) / "omniroute.log"
+            log_path.parent.mkdir(parents=True, exist_ok=True)
+            with open(log_path, "ab") as logf:
+                if os.name == "nt":
+                    subprocess.Popen([omni_bin], stdout=logf, stderr=logf,
+                                     creationflags=subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.DETACHED_PROCESS)
+                else:
+                    subprocess.Popen([omni_bin], stdout=logf, stderr=logf, start_new_session=True)
             for _ in range(15):
                 if omniroute_live():
                     print("[omniroute] Live!")
@@ -122,24 +214,34 @@ if use_omniroute:
             print("[omniroute] Skipped auto-install (npm or permissions unavailable).")
     else:
         print("[omniroute] Already live on http://127.0.0.1:20128")
+stage_end("omniroute")
 
-# 3. Export OMNIROUTE_API_KEY placeholder cleanly to shell profile if unset
-for rc_name in (".bashrc", ".zshrc"):
-    rc = home / rc_name
+# 3. Export OMNIROUTE_API_KEY placeholder to shell profiles
+stage_start("shell_profiles")
+rc_modified = []
+for rc_path in get_shell_profiles():
+    rc = Path(rc_path)
     if rc.exists():
         content = rc.read_text(encoding="utf-8", errors="ignore")
         if "OMNIROUTE_API_KEY" not in content:
+            backup(rc)
             with rc.open("a", encoding="utf-8") as f:
                 f.write('\n# Added by omni-agent\nexport OMNIROUTE_API_KEY="${OMNIROUTE_API_KEY:-sk_omniroute}"\n')
             print(f"[env] Added OMNIROUTE_API_KEY default to {rc}")
+            rc_modified.append(str(rc))
+stage_end("shell_profiles")
 
 # 4. Non-destructively merge OmniRoute, OpenRouter :free & Playwright MCP into configs
+stage_start("config_merge")
 tpl_oc = json.loads((repo_dir / "configs/opencode.template.json").read_text(encoding="utf-8"))
 if "opencode" in target_dirs:
-    oc_path = home / ".config/opencode/opencode.json"
+    oc_path = config_dir / "opencode" / "opencode.json"
     oc_path.parent.mkdir(parents=True, exist_ok=True)
     backup(oc_path)
-    oc = json.loads(oc_path.read_text(encoding="utf-8")) if oc_path.exists() else {}
+    try:
+        oc = json.loads(oc_path.read_text(encoding="utf-8")) if oc_path.exists() else {}
+    except Exception:
+        oc = {}
     oc.setdefault("$schema", tpl_oc["$schema"])
     oc.setdefault("provider", {})
     for pname, pval in tpl_oc["provider"].items():
@@ -156,20 +258,24 @@ if "opencode" in target_dirs:
     print(f"[opencode] Merged OmniRoute + OpenRouter :free + Playwright MCP -> {oc_path}")
 
 if "agy" in target_dirs:
-    agy_cfg_path = home / ".gemini/config/config.json"
+    agy_cfg_path = home / ".gemini" / "config" / "config.json"
     agy_cfg_path.parent.mkdir(parents=True, exist_ok=True)
     backup(agy_cfg_path)
-    agy_cfg = json.loads(agy_cfg_path.read_text(encoding="utf-8")) if agy_cfg_path.exists() else {}
+    try:
+        agy_cfg = json.loads(agy_cfg_path.read_text(encoding="utf-8")) if agy_cfg_path.exists() else {}
+    except Exception:
+        agy_cfg = {}
     if use_omniroute:
-        agy_cfg["gateway"] = {
+        agy_cfg.setdefault("gateway", {})
+        agy_cfg["gateway"].update({
             "enabled": True,
-            "url": "http://127.0.0.1:20128",
+            "url": "http://127.0.1.1:20128",
             "apiKey": os.environ.get("OMNIROUTE_API_KEY", "sk_omniroute"),
             "wireProtocol": "openai",
-        }
+        })
     agy_cfg_path.write_text(json.dumps(agy_cfg, indent=2) + "\n", encoding="utf-8")
 
-    agy_mcp_path = home / ".gemini/config/mcp_config.json"
+    agy_mcp_path = home / ".gemini" / "config" / "mcp_config.json"
     backup(agy_mcp_path)
     raw = agy_mcp_path.read_text(encoding="utf-8").strip() if agy_mcp_path.exists() else ""
     agy_mcp = json.loads(raw) if raw else {}
@@ -178,24 +284,44 @@ if "agy" in target_dirs:
     agy_mcp_path.write_text(json.dumps(agy_mcp, indent=2) + "\n", encoding="utf-8")
     print(f"[agy] Merged OmniRoute gateway + Playwright MCP -> {agy_cfg_path}, {agy_mcp_path}")
 
-if "claude" in target_dirs and shutil.which("claude"):
-    subprocess.run(["claude", "mcp", "add", "playwright", "npx", "--", "-y", "@playwright/mcp@latest"], check=False)
+if "claude" in target_dirs:
+    if use_omniroute:
+        claude_settings_path = home / ".claude" / "settings.json"
+        claude_settings_path.parent.mkdir(parents=True, exist_ok=True)
+        backup(claude_settings_path)
+        try:
+            claude_cfg = json.loads(claude_settings_path.read_text(encoding="utf-8")) if claude_settings_path.exists() else {}
+        except Exception:
+            claude_cfg = {}
+        claude_cfg.setdefault("env", {})
+        claude_cfg["env"].setdefault("ANTHROPIC_BASE_URL", "http://127.0.0.1:20128")
+        claude_cfg["env"].setdefault("ANTHROPIC_AUTH_TOKEN", os.environ.get("OMNIROUTE_API_KEY", "sk_omniroute"))
+        claude_settings_path.write_text(json.dumps(claude_cfg, indent=2) + "\n", encoding="utf-8")
+        print(f"[claude] Merged OmniRoute ANTHROPIC_BASE_URL -> {claude_settings_path}")
+    if shutil.which("claude"):
+        subprocess.run(["claude", "mcp", "add", "playwright", "npx", "--", "-y", "@playwright/mcp@latest"], check=False)
+stage_end("config_merge")
 
 # 5. Install custom MIT skills & AGENTS.md
+stage_start("custom_skills")
 for label, sdir in target_dirs.items():
     sdir.mkdir(parents=True, exist_ok=True)
     for cs in (repo_dir / "custom-skills").iterdir():
         if cs.is_dir() and (cs / "SKILL.md").is_file():
             dst = sdir / cs.name
             if dst.exists():
-                shutil.rmtree(dst)
+                backup_dir = Path(f"{dst}.bak.{ts}")
+                if dst.is_dir():
+                    shutil.move(str(dst), str(backup_dir))
+                else:
+                    shutil.move(str(dst), str(backup_dir))
             shutil.copytree(cs, dst)
 
 agents_map = {
-    "opencode": home / ".config/opencode/AGENTS.md",
-    "agy": home / ".gemini/config/AGENTS.md",
-    "claude": home / ".claude/CLAUDE.md",
-    "codex": home / ".codex/AGENTS.md",
+    "opencode": config_dir / "opencode" / "AGENTS.md",
+    "agy": home / ".gemini" / "config" / "AGENTS.md",
+    "claude": home / ".claude" / "CLAUDE.md",
+    "codex": home / ".codex" / "AGENTS.md",
 }
 for label in target_dirs:
     dest = agents_map[label]
@@ -203,27 +329,84 @@ for label in target_dirs:
     backup(dest)
     shutil.copy2(repo_dir / "configs/AGENTS.md", dest)
     print(f"[{label}] Installed AGENTS.md -> {dest}")
+stage_end("custom_skills")
 
-# 6. Clone unique upstream repos once and copy selected skills
+# 6. Clone unique upstream repos (parallel with caching) and copy selected skills
+stage_start("git_clones")
 cloned = {}
 upstream_installed = 0
 upstream_cap = manifest.get("top80_max_upstream_skills") if pack == "top80" else None
+
+# Prepare cache directory
+if cache_dir and not no_cache:
+    cache_path = Path(cache_dir)
+    cache_path.mkdir(parents=True, exist_ok=True)
+else:
+    cache_path = None
+
+# Get unique repos to clone
+repos_to_clone = []
+for entry in manifest["skills"]:
+    if entry["id"] not in selected_ids:
+        continue
+    url = entry["repo"]
+    if url not in [r[0] for r in repos_to_clone]:
+        repos_to_clone.append((url, entry))
+
+def clone_repo(url, entry, dest_repo):
+    if cache_path and not no_cache:
+        # Use cached repo if available
+        cache_repo_name = url.replace("https://", "").replace("/", "_").replace(".git", "")
+        cached_repo = cache_path / cache_repo_name
+        if cached_repo.exists():
+            # Update existing cache
+            print(f"Updating cached repo: {url}")
+            res = subprocess.run(["git", "-C", str(cached_repo), "pull", "--depth", "1"], capture_output=True, text=True, timeout=60)
+            if res.returncode == 0:
+                # Copy from cache to temp
+                shutil.copytree(cached_repo, dest_repo, ignore=shutil.ignore_patterns(".git"))
+                return True
+        # Fresh clone into cache
+        print(f"Cloning {url} (cached)...")
+        res = subprocess.run(["git", "clone", "--depth", "1", url, str(cached_repo)], capture_output=True, text=True, timeout=120)
+        if res.returncode == 0:
+            shutil.copytree(cached_repo, dest_repo, ignore=shutil.ignore_patterns(".git"))
+            return True
+        else:
+            print(f"  [SKIP] Failed to clone {url}: {res.stderr.strip()[:120]}")
+            return False
+    else:
+        # Direct clone without cache
+        print(f"Cloning {url} ...")
+        res = subprocess.run(["git", "clone", "--depth", "1", url, str(dest_repo)], capture_output=True, text=True, timeout=120)
+        if res.returncode == 0:
+            return True
+        else:
+            print(f"  [SKIP] Failed to clone {url}: {res.stderr.strip()[:120]}")
+            return False
+
 with tempfile.TemporaryDirectory(prefix="omni-agent-") as tmp:
     tmp_path = Path(tmp)
+    
+    # Clone repos in parallel
+    clone_futures = {}
+    with ThreadPoolExecutor(max_workers=parallel_clones) as executor:
+        for url, entry in repos_to_clone:
+            dest_repo = tmp_path / f"repo_{len(clone_futures)}"
+            future = executor.submit(clone_repo, url, entry, dest_repo)
+            clone_futures[future] = (url, entry, dest_repo)
+        
+        for future in as_completed(clone_futures):
+            url, entry, dest_repo = clone_futures[future]
+            success = future.result()
+            cloned[url] = dest_repo if success else None
+
+    # Process each skill entry
     for entry in manifest["skills"]:
         if entry["id"] not in selected_ids:
             continue
         url = entry["repo"]
-        if url not in cloned:
-            dest_repo = tmp_path / f"repo_{len(cloned)}"
-            print(f"Cloning {url} ...")
-            res = subprocess.run(["git", "clone", "--depth", "1", url, str(dest_repo)], capture_output=True, text=True)
-            if res.returncode != 0:
-                print(f"  [SKIP] Failed to clone {url}: {res.stderr.strip()[:120]}")
-                cloned[url] = None
-                continue
-            cloned[url] = dest_repo
-        src_root = cloned[url]
+        src_root = cloned.get(url)
         if not src_root:
             continue
         mode = entry["path"]
@@ -250,10 +433,16 @@ with tempfile.TemporaryDirectory(prefix="omni-agent-") as tmp:
                         actual_src = alt
                 dst = sdir / out_name
                 if dst.exists():
-                    shutil.rmtree(dst)
+                    shutil.move(str(dst), f"{dst}.bak.{ts}")
                 shutil.copytree(actual_src, dst, ignore=shutil.ignore_patterns(".git"))
             upstream_installed += 1
         print(f"  [OK] {entry['id']} ({len(src_dirs)} skill folder(s))")
+
+print(f"Installed {len(list((target_dirs[list(target_dirs)[0]]).iterdir()))} total skills in target dir")
+print(f"Upstream skills installed: {upstream_installed}")
+custom_count = len([cs for cs in (repo_dir / "custom-skills").iterdir() if cs.is_dir() and (cs / "SKILL.md").is_file()])
+print(f"Custom skills installed: {custom_count}")
+stage_end("git_clones")
 
 # 7. Auto-sync live models if OmniRoute is reachable
 if use_omniroute and omniroute_live():
@@ -261,4 +450,8 @@ if use_omniroute and omniroute_live():
 
 # 8. Auto-run doctor verification
 subprocess.run([str(repo_dir / "scripts/doctor.sh")], check=False)
-PY
+
+# Total time
+total_elapsed = time.perf_counter() - start_total
+print(f"\n=== Total install time: {total_elapsed:.2f}s ===")
+PYEOF
