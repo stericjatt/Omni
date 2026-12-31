@@ -4,7 +4,7 @@ One-command, zero-touch installer that automatically sets up **OpenCode**, **Ant
 
 ## One-Line Install
 ```bash
-git clone https://github.com/stericjatt/omni-agent.git && cd omni-agent && ./install.sh --pack top80
+git clone https://github.com/stericjatt/Omni.git && cd Omni/omni-agent && ./install.sh --pack top80
 ```
 
 Preview safely first (writes nothing):
