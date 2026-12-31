@@ -22,7 +22,7 @@ API_KEY="${OMNIROUTE_API_KEY:-sk_omniroute}"
 
 usage() {
   cat << 'HELP'
-Usage: bash install.sh [--pack top80|vibecoder|minimal|builder|creator|all|token-optimized|precision|swarm-ready|learning] 
+Usage: bash install.sh [--pack top80|vibecoder|minimal|builder|creator|all|token-optimized|precision|swarm-ready|learning]
                        [--targets auto|opencode,agy,claude,codex] [--no-omniroute] [--dry-run] [--swarm] [--dashboard]
                        [--team-config] [--desktop-dashboard] [--parallel N] [--cache-dir DIR] [--no-cache]
 
@@ -37,7 +37,7 @@ Options:
   --dry-run           Preview changes without applying
   --swarm             Install swarm orchestrator
   --dashboard         Install terminal dashboard
-  --team-config       Enable team config synchronization (Plexus-style)
+  --team-config       Enable team config synchronization
   --desktop-dashboard Enable desktop dashboard integration
   --parallel N        Max parallel git clones (default: 8)
   --cache-dir DIR     Cache directory for cloned repos (default: ~/.cache/omni-agent)
@@ -53,7 +53,7 @@ while [[ $# -gt 0 ]]; do
     --no-omniroute) USE_OMNIROUTE=0; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     --swarm) SWARM=1; shift ;;
-    --dashboard) DASHBOARD=1; shift ;;
+    --dashboard) DASHBOARD=1; shift ;
     --team-config) TEAM_CONFIG=1; shift ;;
     --desktop-dashboard) DESKTOP_DASHBOARD=1; shift ;;
     --parallel) PARALLEL_CLONES="$2"; shift 2 ;;
@@ -98,6 +98,7 @@ cache_dir = sys.argv[11]
 no_cache = sys.argv[12] == "1"
 BASE_URL = sys.argv[13]
 API_KEY = sys.argv[14]
+START_TIME = time.time()
 
 manifest = json.loads((repo_dir / "skills-manifest.json").read_text(encoding="utf-8"))
 if pack not in manifest["packs"]:
@@ -181,9 +182,10 @@ else:
 
 if not target_dirs:
     print("No target agent directories detected. Pass --targets opencode,agy to force.")
-    sys.exit(0)
-
-print("Targets:", {k: str(v) for k, v in target_dirs.items()})
+    if not dry_run:
+        sys.exit(0)
+else:
+    print("Targets:", {k: str(v) for k, v in target_dirs.items()})
 if dry_run:
     print("Would install/start OmniRoute:", use_omniroute)
     print("Would merge OpenRouter :free models + Playwright MCP into OpenCode/AGY configs")
@@ -244,7 +246,10 @@ def omniroute_live(url="http://127.0.0.1:20128/v1/models"):
 
 stage_start("omniroute")
 if use_omniroute:
-    if not omniroute_live():
+    skip_install = os.environ.get("OMNIROUTE_SKIP_INSTALL") == "1"
+    if not omniroute_live() and skip_install:
+        print("[omniroute] Auto-install skipped (OMNIROUTE_SKIP_INSTALL=1).")
+    elif not omniroute_live():
         omni_bin = shutil.which("omniroute")
         if not omni_bin and shutil.which("npm"):
             print("[omniroute] Installing globally via npm ...")
@@ -482,6 +487,5 @@ if use_omniroute and omniroute_live():
     subprocess.run([sys.executable, str(repo_dir / "scripts/sync-models.py")], check=False)
 
 subprocess.run(["bash", str(repo_dir / "scripts/doctor.sh")], check=False)
-
-print(f"\n=== Total install time: {int(time.time() - START_TOTAL) if False else 0:.0f}s ===")
+print(f"\n=== Total install time: {time.time() - START_TIME:.2f}s ===")
 PYEOF

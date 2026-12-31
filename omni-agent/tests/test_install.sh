@@ -1,13 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Integration tests for install.sh
+# Tests full install flow, dry-run mode, rollback restoration, config JSON validity
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(dirname "$SCRIPT_DIR")"
 INSTALL_SCRIPT="$REPO_DIR/install.sh"
 ROLLBACK_SCRIPT="$REPO_DIR/scripts/rollback.sh"
 
+# Test setup
 TEST_HOME=$(mktemp -d -t omni-agent-test-XXXXXX)
 export HOME="$TEST_HOME"
+# Never download or start a real OmniRoute during tests
+export OMNIROUTE_SKIP_INSTALL=1
 
 echo "=== omni-agent integration tests ==="
 echo "Test HOME: $TEST_HOME"
@@ -66,7 +72,7 @@ assert_file_contains() {
 test_dry_run() {
     echo ""
     echo "--- Test 1: Dry-run mode ---"
-    output=$(run_install_dry_run --pack minimal 2>&1)
+    output=$(run_install_dry_run --pack minimal --targets opencode 2>&1)
     echo "$output"
     if echo "$output" | grep -q "Dry run complete — no files written"; then
         echo "PASS: Dry-run message found"
@@ -288,8 +294,8 @@ test_target_detection() {
             echo "$output"
             return 1
         fi
-    elif echo "$output" | grep -q "No target agent directories detected"; then
-        echo "PASS: Auto detection reports no targets"
+    elif echo "$output" | grep -q "No target agent directories detected" && echo "$output" | grep -q "Dry run complete"; then
+        echo "PASS: Auto detection reports no targets and dry-run still completes"
     else
         echo "FAIL: Auto detection failed"
         echo "$output"
