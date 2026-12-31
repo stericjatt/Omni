@@ -1,0 +1,11 @@
+.env
+*.bak*
+*.log
+__pycache__/
+*.pyc
+.pytest_cache/
+.upstream/
+.skill-backups/
+.DS_Store
+node_modules/
+/tmp/
