@@ -1,53 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
-<rect width="1200" height="900" fill="#0d1117"/>
-<text x="600" y="48" text-anchor="middle" font-size="26" font-weight="800" fill="#e6edf3">Token and cost impact</text>
-<g>
-<rect x="50" y="80" width="530" height="360" rx="14" fill="#161b22" stroke="#30363d"/>
-<text x="315" y="116" text-anchor="middle" font-size="17" font-weight="700" fill="#e6edf3">Tokens per typical task</text>
-<line x1="110" y1="410" x2="550" y2="410" stroke="#30363d"/>
-<g font-size="12" fill="#8b949e"><text x="104" y="414" text-anchor="end">0</text><text x="104" y="368" text-anchor="end">5k</text><text x="104" y="322" text-anchor="end">10k</text><text x="104" y="276" text-anchor="end">15k</text><text x="104" y="230" text-anchor="end">20k</text><text x="104" y="184" text-anchor="end">25k</text></g>
-<g stroke="#21262d"><line x1="110" y1="364" x2="550" y2="364"/><line x1="110" y1="318" x2="550" y2="318"/><line x1="110" y1="272" x2="550" y2="272"/><line x1="110" y1="226" x2="550" y2="226"/><line x1="110" y1="180" x2="550" y2="180"/></g>
-<rect x="170" y="198" width="44" height="212" fill="#e5534b"/><rect x="218" y="343" width="44" height="67" fill="#3fb950"/>
-<text x="192" y="190" text-anchor="middle" font-size="12" fill="#e6edf3">23,000</text><text x="240" y="335" text-anchor="middle" font-size="12" fill="#e6edf3">7,250</text>
-<rect x="320" y="272" width="44" height="138" fill="#e5534b"/><rect x="368" y="362" width="44" height="48" fill="#3fb950"/>
-<text x="342" y="264" text-anchor="middle" font-size="12" fill="#e6edf3">15,000</text><text x="390" y="354" text-anchor="middle" font-size="12" fill="#e6edf3">5,250</text>
-<rect x="470" y="337" width="44" height="73" fill="#e5534b"/><rect x="518" y="392" width="44" height="18" fill="#3fb950"/>
-<text x="492" y="329" text-anchor="middle" font-size="12" fill="#e6edf3">8,000</text><text x="540" y="384" text-anchor="middle" font-size="12" fill="#e6edf3">2,000</text>
-<g font-size="13" fill="#8b949e" text-anchor="middle"><text x="216" y="432">Total</text><text x="366" y="432">Input</text><text x="516" y="432">Output</text></g>
-<rect x="420" y="132" width="12" height="12" fill="#e5534b"/><text x="438" y="143" font-size="12" fill="#e6edf3">Baseline</text>
-<rect x="420" y="150" width="12" height="12" fill="#3fb950"/><text x="438" y="161" font-size="12" fill="#e6edf3">omni-agent</text>
-</g>
-<g>
-<rect x="620" y="80" width="530" height="360" rx="14" fill="#161b22" stroke="#30363d"/>
-<text x="885" y="116" text-anchor="middle" font-size="17" font-weight="700" fill="#e6edf3">Reduction with omni-agent</text>
-<g font-size="14" fill="#8b949e" text-anchor="end"><text x="870" y="186">Total</text><text x="870" y="256">Input</text><text x="870" y="326">Output</text></g>
-<line x1="885" y1="145" x2="885" y2="390" stroke="#30363d"/>
-<rect x="885" y="160" width="196" height="42" rx="4" fill="#3fb950"/><text x="895" y="187" font-size="14" font-weight="700" fill="#0d1117">-68%</text>
-<rect x="885" y="230" width="188" height="42" rx="4" fill="#39c5cf"/><text x="895" y="257" font-size="14" font-weight="700" fill="#0d1117">-65%</text>
-<rect x="885" y="300" width="217" height="42" rx="4" fill="#3fb950"/><text x="895" y="327" font-size="14" font-weight="700" fill="#0d1117">-75%</text>
-<g font-size="12" fill="#8b949e"><text x="885" y="412" text-anchor="middle">100%</text><text x="1053" y="412" text-anchor="middle">50%</text><text x="1102" y="412" text-anchor="middle">0%</text></g>
-</g>
-<g>
-<rect x="50" y="470" width="530" height="360" rx="14" fill="#161b22" stroke="#30363d"/>
-<text x="315" y="506" text-anchor="middle" font-size="17" font-weight="700" fill="#e6edf3">Cost per 100 tasks (USD estimate)</text>
-<line x1="230" y1="530" x2="230" y2="805" stroke="#30363d"/>
-<g font-size="12.5" fill="#e6edf3" text-anchor="end"><text x="220" y="564">omni-agent (OpenRouter :free)</text><text x="220" y="610">omni-agent (paid)</text><text x="220" y="656">Manual mix</text><text x="220" y="702">Manual Claude 3.5</text><text x="220" y="748">Manual GPT-4o</text></g>
-<text x="240" y="564" font-size="13" font-weight="700" fill="#3fb950">$0 FREE</text>
-<rect x="230" y="590" width="58" height="30" rx="4" fill="#39c5cf"/><text x="296" y="611" font-size="13" fill="#e6edf3">$9.60</text>
-<rect x="230" y="636" width="180" height="30" rx="4" fill="#e5534b"/><text x="418" y="657" font-size="13" fill="#e6edf3">$30</text>
-<rect x="230" y="682" width="252" height="30" rx="4" fill="#e5534b"/><text x="490" y="703" font-size="13" fill="#e6edf3">$42</text>
-<rect x="230" y="728" width="300" height="30" rx="4" fill="#e5534b"/><text x="538" y="749" font-size="13" fill="#e6edf3">$50</text>
-<g font-size="12" fill="#8b949e"><text x="230" y="790" text-anchor="middle">0</text><text x="290" y="790" text-anchor="middle">$10</text><text x="350" y="790" text-anchor="middle">$20</text><text x="410" y="790" text-anchor="middle">$30</text><text x="470" y="790" text-anchor="middle">$40</text><text x="530" y="790" text-anchor="middle">$50</text></g>
-</g>
-<g>
-<rect x="620" y="470" width="530" height="360" rx="14" fill="#161b22" stroke="#30363d"/>
-<text x="885" y="506" text-anchor="middle" font-size="17" font-weight="700" fill="#e6edf3">Free tokens per day (OpenRouter :free)</text>
-<line x1="760" y1="540" x2="760" y2="790" stroke="#30363d"/>
-<g font-size="13" fill="#e6edf3" text-anchor="end"><text x="750" y="648">Conservative</text><text x="750" y="576">Typical</text></g>
-<rect x="760" y="558" width="233" height="36" rx="4" fill="#39c5cf"/><text x="1001" y="581" font-size="14" font-weight="700" fill="#e6edf3">500k</text>
-<rect x="760" y="630" width="93" height="36" rx="4" fill="#1f6feb"/><text x="861" y="653" font-size="14" font-weight="700" fill="#e6edf3">200k</text>
-<g font-size="12" fill="#8b949e" text-anchor="middle"><text x="760" y="764">0</text><text x="807" y="764">100k</text><text x="853" y="764">200k</text><text x="900" y="764">300k</text><text x="947" y="764">400k</text><text x="993" y="764">500k</text><text x="1040" y="764">600k</text></g>
-<text x="885" y="800" text-anchor="middle" font-size="13" fill="#8b949e">Tokens per day</text>
-</g>
-<text x="600" y="866" text-anchor="middle" font-size="13" fill="#8b949e">Estimates: free tier depends on provider availability; savings depend on task type.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1160" viewBox="0 0 1600 1160">
+<rect x="0" y="0" width="1600" height="1160" rx="0" fill="#ffffff"/>
+<text x="80" y="88" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="46" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-1.2">Token and cost impact</text>
+<text x="80" y="132" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="400" fill="#6e6e73" text-anchor="start">Typical task estimates</text>
+<line x1="80" y1="166" x2="1520" y2="166" stroke="#e5e5ea" stroke-width="1.5" stroke-linecap="round"/>
+<text x="80" y="240" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.4">Tokens per typical task</text>
+<text x="80" y="274" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#6e6e73" text-anchor="start">Input + output on one scale</text>
+<text x="80" y="360" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#6e6e73" text-anchor="start">Baseline</text>
+<text x="80" y="396" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="32" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.4">23,000</text>
+<text x="80" y="460" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="500" fill="#1d1d1f" text-anchor="start">omni-agent</text>
+<text x="80" y="496" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="32" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.4">7,250</text>
+<line x1="278.0" y1="322" x2="278.0" y2="514" stroke="#c7c7cc" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="374.53846153846155" y1="322" x2="374.53846153846155" y2="514" stroke="#e8e8ed" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="471.0769230769231" y1="322" x2="471.0769230769231" y2="514" stroke="#e8e8ed" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="567.6153846153845" y1="322" x2="567.6153846153845" y2="514" stroke="#e8e8ed" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="664.1538461538462" y1="322" x2="664.1538461538462" y2="514" stroke="#e8e8ed" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="760.6923076923076" y1="322" x2="760.6923076923076" y2="514" stroke="#e8e8ed" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M286 338H714.0769230769231A8 8 0 0 1 722.0769230769231 346V388A8 8 0 0 1 714.0769230769231 396H286A8 8 0 0 1 278 388V346A8 8 0 0 1 286 338Z" fill="#d2d2d7"/>
+<path d="M567.6153846153845 338H714.0769230769231A8 8 0 0 1 722.0769230769231 346V388A8 8 0 0 1 714.0769230769231 396H567.6153846153845Z" fill="#aeaeb2"/>
+<text x="296" y="375" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#1d1d1f" text-anchor="start">Input 15,000</text>
+<text x="585.6153846153845" y="375" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#1d1d1f" text-anchor="start">Output 8,000</text>
+<path d="M286 438H409.9807692307692A8 8 0 0 1 417.9807692307692 446V488A8 8 0 0 1 409.9807692307692 496H286A8 8 0 0 1 278 488V446A8 8 0 0 1 286 438Z" fill="#0071e3"/>
+<rect x="378.36538461538464" y="438" width="2" height="58" rx="0" fill="#ffffff"/>
+<text x="294" y="475" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#ffffff" text-anchor="start">5,250</text>
+<text x="431.9807692307692" y="475" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#1d1d1f" text-anchor="start">2,000</text>
+<text x="278.0" y="544" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">0</text>
+<text x="374.53846153846155" y="544" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">5,000</text>
+<text x="471.0769230769231" y="544" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">10,000</text>
+<text x="567.6153846153845" y="544" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">15,000</text>
+<text x="664.1538461538462" y="544" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">20,000</text>
+<text x="760.6923076923076" y="544" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">25,000</text>
+<text x="880" y="240" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.4">Reduction with omni-agent</text>
+<text x="880" y="274" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#6e6e73" text-anchor="start">Change vs baseline</text>
+<text x="880" y="350" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#6e6e73" text-anchor="start">Total</text>
+<text x="880" y="424" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="68" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-2">−68%</text>
+<rect x="880" y="456" width="184" height="6" rx="3" fill="#e8e8ed"/>
+<rect x="880" y="456" width="125.12" height="6" rx="3" fill="#0071e3"/>
+<text x="880" y="496" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="start">68% less</text>
+<text x="1096" y="350" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#6e6e73" text-anchor="start">Input</text>
+<text x="1096" y="424" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="68" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-2">−65%</text>
+<rect x="1096" y="456" width="184" height="6" rx="3" fill="#e8e8ed"/>
+<rect x="1096" y="456" width="119.6" height="6" rx="3" fill="#0071e3"/>
+<text x="1096" y="496" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="start">65% less</text>
+<text x="1312" y="350" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#6e6e73" text-anchor="start">Output</text>
+<text x="1312" y="424" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="68" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-2">−75%</text>
+<rect x="1312" y="456" width="184" height="6" rx="3" fill="#e8e8ed"/>
+<rect x="1312" y="456" width="138.0" height="6" rx="3" fill="#0071e3"/>
+<text x="1312" y="496" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="start">75% less</text>
+<line x1="80" y1="606" x2="1520" y2="606" stroke="#e5e5ea" stroke-width="1.5" stroke-linecap="round"/>
+<text x="80" y="682" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.4">Cost per 100 tasks (USD estimate)</text>
+<line x1="412.0" y1="714" x2="412.0" y2="968" stroke="#c7c7cc" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="471.27272727272725" y1="714" x2="471.27272727272725" y2="968" stroke="#e8e8ed" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="530.5454545454545" y1="714" x2="530.5454545454545" y2="968" stroke="#e8e8ed" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="589.8181818181818" y1="714" x2="589.8181818181818" y2="968" stroke="#e8e8ed" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="649.0909090909091" y1="714" x2="649.0909090909091" y2="968" stroke="#e8e8ed" stroke-width="1.5" stroke-linecap="round"/>
+<line x1="708.3636363636364" y1="714" x2="708.3636363636364" y2="968" stroke="#e8e8ed" stroke-width="1.5" stroke-linecap="round"/>
+<text x="80" y="759" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1d1d1f" text-anchor="start">omni-agent (OpenRouter :free)</text>
+<circle cx="412" cy="753" r="6" fill="#0071e3"/>
+<text x="428" y="759" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1d1d1f" text-anchor="start">$0  FREE</text>
+<text x="80" y="811" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1d1d1f" text-anchor="start">omni-agent (paid)</text>
+<path d="M412 794H463.90181818181816A5 5 0 0 1 468.90181818181816 799V811A5 5 0 0 1 463.90181818181816 816H412Z" fill="#0071e3"/>
+<text x="480.90181818181816" y="811" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1d1d1f" text-anchor="start">$9.60</text>
+<text x="80" y="863" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#6e6e73" text-anchor="start">Manual mix</text>
+<path d="M412 846H584.8181818181818A5 5 0 0 1 589.8181818181818 851V863A5 5 0 0 1 584.8181818181818 868H412Z" fill="#d2d2d7"/>
+<text x="601.8181818181818" y="863" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#6e6e73" text-anchor="start">$30</text>
+<text x="80" y="915" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#6e6e73" text-anchor="start">Manual · Claude 3.5</text>
+<path d="M412 898H655.9454545454546A5 5 0 0 1 660.9454545454546 903V915A5 5 0 0 1 655.9454545454546 920H412Z" fill="#d2d2d7"/>
+<text x="672.9454545454546" y="915" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#6e6e73" text-anchor="start">$42</text>
+<text x="80" y="967" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#6e6e73" text-anchor="start">Manual · GPT-4o</text>
+<path d="M412 950H703.3636363636364A5 5 0 0 1 708.3636363636364 955V967A5 5 0 0 1 703.3636363636364 972H412Z" fill="#d2d2d7"/>
+<text x="720.3636363636364" y="967" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="500" fill="#6e6e73" text-anchor="start">$50</text>
+<text x="412.0" y="1016" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">0</text>
+<text x="471.27272727272725" y="1016" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">$10</text>
+<text x="530.5454545454545" y="1016" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">$20</text>
+<text x="589.8181818181818" y="1016" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">$30</text>
+<text x="649.0909090909091" y="1016" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">$40</text>
+<text x="708.3636363636364" y="1016" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">$50</text>
+<text x="880" y="682" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" font-weight="600" fill="#1d1d1f" text-anchor="start" letter-spacing="-0.4">Free tokens per day (OpenRouter :free)</text>
+<rect x="880" y="776" width="590" height="30" rx="15" fill="#f0f0f2"/>
+<path d="M895 776H1076.6666666666667V806H895A15 15 0 0 1 880 791A15 15 0 0 1 895 776Z" fill="#0071e3"/>
+<path d="M1076.6666666666667 776H1356.6666666666667A15 15 0 0 1 1371.6666666666667 791A15 15 0 0 1 1356.6666666666667 806H1076.6666666666667Z" fill="#7db8f7"/>
+<rect x="1075.6666666666667" y="776" width="2" height="30" rx="0" fill="#ffffff"/>
+<line x1="978.3333333333334" y1="742" x2="978.3333333333334" y2="768" stroke="#c7c7cc" stroke-width="1.5" stroke-linecap="round"/>
+<text x="978.3333333333334" y="728" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1d1d1f" text-anchor="middle">200k conservative</text>
+<line x1="1224.1666666666667" y1="742" x2="1224.1666666666667" y2="768" stroke="#c7c7cc" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1224.1666666666667" y="728" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#1d1d1f" text-anchor="middle">500k typical</text>
+<text x="880.0" y="842" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">0</text>
+<text x="978.3333333333334" y="842" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">100k</text>
+<text x="1076.6666666666667" y="842" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">200k</text>
+<text x="1175.0" y="842" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">300k</text>
+<text x="1273.3333333333333" y="842" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">400k</text>
+<text x="1371.6666666666667" y="842" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">500k</text>
+<text x="1470.0" y="842" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="400" fill="#86868b" text-anchor="middle">600k</text>
+<line x1="80" y1="1082" x2="1520" y2="1082" stroke="#e5e5ea" stroke-width="1.5" stroke-linecap="round"/>
+<text x="80" y="1120" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#86868b" text-anchor="start">Estimates: free tier depends on provider availability; savings depend on task type.</text>
 </svg>
