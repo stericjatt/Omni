@@ -170,7 +170,7 @@ Set `OMNIROUTE_SKIP_INSTALL=1` to skip the automatic npm install and start of Om
 
 - **Unit tests:** `python3 -m pytest tests` — 17 tests for model sync and config handling.
 - **Integration tests:** `bash tests/test_install.sh` — 7 checks: dry-run, full install, config validity, rollback, pack validation, target detection.
-- **CI on every push:** layout guard, shell and Python syntax, JSON and manifest checks (82 custom + 28 upstream = 100), skill frontmatter, unit tests, integration tests, dry-run of all 10 packs, doctor, and SVG/README link checks.
+- **CI on every push:** layout guard, shell and Python syntax, JSON and manifest checks (82 custom MIT skills, 28 upstream, `top80` capped at 100), skill frontmatter, unit tests, integration tests, dry-run of all 10 packs, doctor, and SVG/README link checks.
 - **Doctor:** checks installed tools, CLI presence, config validity, skill folders and router health.
 
 ---
