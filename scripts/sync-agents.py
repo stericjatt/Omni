@@ -21,19 +21,22 @@ BOLD = '\033[1m'
 AGENTS = ["opencode", "agy", "claude", "codex", "cursor", "gemini"]
 
 
+def _native(path):
+    """Convert a Git Bash path like /c/Users/x to C:/Users/x on Windows."""
+    if not path or os.name != "nt" or not path.startswith("/"):
+        return path
+    if len(path) > 2 and path[2] == "/" and path[1].isalpha():
+        return path[1].upper() + ":" + path[2:]
+    return path
+
+
 def home():
-    if os.name == "nt":
-        import os as _os
-        return Path(_os.environ.get("USERPROFILE", _os.environ.get("HOME", "")))
-    return Path.home()
+    return Path(_native(os.environ.get("HOME") or os.environ.get("USERPROFILE") or ""))
 
 
 def get_config_dir():
-    if os.name == "nt":
-        import os as _os
-        return Path(_os.environ.get("LOCALAPPDATA", home() / "AppData" / "Local"))
     xdg = os.environ.get("XDG_CONFIG_HOME")
-    return Path(xdg) if xdg else home() / ".config"
+    return Path(_native(xdg)) if xdg else home() / ".config"
 
 
 def load_manifest(root):
@@ -49,7 +52,7 @@ def agent_paths(root, dry):
         "claude": h / ".claude" / "CLAUDE.md",
         "codex": h / ".codex" / "AGENTS.md",
         "cursor": h / ".cursor" / "rules" / "omni-agent.md",
-        "gemini": h / ".gemini" / "config" / "skills" / "omni-agent.md",
+        "gemini": h / ".gemini" / "skills" / "omni-agent.md",
     }
 
 
@@ -65,11 +68,9 @@ def skills_list(manifest):
 
 
 def render_opencode(manifest, agents_md, skills):
-    """Render OpenCode config with skill references."""
-    oc = {"provider": {}, "skill": {"packs": {}}}
-    # Add OmniRoute provider if not present
-    oc.setdefault("provider", {})
-    # Include skill packs
+    """Render OpenCode additions: skill packs and instructions (merged into existing config)."""
+    # Only skill metadata and instructions; existing providers/models/MCP are preserved on merge
+    oc = {"skill": {"packs": {}}}
     for pack_name, skill_ids in manifest.get("packs", {}).items():
         oc["skill"]["packs"][pack_name] = skill_ids
     # Add AGENTS.md as an instruction file
@@ -78,12 +79,9 @@ def render_opencode(manifest, agents_md, skills):
 
 
 def render_agy(manifest, agents_md, skills):
-    """Render AGY config with skill packs and instructions."""
-    agy = {
-        "gateway": {"enabled": True, "url": "http://127.0.0.1:20128", "apiKey": "sk_omniroute", "wireProtocol": "openai"},
-        "models": {"defaultModelId": "auto/balanced", "list": []},
-        "skills": {"packs": {}},
-    }
+    """Render AGY additions: skill packs and instructions (merged into existing config)."""
+    # Only skills and instructions; gateway/models/apiKey are owned by install.sh and are preserved on merge
+    agy = {"skills": {"packs": {}}}
     for pack_name, skill_ids in manifest.get("packs", {}).items():
         agy["skills"]["packs"][pack_name] = skill_ids
     agy["instructions"] = agents_md
@@ -247,6 +245,17 @@ def main():
         p = paths[agent]
         renderer = RENDERERS[agent]
         content = renderer(manifest, agents_md, skills)
+
+        if agent in ("opencode", "agy"):
+            # Merge into the existing JSON config so providers, models, MCP and apiKey survive.
+            try:
+                existing = json.loads(p.read_text()) if p.exists() else {}
+                if not isinstance(existing, dict):
+                    existing = {}
+            except Exception:
+                existing = {}
+            existing.update(json.loads(content))
+            content = json.dumps(existing, indent=2) + "\n"
 
         if args.dry_run:
             print(f"{CYAN}[SYNC]{RESET} (dry-run) would write {p} ({len(content)} bytes)")
