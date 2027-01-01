@@ -47,16 +47,16 @@ HELP
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --pack) PACK="$2"; shift 2 ;;
-    --targets) TARGETS="$2"; shift 2 ;;
+    --pack) [[ $# -ge 2 ]] || { echo "Error: --pack needs a value (try --help)" >&2; exit 1; }; PACK="$2"; shift 2 ;;
+    --targets) [[ $# -ge 2 ]] || { echo "Error: --targets needs a value (try --help)" >&2; exit 1; }; TARGETS="$2"; shift 2 ;;
     --no-omniroute) USE_OMNIROUTE=0; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     --swarm) SWARM=1; shift ;;
     --dashboard) DASHBOARD=1; shift ;;
     --team-config) TEAM_CONFIG=1; shift ;;
     --desktop-dashboard) DESKTOP_DASHBOARD=1; shift ;;
-    --parallel) PARALLEL_CLONES="$2"; shift 2 ;;
-    --cache-dir) CACHE_DIR="$2"; shift 2 ;;
+    --parallel) [[ $# -ge 2 ]] || { echo "Error: --parallel needs a value (try --help)" >&2; exit 1; }; PARALLEL_CLONES="$2"; shift 2 ;;
+    --cache-dir) [[ $# -ge 2 ]] || { echo "Error: --cache-dir needs a value (try --help)" >&2; exit 1; }; CACHE_DIR="$2"; shift 2 ;;
     --no-cache) NO_CACHE=1; CACHE_DIR=""; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Error: unknown flag: $1 (try --help)"; usage; exit 1 ;;
@@ -76,7 +76,7 @@ PYTHON_CMD="$(get_python_cmd)"
 export PYTHON_CMD
 
 # Pass monotonic start time to Python
-PY_START=$(python3 -c "import time; print(time.perf_counter())")
+PY_START=$("$PYTHON_CMD" -c "import time; print(time.perf_counter())")
 
 "$PYTHON_CMD" - "$SCRIPT_DIR" "$PACK" "$TARGETS" "$DRY_RUN" "$USE_OMNIROUTE" "$SWARM" "$DASHBOARD" "$TEAM_CONFIG" "$DESKTOP_DASHBOARD" "$PARALLEL_CLONES" "$CACHE_DIR" "$NO_CACHE" "$PY_START" "$BASE_URL" "$API_KEY" << 'PYEOF'
 import json
@@ -113,33 +113,48 @@ if pack not in manifest["packs"]:
 
 selected_ids = set(manifest["packs"][pack])
 
+# On Windows, npm/omniroute/claude are .cmd shims: run them through cmd.exe
+CMD = [os.environ.get("COMSPEC", "cmd.exe"), "/c"] if os.name == "nt" else []
+
 # Cross-platform home and config detection
+def _native_path(path):
+    """Convert a Git Bash path like /c/Users/x to C:/Users/x on Windows."""
+    if not path or os.name != "nt" or not path.startswith("/"):
+        return path
+    import re as _re
+    m = _re.match(r"^/([a-zA-Z])/(.*)$", path)
+    if m:
+        return f"{m.group(1).upper()}:/{m.group(2)}"
+    cygpath = shutil.which("cygpath")
+    if cygpath:
+        try:
+            res = subprocess.run([cygpath, "-w", path], capture_output=True, text=True, timeout=10)
+            if res.returncode == 0 and res.stdout.strip():
+                return res.stdout.strip()
+        except Exception:
+            pass
+    return path
+
 def get_home_dir():
-    # Use HOME env var first (for testing), then platform default
-    home_env = os.environ.get("HOME")
-    if home_env:
-        return Path(home_env)
-    if os.name == "nt":
-        return Path(os.environ.get("USERPROFILE", ""))
+    # HOME first (tests, Linux, macOS, Git Bash), then USERPROFILE on Windows
+    for key in ("HOME", "USERPROFILE"):
+        value = os.environ.get(key)
+        if value:
+            return Path(_native_path(value))
     return Path.home()
 
 def get_config_dir():
-    home = get_home_dir()
-    if os.name == "nt":
-        return Path(os.environ.get("LOCALAPPDATA", home / "AppData" / "Local"))
+    # Same ~/.config layout on every OS (OpenCode reads ~/.config/opencode)
     xdg = os.environ.get("XDG_CONFIG_HOME")
     if xdg:
-        return Path(xdg)
-    return home / ".config"
+        return Path(_native_path(xdg))
+    return get_home_dir() / ".config"
 
 def get_data_dir():
-    home = get_home_dir()
-    if os.name == "nt":
-        return Path(os.environ.get("LOCALAPPDATA", home / "AppData" / "Local"))
     xdg = os.environ.get("XDG_DATA_HOME")
     if xdg:
-        return Path(xdg)
-    return home / ".local" / "share"
+        return Path(_native_path(xdg))
+    return get_home_dir() / ".local" / "share"
 
 def get_shell_profiles():
     home = get_home_dir()
@@ -292,7 +307,7 @@ if use_omniroute:
         omni_bin = shutil.which("omniroute")
         if not omni_bin and shutil.which("npm"):
             print("[omniroute] Installing globally via npm ...")
-            subprocess.run(["npm", "install", "-g", "omniroute"], check=False)
+            subprocess.run(CMD + ["npm", "install", "-g", "omniroute"], check=False)
             omni_bin = shutil.which("omniroute")
         if omni_bin:
             print("[omniroute] Starting local router on http://127.0.0.1:20128 ...")
@@ -300,7 +315,7 @@ if use_omniroute:
             log_path.parent.mkdir(parents=True, exist_ok=True)
             with open(log_path, "ab") as logf:
                 if os.name == "nt":
-                    subprocess.Popen([omni_bin], stdout=logf, stderr=logf,
+                    subprocess.Popen(CMD + [omni_bin], stdout=logf, stderr=logf,
                                      creationflags=subprocess.CREATE_NEW_PROCESS_GROUP | subprocess.DETACHED_PROCESS)
                 else:
                     subprocess.Popen([omni_bin], stdout=logf, stderr=logf, start_new_session=True)
@@ -380,8 +395,11 @@ if "agy" in target_dirs:
 
     agy_mcp_path = home / ".gemini" / "config" / "mcp_config.json"
     backup(agy_mcp_path)
-    raw = agy_mcp_path.read_text(encoding="utf-8").strip() if agy_mcp_path.exists() else ""
-    agy_mcp = json.loads(raw) if raw else {}
+    try:
+        raw = agy_mcp_path.read_text(encoding="utf-8").strip() if agy_mcp_path.exists() else ""
+        agy_mcp = json.loads(raw) if raw else {}
+    except Exception:
+        agy_mcp = {}
     agy_mcp.setdefault("mcpServers", {})
     agy_mcp["mcpServers"].setdefault("playwright", {"command": "npx", "args": ["-y", "@playwright/mcp@latest"]})
     agy_mcp_path.write_text(json.dumps(agy_mcp, indent=2) + "\n", encoding="utf-8")
@@ -402,7 +420,7 @@ if "claude" in target_dirs:
         claude_settings_path.write_text(json.dumps(claude_cfg, indent=2) + "\n", encoding="utf-8")
         print(f"[claude] Merged OmniRoute ANTHROPIC_BASE_URL -> {claude_settings_path}")
     if shutil.which("claude"):
-        subprocess.run(["claude", "mcp", "add", "playwright", "npx", "--", "-y", "@playwright/mcp@latest"], check=False)
+        subprocess.run(CMD + ["claude", "mcp", "add", "playwright", "npx", "--", "-y", "@playwright/mcp@latest"], check=False)
 stage_end("config_merge")
 
 # 5. Install custom MIT skills & AGENTS.md
