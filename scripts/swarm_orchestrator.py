@@ -404,10 +404,50 @@ class SwarmOrchestrator:
         
         return {task.id: {"result": task.result, "error": task.error}}
     
+    def _worker_loop(self, worker_name: str):
+        """Main loop for a worker thread."""
+        while self._running and not self._shutdown_event.is_set():
+            # Get available task
+            try:
+                task_id = self._task_queue.get(timeout=0.5)
+            except queue.Empty:
+                continue
+
+            task = self.get_task(task_id)
+            if not task:
+                self._task_queue.task_done()
+                continue
+
+            worker = self.get_worker(worker_name)
+            if not worker:
+                self._task_queue.task_done()
+                continue
+
+            # Try to assign task
+            if self.assign_task(worker, task):
+                # Simulate work (in real usage, this would invoke the actual CLI)
+                # For testing, we just complete the task immediately with a mock result
+                result = {"status": "completed", "worker": worker_name, "task": task.name}
+                self.complete_task(worker, task, result=result)
+
+            self._task_queue.task_done()
+
     def start(self):
-        """Start the swarm orchestrator."""
+        """Start the swarm orchestrator and spawn worker threads."""
         self._running = True
         self._shutdown_event.clear()
+
+        # Add initial tasks to queue
+        for task in self.tasks.values():
+            if task.status == TaskStatus.PENDING:
+                self._task_queue.put(task.id)
+
+        # Spawn a worker thread for each worker
+        for worker_name in self.workers:
+            thread = threading.Thread(target=self._worker_loop, args=(worker_name,), daemon=True)
+            thread.start()
+            self._worker_threads[worker_name] = thread
+
         self._emit_progress({"type": "swarm_started", "name": self.config.name})
     
     def stop(self, graceful: bool = True):

@@ -1,24 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" font-family="Inter, 'DejaVu Sans', Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="560" viewBox="0 0 1600 560">
 <defs>
-<pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#1c2430"/></pattern>
-<linearGradient id="glow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3fb950" stop-opacity=".22"/><stop offset="1" stop-color="#3fb950" stop-opacity="0"/></linearGradient>
+  <radialGradient id="haloBlue" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#0A84FF" stop-opacity="0.20"/>
+    <stop offset="1" stop-color="#0A84FF" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="haloSky" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#64D2FF" stop-opacity="0.10"/>
+    <stop offset="1" stop-color="#64D2FF" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1A2230"/>
+    <stop offset="0.5" stop-color="#121821"/>
+    <stop offset="1" stop-color="#0E131B"/>
+  </linearGradient>
+  <linearGradient id="glassSoft" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#171E2A"/>
+    <stop offset="1" stop-color="#10151D"/>
+  </linearGradient>
+  <linearGradient id="blueGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3EA2FF"/>
+    <stop offset="1" stop-color="#0A7CE8"/>
+  </linearGradient>
+  <linearGradient id="headGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="1" stop-color="#8FC3FF"/>
+  </linearGradient>
+  <linearGradient id="barFade" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#0A84FF"/>
+    <stop offset="1" stop-color="#4DA3FF"/>
+  </linearGradient>
 </defs>
-<rect width="1280" height="360" fill="#0d1117"/>
-<rect width="1280" height="360" fill="url(#dots)"/>
-<circle cx="80" cy="110" r="180" fill="url(#glow)"/>
-<rect x="0" y="0" width="8" height="360" fill="#3fb950"/>
-<rect x="56" y="52" width="92" height="92" rx="22" fill="#1f6f34" stroke="#3fb950" stroke-width="3"/>
-<polygon points="112,64 82,108 101,108 94,132 126,92 106,92" fill="#d2f8d2"/>
-<text x="178" y="128" font-size="84" font-weight="800" fill="#e6edf3">omni-agent</text>
-<text x="184" y="174" font-size="30" fill="#8b949e">One command. Every agent. 100 skills.</text>
-<g font-size="19" font-weight="700" text-anchor="middle">
-<rect x="184" y="202" width="128" height="40" rx="20" fill="#161b22" stroke="#3fb950" stroke-width="2"/><text x="248" y="228" fill="#3fb950">100 skills</text>
-<rect x="324" y="202" width="120" height="40" rx="20" fill="#161b22" stroke="#f778ba" stroke-width="2"/><text x="384" y="228" fill="#f778ba">10 packs</text>
-<rect x="456" y="202" width="98" height="40" rx="20" fill="#161b22" stroke="#58a6ff" stroke-width="2"/><text x="505" y="228" fill="#58a6ff">4 CLIs</text>
-<rect x="566" y="202" width="84" height="40" rx="20" fill="#161b22" stroke="#f0883e" stroke-width="2"/><text x="608" y="228" fill="#f0883e">3 OS</text>
-<rect x="662" y="202" width="312" height="40" rx="20" fill="#161b22" stroke="#e3b341" stroke-width="2"/><text x="818" y="228" fill="#e3b341">65% in / 75% out token savings</text>
-</g>
-<rect x="56" y="276" width="452" height="50" rx="12" fill="#12261a" stroke="#3fb950" stroke-width="2"/>
-<text x="80" y="309" font-family="Hack, 'DejaVu Sans Mono', monospace" font-size="22" fill="#7ee787">$ bash install.sh --pack top80</text>
-<text x="1224" y="308" font-size="21" font-weight="700" fill="#8b949e" text-anchor="end">github.com/stericjatt/Omni</text>
+<rect x="0" y="0" width="1600" height="560" rx="0" fill="#07090D"/><circle cx="1260" cy="40" r="560" fill="url(#haloBlue)"/><circle cx="-80" cy="620" r="320" fill="url(#haloSky)"/>
+<rect x="88" y="50" width="46" height="46" rx="13" fill="url(#blueGrad)"/>
+<rect x="88" y="50" width="46" height="46" rx="13" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.25"/>
+<circle cx="111" cy="73" r="9.5" fill="none" stroke="#FFFFFF" stroke-width="3.2"/>
+<text x="148" y="83" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="650" fill="#F5F5F7" letter-spacing="-0.3">omni-agent</text>
+<text x="88" y="180" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="66" font-weight="700" fill="#F5F5F7" letter-spacing="-1.8">One command.</text>
+<text x="88" y="250" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="66" font-weight="700" fill="url(#headGrad)" letter-spacing="-1.8">Every coding agent.</text>
+<text x="88" y="304" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="400" fill="#B3BCC8">OpenCode, AGY, Claude Code and Codex, set up together</text>
+<text x="88" y="336" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="400" fill="#B3BCC8">with 100 skills, Playwright MCP, local routing and free models.</text>
+<rect x="88" y="372" width="520" height="62" rx="31" fill="url(#blueGrad)"/>
+<rect x="88.8" y="372.8" width="518.4" height="60.4" rx="30.2" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.6"/>
+<text x="348" y="412" font-family="'SF Mono', ui-monospace, 'Cascadia Code', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="22" font-weight="600" fill="#FFFFFF" text-anchor="middle">$ bash install.sh --pack top80</text>
+<rect x="836" y="48" width="684" height="400" rx="26" fill="url(#glass)" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.12"/><rect x="850.3" y="49.6" width="655.4" height="1.6" rx="0.8" fill="#FFFFFF" fill-opacity="0.18"/>
+<circle cx="864" cy="78" r="6.2" fill="#FF5F57" fill-opacity="0.92"/>
+<circle cx="886" cy="78" r="6.2" fill="#FEBC2E" fill-opacity="0.92"/>
+<circle cx="908" cy="78" r="6.2" fill="#28C840" fill-opacity="0.92"/>
+<text x="1178.0" y="85" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500" fill="#8C96A5" text-anchor="middle">Setup</text>
+<line x1="860" y1="104" x2="1496" y2="104" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.5" stroke-linecap="round"/>
+<text x="864" y="142" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#8C96A5">Detected 4 coding agents</text>
+<circle cx="876" cy="177" r="10" fill="#4DA3FF" fill-opacity="0.16"/><path d="M 871.8 177.2 l 3.0 3.2 l 5.6000000000000005 -6.2" fill="none" stroke="#4DA3FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="900" y="185" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="600" fill="#F5F5F7">OpenCode</text>
+<text x="1492" y="184" font-family="'SF Mono', ui-monospace, 'Cascadia Code', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="400" fill="#8C96A5" text-anchor="end">~/.config/opencode/</text>
+<circle cx="876" cy="220" r="10" fill="#4DA3FF" fill-opacity="0.16"/><path d="M 871.8 220.2 l 3.0 3.2 l 5.6000000000000005 -6.2" fill="none" stroke="#4DA3FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="900" y="228" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="600" fill="#F5F5F7">AGY</text>
+<text x="1492" y="227" font-family="'SF Mono', ui-monospace, 'Cascadia Code', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="400" fill="#8C96A5" text-anchor="end">~/.gemini/config/</text>
+<circle cx="876" cy="263" r="10" fill="#4DA3FF" fill-opacity="0.16"/><path d="M 871.8 263.2 l 3.0 3.2 l 5.6000000000000005 -6.2" fill="none" stroke="#4DA3FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="900" y="271" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="600" fill="#F5F5F7">Claude Code</text>
+<text x="1492" y="270" font-family="'SF Mono', ui-monospace, 'Cascadia Code', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="400" fill="#8C96A5" text-anchor="end">~/.claude/settings.json</text>
+<circle cx="876" cy="306" r="10" fill="#4DA3FF" fill-opacity="0.16"/><path d="M 871.8 306.2 l 3.0 3.2 l 5.6000000000000005 -6.2" fill="none" stroke="#4DA3FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="900" y="314" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="21" font-weight="600" fill="#F5F5F7">Codex CLI</text>
+<text x="1492" y="313" font-family="'SF Mono', ui-monospace, 'Cascadia Code', Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="16" font-weight="400" fill="#8C96A5" text-anchor="end">~/.codex/</text>
+<line x1="860" y1="350" x2="1496" y2="350" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.5" stroke-linecap="round"/>
+<text x="864" y="384" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="550" fill="#DDE7F5">100 skills  ·  10 packs  ·  Playwright MCP</text>
+<circle cx="872" cy="412" r="4.5" fill="#30D158"/>
+<text x="886" y="418" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#8C96A5">Backup ready  ·  rollback available</text>
+<text x="88" y="512" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="650" fill="#F5F5F7" letter-spacing="-0.6">100</text>
+<text x="88" y="540" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#8C96A5">skills</text>
+<text x="360" y="512" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="650" fill="#F5F5F7" letter-spacing="-0.6">10</text>
+<text x="360" y="540" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#8C96A5">skill packs</text>
+<line x1="334" y1="482" x2="334" y2="540" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.5" stroke-linecap="round"/>
+<text x="624" y="512" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="650" fill="#F5F5F7" letter-spacing="-0.6">4</text>
+<text x="624" y="540" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#8C96A5">coding CLIs</text>
+<line x1="598" y1="482" x2="598" y2="540" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.5" stroke-linecap="round"/>
+<text x="880" y="512" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="650" fill="#F5F5F7" letter-spacing="-0.6">200k–500k</text>
+<text x="880" y="540" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#8C96A5">free tokens / day</text>
+<line x1="854" y1="482" x2="854" y2="540" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.5" stroke-linecap="round"/>
+<text x="1196" y="512" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="650" fill="#F5F5F7" letter-spacing="-0.6">1</text>
+<text x="1196" y="540" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#8C96A5">command</text>
+<line x1="1170" y1="482" x2="1170" y2="540" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1.5" stroke-linecap="round"/>
 </svg>

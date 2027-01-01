@@ -11,10 +11,25 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 MANIFEST="$ROOT_DIR/skills-manifest.json"
 CUSTOM_DIR="$ROOT_DIR/custom-skills"
 
-log() { printf '\033[0;36m[SYNC]\033[0m %s\n' "$*"; }
-err() { printf '\033[0;31m[ERROR]\033[0m %s\n' "$*" >&2; }
-warn() { printf '\033[0;33m[WARN]\033[0m %s\n' "$*"; }
-info() { printf '\033[0;32m[INFO]\033[0m %s\n' "$*"; }
+# Color setup using tput (portable across terminals)
+if command -v tput >/dev/null 2>&1 && [ -t 1 ]; then
+    C_RESET=$(tput sgr0)
+    C_CYAN=$(tput setaf 6)
+    C_RED=$(tput setaf 1)
+    C_YELLOW=$(tput setaf 3)
+    C_GREEN=$(tput setaf 2)
+else
+    C_RESET=""
+    C_CYAN=""
+    C_RED=""
+    C_YELLOW=""
+    C_GREEN=""
+fi
+
+log() { printf '%s[SYNC]%s %s\n' "$C_CYAN" "$C_RESET" "$*"; }
+err() { printf '%s[ERROR]%s %s\n' "$C_RED" "$C_RESET" "$*" >&2; }
+warn() { printf '%s[WARN]%s %s\n' "$C_YELLOW" "$C_RESET" "$*"; }
+info() { printf '%s[INFO]%s %s\n' "$C_GREEN" "$C_RESET" "$*"; }
 
 have() { command -v "$1" >/dev/null 2>&1; }
 
@@ -86,7 +101,7 @@ while IFS=$'\t' read -r id repo path; do
       fi
     done
     PROGRESS_BAR+="]"
-    printf '\033[0;36m[SYNC]\033[0m %s %s (%d/%d)\n' "$PROGRESS_BAR" "$id" "$PROGRESS" "$UPSTREAM_COUNT"
+    printf '%s[SYNC]%s %s %s (%d/%d)\n' "$C_CYAN" "$C_RESET" "$PROGRESS_BAR" "$id" "$PROGRESS" "$UPSTREAM_COUNT"
   else
     log "Syncing $id"
   fi
@@ -123,7 +138,7 @@ while IFS=$'\t' read -r id repo path; do
 done <<< "$UPSTREAM_LIST"
 
 if [ "$UPSTREAM_COUNT" -gt 0 ]; then
-  log "\033[0;32m[SUCCESS]\033[0m Synced $UPSTREAM_COUNT upstream skills"
+  log "%s[SUCCESS]%s Synced $UPSTREAM_COUNT upstream skills" "$C_GREEN" "$C_RESET"
 fi
 
 # --- re-install / re-sync custom skills ---
@@ -154,7 +169,7 @@ if [ -d "$CUSTOM_DIR" ]; then
         fi
       done
       PROGRESS_BAR+="]"
-      printf '\033[0;36m[SYNC]\033[0m %s %s (%d/%d)\n' "$PROGRESS_BAR" "$name" "$PROGRESS" "$CUSTOM_COUNT"
+      printf '%s[SYNC]%s %s %s (%d/%d)\n' "$C_CYAN" "$C_RESET" "$PROGRESS_BAR" "$name" "$PROGRESS" "$CUSTOM_COUNT"
     else
       log "custom OK: $name"
     fi
@@ -162,15 +177,19 @@ if [ -d "$CUSTOM_DIR" ]; then
 fi
 
 if [ "$CUSTOM_COUNT" -gt 0 ]; then
-  log "\033[0;32m[SUCCESS]\033[0m Verified $CUSTOM_COUNT custom skills"
+  log "%s[SUCCESS]%s Verified $CUSTOM_COUNT custom skills" "$C_GREEN" "$C_RESET"
 fi
 
 # --- run agent-neutral sync if available ---
 if [ -f "$ROOT_DIR/scripts/sync-agents.py" ]; then
   log "Running agent-neutral sync"
-  "$PY" "$ROOT_DIR/scripts/sync-agents.py" "${1:-}"
+  if [ -n "${1:-}" ]; then
+    "$PY" "$ROOT_DIR/scripts/sync-agents.py" "$1"
+  else
+    "$PY" "$ROOT_DIR/scripts/sync-agents.py"
+  fi
 else
   log "scripts/sync-agents.py not found; skipping agent sync"
 fi
 
-log "\033[0;32m[SUCCESS]\033[0m All done."
+log "%s[SUCCESS]%s All done." "$C_GREEN" "$C_RESET"

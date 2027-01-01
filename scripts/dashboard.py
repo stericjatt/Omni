@@ -69,6 +69,24 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         if urlparse(self.path).path == "/sync":
+            # Require authentication via OMNI_DASHBOARD_TOKEN env var
+            expected_token = os.environ.get("OMNI_DASHBOARD_TOKEN")
+            if expected_token:
+                auth_header = self.headers.get("Authorization", "")
+                if not auth_header.startswith("Bearer ") or auth_header[7:] != expected_token:
+                    self.send_response(401)
+                    self.send_header("Content-Type", "text/plain")
+                    self.end_headers()
+                    self.wfile.write(b"Unauthorized: Invalid or missing token")
+                    return
+            elif not expected_token:
+                # No token configured - deny access for security
+                self.send_response(401)
+                self.send_header("Content-Type", "text/plain")
+                self.end_headers()
+                self.wfile.write(b"Unauthorized: Dashboard token not configured. Set OMNI_DASHBOARD_TOKEN.")
+                return
+            
             try:
                 r = subprocess.run(["bash", str(ROOT / "scripts" / "sync-skills.sh")], capture_output=True, text=True, timeout=300)
                 out = (r.stdout or "") + (r.stderr or "")
@@ -95,9 +113,8 @@ def print_banner(port):
     print(f"{CYAN}{'=' * width}{RESET}")
     print(f"{BOLD}{CYAN}    OMNI AGENT DASHBOARD{RESET}")
     print(f"{CYAN}{'=' * width}{RESET}")
-    print(f"{GREEN}  Listening on:{RESET} http://0.0.0.0:{port}")
-    print(f"{GREEN}  Local access:{RESET} http://127.0.0.1:{port}")
-    print(f"{GREEN}  LAN access:{RESET}  http://<your-ip>:{port}")
+    print(f"{GREEN}  Listening on:{RESET} http://127.0.0.1:{port} (localhost only)")
+    print(f"{YELLOW}  Note:{RESET} LAN access disabled for security; use SSH tunnel for remote access")
     print(f"{CYAN}{'=' * width}{RESET}")
     print(f"{YELLOW}  Press Ctrl+C to stop{RESET}")
     print(f"{CYAN}{'=' * width}{RESET}\n")
@@ -146,7 +163,7 @@ Handler.do_POST = logged_do_POST
 
 if __name__ == "__main__":
     port = int(os.environ.get("OMNI_DASHBOARD_PORT", "8765"))
-    srv = HTTPServer(("0.0.0.0", port), Handler)
+    srv = HTTPServer(("127.0.0.1", port), Handler)
     print_banner(port)
     
     try:

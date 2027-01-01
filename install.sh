@@ -90,6 +90,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
+import re
 
 repo_dir = Path(sys.argv[1])
 pack = sys.argv[2]
@@ -212,6 +213,60 @@ def print_progress(name, current, total, bar_length=20):
     print(f"\033[0;36m[{name}]\033[0m {bar} {current}/{total}", end="\r")
     if current == total:
         print()
+
+
+def merge_omni_section(dest: Path, new_content: str):
+    """Merge new Omni content into <!-- omni:start --> ... <!-- omni:end --> section.
+    - If markers exist: replace everything between first start and last end (inclusive).
+    - If no markers: append new section with markers.
+    - Strips orphan markers before appending.
+    """
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    existing = dest.read_text(encoding="utf-8") if dest.exists() else ""
+    
+    start_marker = "<!-- omni:start -->"
+    end_marker = "<!-- omni:end -->"
+    
+    # Find first start and last end
+    start_idx = existing.find(start_marker)
+    end_idx = existing.rfind(end_marker)
+    
+    if start_idx != -1 and end_idx != -1 and start_idx < end_idx:
+        # Markers exist and are properly ordered - replace the entire section
+        before = existing[:start_idx]
+        after = existing[end_idx + len(end_marker):]
+        # Ensure proper newlines
+        if before and not before.endswith("\n"):
+            before += "\n"
+        if after and not after.startswith("\n"):
+            after = "\n" + after
+        merged = before + start_marker + "\n" + new_content + "\n" + end_marker + after
+    else:
+        # No valid markers - strip any orphan markers and append new section
+        cleaned = existing
+        # Remove any orphan start/end markers
+        cleaned = re.sub(r"<!-- omni:start -->\s*", "", cleaned)
+        cleaned = re.sub(r"<!-- omni:end -->\s*", "", cleaned)
+        # Trim trailing whitespace
+        cleaned = cleaned.rstrip()
+        # Append new section
+        if cleaned and not cleaned.endswith("\n"):
+            cleaned += "\n"
+        merged = cleaned + "\n\n" + start_marker + "\n" + new_content + "\n" + end_marker + "\n"
+    
+    dest.write_text(merged, encoding="utf-8")
+
+
+def load_json_or_fail(path: Path, label: str):
+    """Load JSON from path, raising an error if malformed.
+    Returns parsed dict or {} if file doesn't exist.
+    """
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise SystemExit(f"[{label}] Malformed JSON in {path}: {e}. Refusing to overwrite. Fix the file or remove it to proceed.")
 
 # 1. Detect targets with cross-platform paths
 mapping = {
@@ -356,10 +411,7 @@ if "opencode" in target_dirs:
     oc_path = config_dir / "opencode" / "opencode.json"
     oc_path.parent.mkdir(parents=True, exist_ok=True)
     backup(oc_path)
-    try:
-        oc = json.loads(oc_path.read_text(encoding="utf-8")) if oc_path.exists() else {}
-    except Exception:
-        oc = {}
+    oc = load_json_or_fail(oc_path, "opencode")
     oc.setdefault("$schema", tpl_oc["$schema"])
     oc.setdefault("provider", {})
     for pname, pval in tpl_oc["provider"].items():
@@ -379,27 +431,27 @@ if "agy" in target_dirs:
     agy_cfg_path = home / ".gemini" / "config" / "config.json"
     agy_cfg_path.parent.mkdir(parents=True, exist_ok=True)
     backup(agy_cfg_path)
-    try:
-        agy_cfg = json.loads(agy_cfg_path.read_text(encoding="utf-8")) if agy_cfg_path.exists() else {}
-    except Exception:
-        agy_cfg = {}
+    agy_cfg = load_json_or_fail(agy_cfg_path, "agy")
     if use_omniroute:
-        agy_cfg.setdefault("gateway", {})
-        agy_cfg["gateway"].update({
-            "enabled": True,
-            "url": "http://127.0.0.1:20128",
-            "apiKey": "{env:OMNIROUTE_API_KEY}",
-            "wireProtocol": "openai",
-        })
+        # Only add OmniRoute gateway if no custom gateway exists
+        existing_gateway = agy_cfg.get("gateway", {})
+        existing_url = existing_gateway.get("url", "")
+        # Preserve custom gateway (any non-OmniRoute URL)
+        if not existing_url or existing_url == "http://127.0.0.1:20128":
+            agy_cfg.setdefault("gateway", {})
+            agy_cfg["gateway"].update({
+                "enabled": True,
+                "url": "http://127.0.0.1:20128",
+                "apiKey": "{env:OMNIROUTE_API_KEY}",
+                "wireProtocol": "openai",
+            })
+        else:
+            print(f"[agy] Preserving custom gateway: {existing_url}")
     agy_cfg_path.write_text(json.dumps(agy_cfg, indent=2) + "\n", encoding="utf-8")
 
     agy_mcp_path = home / ".gemini" / "config" / "mcp_config.json"
     backup(agy_mcp_path)
-    try:
-        raw = agy_mcp_path.read_text(encoding="utf-8").strip() if agy_mcp_path.exists() else ""
-        agy_mcp = json.loads(raw) if raw else {}
-    except Exception:
-        agy_mcp = {}
+    agy_mcp = load_json_or_fail(agy_mcp_path, "agy-mcp")
     agy_mcp.setdefault("mcpServers", {})
     agy_mcp["mcpServers"].setdefault("playwright", {"command": "npx", "args": ["-y", "@playwright/mcp@latest"]})
     agy_mcp_path.write_text(json.dumps(agy_mcp, indent=2) + "\n", encoding="utf-8")
@@ -410,10 +462,7 @@ if "claude" in target_dirs:
         claude_settings_path = home / ".claude" / "settings.json"
         claude_settings_path.parent.mkdir(parents=True, exist_ok=True)
         backup(claude_settings_path)
-        try:
-            claude_cfg = json.loads(claude_settings_path.read_text(encoding="utf-8")) if claude_settings_path.exists() else {}
-        except Exception:
-            claude_cfg = {}
+        claude_cfg = load_json_or_fail(claude_settings_path, "claude")
         claude_cfg.setdefault("env", {})
         claude_cfg["env"].setdefault("ANTHROPIC_BASE_URL", "http://127.0.0.1:20128")
         claude_cfg["env"].setdefault("ANTHROPIC_AUTH_TOKEN", "{env:OMNIROUTE_API_KEY}")
@@ -445,12 +494,13 @@ agents_map = {
     "claude": home / ".claude" / "CLAUDE.md",
     "codex": home / ".codex" / "AGENTS.md",
 }
+# Load the new AGENTS.md content from the template
+new_agents_content = (repo_dir / "configs/AGENTS.md").read_text(encoding="utf-8")
 for label in target_dirs:
     dest = agents_map[label]
     dest.parent.mkdir(parents=True, exist_ok=True)
-    backup(dest)
-    shutil.copy2(repo_dir / "configs/AGENTS.md", dest)
-    print(f"[{label}] Installed AGENTS.md -> {dest}")
+    merge_omni_section(dest, new_agents_content)
+    print(f"[{label}] Merged AGENTS.md -> {dest}")
 stage_end("custom_skills")
 
 # 6. Clone unique upstream repos (parallel with caching) and copy selected skills

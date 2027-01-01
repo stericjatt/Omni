@@ -62,7 +62,10 @@ def restore_skills_dir(target_dir: Path):
     if not target_dir.exists():
         print(f"Target skills dir does not exist: {target_dir}")
         return
+
+    # First, collect all backup skill names
     skill_backups = sorted(target_dir.glob("*.bak.*"), key=lambda p: p.stat().st_mtime, reverse=True)
+    backed_up_skills = set()
     if skill_backups:
         # Group by skill name (before .bak.)
         from collections import defaultdict
@@ -73,7 +76,9 @@ def restore_skills_dir(target_dir: Path):
                 continue
             skill_name = bak.name.split(".bak.")[0]
             by_skill[skill_name].append(bak)
-        
+            backed_up_skills.add(skill_name)
+
+        # Restore from backups
         for skill_name, backups in by_skill.items():
             latest = backups[0]
             dst = target_dir / skill_name
@@ -86,6 +91,13 @@ def restore_skills_dir(target_dir: Path):
             print(f"Restored {dst} <- {latest}")
     else:
         print(f"No skill backups found in {target_dir}")
+
+    # After restoring, remove any skill directories that don't have a backup
+    # These are newly installed skills that should be removed on rollback
+    for skill_dir in target_dir.iterdir():
+        if skill_dir.is_dir() and skill_dir.name not in backed_up_skills:
+            shutil.rmtree(skill_dir)
+            print(f"Removed newly installed skill (no backup): {skill_dir}")
 
 # Config files
 for target_path in [

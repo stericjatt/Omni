@@ -140,7 +140,14 @@ def main():
     agy_path = home / ".gemini" / "config" / "config.json"
     if agy_path.exists():
         agy = json.loads(agy_path.read_text(encoding="utf-8"))
-        agy["gateway"] = {"enabled": True, "url": BASE_URL, "apiKey": "{env:OMNIROUTE_API_KEY}", "wireProtocol": "openai"}
+        # Only add OmniRoute gateway if no custom gateway exists
+        existing_gateway = agy.get("gateway", {})
+        existing_url = existing_gateway.get("url", "")
+        # Preserve custom gateway (any non-OmniRoute URL)
+        if not existing_url or existing_url == BASE_URL:
+            agy["gateway"] = {"enabled": True, "url": BASE_URL, "apiKey": "{env:OMNIROUTE_API_KEY}", "wireProtocol": "openai"}
+        else:
+            print(f"[sync-models] Preserving custom gateway: {existing_url}")
         existing = agy.get("models", {})
         existing_list = existing.get("list", [])
         # Preserve native Google models (non-auto/* entries) untouched
