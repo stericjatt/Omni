@@ -116,14 +116,14 @@ One installer detects your OS, shell, and installed CLIs. It installs OmniRoute 
 
 | Pack | Skills | Best for |
 |------|:------:|----------|
-| **`top80`** (default) | 100 | Maximum capability |
-| **`vibecoder`** | 100 | Ship apps fast, vibe-first building |
+| **`top80`** (default) | 100 | Broadest skill coverage |
+| **`vibecoder`** | 100 | Rapid app building |
 | **`minimal`** | 9 | Fast setup, core design and UX |
 | **`builder`** | 23 | Full-stack apps, dashboards, data |
 | **`creator`** | 15 | Content, marketing, slides, video |
-| **`all`** | 48 | Focused core toolkit |
-| **`token-optimized`** | 13 | Maximum token savings |
-| **`precision`** | 10 | High-accuracy coding and debugging |
+| **`all`** | 48 | Core toolkit |
+| **`token-optimized`** | 13 | Lowest token overhead |
+| **`precision`** | 10 | Debugging and code review |
 | **`swarm-ready`** | 10 | Multi-agent projects, large repos |
 | **`learning`** | 10 | Skill creation and prompt optimization |
 
@@ -137,7 +137,7 @@ Every skill is listed in [`skills-manifest.json`](skills-manifest.json). CI chec
   <a href="assets/token-savings-chart.svg"><img src="assets/token-savings-chart.svg" alt="Token usage, reduction, cost and free daily capacity charts" width="100%"></a>
 </p>
 
-Omni pairs short answers, bounded reads, exact diffs, and free-model routing through OmniRoute. On a typical task, that is about **65% less input** and **75% less output** (23,000 → 7,250 tokens). Cost and free-token numbers are estimates; results depend on task type and provider availability. See [TOKENS.md](TOKENS.md) for the math.
+Omni uses short answers, bounded reads, exact diffs, and free-model routing through OmniRoute. On a typical task, that is about **65% less input** and **75% less output** (23,000 → 7,250 tokens). Cost and free-token numbers are estimates; results depend on task type and provider availability. See [TOKENS.md](TOKENS.md) for the math.
 
 ---
 
@@ -166,11 +166,11 @@ Set `OMNIROUTE_SKIP_INSTALL=1` to skip the automatic npm install and start of Om
 
 ---
 
-## 🧪 Quality
+## Quality
 
 - **Unit tests:** `python3 -m pytest tests` — 17 tests for model sync and config handling.
 - **Integration tests:** `bash tests/test_install.sh` — 7 checks: dry-run, full install, config validity, rollback, pack validation, target detection.
-- **CI on every push:** layout guard, shell and Python syntax, JSON and manifest checks (82 custom MIT skills, 28 upstream, `top80` capped at 100), skill frontmatter, unit tests, integration tests, dry-run of all 10 packs, doctor, and SVG/README link checks.
+- **CI on every push:** layout guard, shell and Python syntax, JSON and manifest checks (82 custom MIT skills, 28 upstream, `top80` capped at 100), skill frontmatter, unit tests, integration tests, dry-run of all 10 packs, doctor, and SVG/docs link checks.
 - **Doctor:** checks installed tools, CLI presence, config validity, skill folders and router health.
 
 ---
