@@ -33,12 +33,23 @@ echo "--- Config checks ---"
 "$PYTHON_CMD" - << 'PY'
 import json
 import os
+import re
 from pathlib import Path
 
-home = Path(os.environ.get("HOME", os.environ.get("USERPROFILE", "")))
-config_dir = Path(os.environ.get("LOCALAPPDATA", os.environ.get("XDG_CONFIG_HOME", str(home / ".config"))))
-if os.name == "nt" and "LOCALAPPDATA" not in os.environ:
-    config_dir = home / "AppData" / "Local"
+
+def _native(path):
+    """Convert a Git Bash path like /c/Users/x to C:/Users/x on Windows."""
+    if not path or os.name != "nt" or not path.startswith("/"):
+        return path
+    m = re.match(r"^/([a-zA-Z])/(.*)$", path)
+    if m:
+        return f"{m.group(1).upper()}:/{m.group(2)}"
+    return path
+
+
+home = Path(_native(os.environ.get("HOME") or os.environ.get("USERPROFILE") or ""))
+xdg = os.environ.get("XDG_CONFIG_HOME")
+config_dir = Path(_native(xdg)) if xdg else home / ".config"
 
 # OpenCode config
 opencode_config = config_dir / "opencode" / "opencode.json"
@@ -77,6 +88,8 @@ else:
 for label, d in [
     ("OpenCode skills", config_dir / "opencode" / "skills"),
     ("AGY skills", home / ".gemini" / "skills"),
+    ("Claude skills", home / ".claude" / "skills"),
+    ("Codex skills", home / ".codex" / "skills"),
 ]:
     if d.exists():
         n = sum(1 for x in d.iterdir() if x.is_dir() and (x / "SKILL.md").is_file())

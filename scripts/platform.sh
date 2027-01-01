@@ -33,37 +33,28 @@ detect_platform() {
 
 # Get user's home directory (cross-platform)
 get_home_dir() {
-  if [[ "$PLATFORM_OS" == "windows" ]]; then
-    # Prefer USERPROFILE on Windows, fallback to HOME
-    echo "${USERPROFILE:-${HOME:-}}"
-  else
-    echo "${HOME:-}"
-  fi
+  # HOME first (tests, Git Bash), then USERPROFILE on Windows
+  echo "${HOME:-${USERPROFILE:-}}"
 }
 
-# Get config directory (XDG on Linux/macOS, AppData on Windows)
+# Get config directory: same ~/.config layout on every OS (OpenCode reads ~/.config/opencode)
 get_config_dir() {
   local home
   home="$(get_home_dir)"
 
-  if [[ "$PLATFORM_OS" == "windows" ]]; then
-    # Use LOCALAPPDATA on Windows (like %LOCALAPPDATA%\opencode)
-    echo "${LOCALAPPDATA:-${home}/AppData/Local}"
-  elif [[ -n "${XDG_CONFIG_HOME:-}" ]]; then
+  if [[ -n "${XDG_CONFIG_HOME:-}" ]]; then
     echo "$XDG_CONFIG_HOME"
   else
     echo "$home/.config"
   fi
 }
 
-# Get data directory (XDG on Linux/macOS, AppData on Windows)
+# Get data directory
 get_data_dir() {
   local home
   home="$(get_home_dir)"
 
-  if [[ "$PLATFORM_OS" == "windows" ]]; then
-    echo "${LOCALAPPDATA:-${home}/AppData/Local}"
-  elif [[ -n "${XDG_DATA_HOME:-}" ]]; then
+  if [[ -n "${XDG_DATA_HOME:-}" ]]; then
     echo "$XDG_DATA_HOME"
   else
     echo "$home/.local/share"
@@ -76,7 +67,7 @@ get_shell_profiles() {
   home="$(get_home_dir)"
 
   if [[ "$PLATFORM_OS" == "windows" ]]; then
-    # PowerShell profile and CMD profile
+    # PowerShell profile and POSIX profiles for Git Bash
     echo "$home/Documents/WindowsPowerShell/Microsoft.PowerShell_profile.ps1"
     echo "$home/.bashrc"  # Git Bash
     echo "$home/.zshrc"   # Git Bash / WSL
@@ -88,82 +79,38 @@ get_shell_profiles() {
   fi
 }
 
-# Get Claude config directory (cross-platform)
+# Get Claude config directory (cross-platform: ~/.claude on every OS)
 get_claude_config_dir() {
-  local home
-  home="$(get_home_dir)"
-
-  if [[ "$PLATFORM_OS" == "windows" ]]; then
-    echo "$home/AppData/Roaming/claude"
-  elif [[ "$PLATFORM_OS" == "macos" ]]; then
-    echo "$home/Library/Application Support/claude"
-  else
-    echo "$home/.claude"
-  fi
+  echo "$(get_home_dir)/.claude"
 }
 
-# Get Codex config directory (cross-platform)
+# Get Codex config directory (cross-platform: ~/.codex on every OS)
 get_codex_config_dir() {
-  local home
-  home="$(get_home_dir)"
-
-  if [[ "$PLATFORM_OS" == "windows" ]]; then
-    echo "$home/.codex"
-  elif [[ "$PLATFORM_OS" == "macos" ]]; then
-    echo "$home/Library/Application Support/codex"
-  else
-    echo "$home/.codex"
-  fi
+  echo "$(get_home_dir)/.codex"
 }
 
 # Get AGY config directory (cross-platform)
 get_agy_config_dir() {
-  local home
-  home="$(get_home_dir)"
-
-  if [[ "$PLATFORM_OS" == "windows" ]]; then
-    echo "$home/.gemini/config"
-  else
-    echo "$home/.gemini/config"
-  fi
+  echo "$(get_home_dir)/.gemini/config"
 }
 
 # Get OpenCode config directory (cross-platform)
 get_opencode_config_dir() {
-  local config_dir
-  config_dir="$(get_config_dir)"
-
-  if [[ "$PLATFORM_OS" == "windows" ]]; then
-    echo "$config_dir/opencode"
-  else
-    echo "$config_dir/opencode"
-  fi
+  echo "$(get_config_dir)/opencode"
 }
 
 # Check if a command exists (cross-platform)
 command_exists() {
-  local cmd="$1"
-
-  if [[ "$PLATFORM_OS" == "windows" ]]; then
-    # On Windows, use 'where' command
-    where.exe "$cmd" >/dev/null 2>&1
-  else
-    command -v "$cmd" >/dev/null 2>&1
-  fi
+  # Works in bash on Linux, macOS, and Windows Git Bash
+  command -v "$1" >/dev/null 2>&1
 }
 
 # Get command path (cross-platform)
 get_command_path() {
-  local cmd="$1"
-
-  if [[ "$PLATFORM_OS" == "windows" ]]; then
-    where.exe "$cmd" 2>/dev/null | head -n1
-  else
-    command -v "$cmd"
-  fi
+  command -v "$1" 2>/dev/null || true
 }
 
-# Python command (python3 on Unix, python on Windows)
+# Python command (python3 on Unix, python or python3 on Windows)
 get_python_cmd() {
   if command_exists python3; then
     echo "python3"
@@ -200,14 +147,8 @@ start_background_process() {
   local log_file="${1:-/dev/null}"
 
   if [[ "$PLATFORM_OS" == "windows" ]]; then
-    # On Windows, use Start-Process or cmd /c start
-    # For simplicity in bash-on-Windows (Git Bash, WSL), use nohup
-    if command_exists powershell.exe; then
-      powershell.exe -NoProfile -Command "Start-Process -FilePath '${cmd[0]}' -ArgumentList '${cmd[*]:1}' -WindowStyle Hidden -RedirectStandardOutput '$log_file' -RedirectStandardError '$log_file'" &
-    else
-      # Git Bash / WSL fallback
-      nohup "${cmd[@]}" >>"$log_file" 2>&1 &
-    fi
+    # Git Bash / WSL fallback
+    nohup "${cmd[@]}" >>"$log_file" 2>&1 &
   else
     # Unix: use start_new_session via setsid or nohup
     if command_exists setsid; then
