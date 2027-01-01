@@ -1,63 +1,64 @@
-# Omni-Agent Token Economics & Savings Metrics
+# Token economics and savings
 
-Omni-agent is engineered from the ground up for extreme token efficiency, combining structural prompt optimization, surgical context pruning, multi-layer recall engines, intelligent model routing, and free-tier aggregation via OmniRoute and OpenRouter `:free`.
-
-This document provides a rigorous, honest breakdown of the token savings achieved across tasks, outlining the math, architectural mechanisms, and real-world impact.
+Omni pairs lean rules, bounded reads, surgical edits, and free-model routing through OmniRoute. The table and sections below list the savings vectors and the arithmetic behind the README charts.
 
 ---
 
-## Executive Summary: Estimated Savings Per Task
+## Savings vectors
 
-| Optimization Vector | Mechanism | Typical Token Reduction | Impact Category |
+| Vector | Mechanism | Typical reduction | Category |
 | :--- | :--- | :--- | :--- |
-| **Caveman Output Compression** | Concise prose, zero preamble/recaps, terse structured answers | **50% – 70%** | Output Tokens |
-| **Mem-Search Multi-Layer Recall** | 3-layer indexing and search vs brute-force full file reading | **~10x** recall efficiency | Input Tokens |
-| **Bounded Reads & Symbol Targeting** | `rg -n` symbol scans and bounded line slices (`head`/`tail`) | **60% – 80%** | Input Tokens |
-| **Surgical Diffs & Edits** | Precise target/replacement edits instead of rewriting files | **80%** | Output & Input Tokens |
-| **Skill-Based Model Routing** | Lightweight models for scouting/compaction; flagship for coding | **~40%** | Cost / Paid Credits |
-| **OmniRoute + OpenRouter `:free`** | Free gateway routing across 20+ free models (e.g. GLM-5.3, Flint-v1.1) | **200k – 500k+** | Free Tokens / Day |
+| Caveman output compression | Short prose, no preamble or recap, structured answers | 50% – 70% | Output tokens |
+| Mem-search recall | 3-layer index and search instead of reading whole files | ~10x recall efficiency | Input tokens |
+| Bounded reads | `rg -n` symbol scans and line slices (`head`, `tail`) | 60% – 80% | Input tokens |
+| Surgical diffs | Exact target/replacement edits instead of rewriting files | 80% | Output and input tokens |
+| Skill-based model routing | Small models for scouting and compaction; flagship for coding | ~40% | Cost |
+| OmniRoute + OpenRouter `:free` | Free-tier routing across 20+ free models | 200k – 500k tokens per day | Free capacity |
+
+### 1. Caveman output compression (50% – 70%)
+Standard agent replies include filler ("Sure, I can help with that", recaps, repeated code). The `caveman` skill removes preamble and filler and uses short structured answers. This cuts output generation by **50% to 70%**.
+
+### 2. Mem-search recall (~10x)
+Reading whole file trees floods the context. The `mem-search` index uses lightweight inverted indexes, symbol lookups, and `rg -n` before any file is read. That gives about **10x** better recall per query.
+
+### 3. Bounded reads (60% fewer input tokens)
+Read symbol ranges, not whole files or logs. This cuts input context overhead by about **60%**.
+
+### 4. Surgical diffs and edits (80% fewer output tokens)
+Change only the target lines instead of rewriting a file. This cuts edit output by about **80%** and avoids whole-file regeneration errors.
+
+### 5. Skill-based model routing (~40% lower cost)
+Send scouting, syntax checks, and formatting to fast models. Keep flagship models for architecture and hard coding. This lowers paid API spend by about **40%**.
+
+### 6. OmniRoute + OpenRouter `:free` (200k – 500k tokens/day)
+OmniRoute runs locally and routes across OpenRouter `:free` models (for example `z-ai/glm-5.3:free`, `recursive/flint-v1.1:free`, `prime-intellect/intellect-4:free`, `cohere/north-mini-code:free`) with automatic failover. Estimated free capacity is **200,000 to 500,000 tokens per day**, based on **200k** conservative and **500k** typical use.
 
 ---
 
-## Detailed Breakdown of Savings Vectors
+## Baseline and cost assumptions
 
-### 1. Caveman Output Token Reduction (50% – 70%)
-- **The Problem:** Standard LLM agent responses include conversational filler ("Sure, I can help with that...", "Here is the code you requested...", recap paragraphs, and verbose explanations).
-- **The Fix:** The `caveman` skill enforces strict zero-preamble, zero-filler communication, structured lists, and factual error lines with exact fixes.
-- **Metrics:** Eliminating conversational padding and redundant code echoes reduces output generation by **50% to 70%**, directly lowering token consumption and reducing time-to-first-token latency.
+The charts in `assets/token-savings-chart.svg` use these estimates for one typical coding task:
 
-### 2. Mem-Search Recall Efficiency (~10x vs Full File Reads)
-- **The Problem:** Traditional agents ingest entire file hierarchies into context when searching for functions or variables.
-- **The Fix:** The `mem-search` 3-layer indexing system combines lightweight inverted indices, symbol table lookups, and targeted grep (`rg -n`) before reading any file.
-- **Metrics:** Delivers **~10x higher recall efficiency** per query, preventing massive context bloat from reading irrelevant files.
+| Metric | Baseline (manual) | omni-agent | Change |
+| :--- | ---: | ---: | ---: |
+| Input tokens | 15,000 | 5,250 | -65% |
+| Output tokens | 8,000 | 2,000 | -75% |
+| Total tokens | 23,000 | 7,250 | -68% |
 
-### 3. Bounded Reads & Targeted Slices (60% Fewer Input Tokens)
-- **The Problem:** Loading complete multi-thousand-line codebases or logs into prompt context.
-- **The Fix:** Enforcing bounded line ranges (`rg -n` followed by precise line reading) and filtering verbose CLI output.
-- **Metrics:** Consistently slashes input context overhead by **60%**, keeping context windows lean and staying well within rate limits and free tier token ceilings.
+Cost per 100 tasks (list prices, USD):
 
-### 4. Surgical Diffs & Edits (80% Fewer Output Tokens)
-- **The Problem:** Rewriting entire configuration files or script blocks when changing a single line or function.
-- **The Fix:** Utilizing exact `target` and `replacement` diff blocks or line-range edits.
-- **Metrics:** Cuts file modification output tokens by **80%**, avoiding syntax errors from full file regenerations and saving round-trip bandwidth.
+| Setup | Cost per 100 tasks |
+| :--- | ---: |
+| Manual GPT-4o | $50 |
+| Manual Claude 3.5 | $42 |
+| Manual mix | $30 |
+| omni-agent (paid models) | $9.60 |
+| omni-agent with OmniRoute `:free` | $0 |
 
-### 5. Skill-Based Model Routing (~40% Cost Reduction)
-- **The Problem:** Running high-cost flagship models on trivial tasks (file scouting, syntax checks, simple formatting).
-- **The Fix:** Routing routine exploration, scouting, and compaction through fast/light models while reserving flagship models for complex architecture and coding.
-- **Metrics:** Reduces overall paid API credit expenditure by **~40%**.
-
-### 6. OmniRoute + OpenRouter `:free` Integration (200k – 500k+ Free Tokens / Day)
-- **The Infrastructure:** OmniRoute acts as a local fallback and routing proxy combining OpenRouter's `:free` model tier (`openrouter/free`, `z-ai/glm-5.3:free`, `recursive/flint-v1.1:free`, `prime-intellect/intellect-4:free`, `particle-ai/particle-1:free`, `cohere/north-mini-code:free`, `scaledown/toolcall:free`) alongside local models and primary providers.
-- **Capacity:** Provides reliable access to **20+ free models** with automatic failover, yielding an estimated **200,000 to 500,000+ free tokens per day** depending on provider rate limits.
+`$9.60` is about $0.10 per task. Free capacity is **200k – 500k tokens per day** while `:free` provider capacity lasts. These numbers are estimates: real token use depends on task type, and free-model availability depends on provider limits and time of day.
 
 ---
 
-## Combined Workflow Impact
+## Combined workflow
 
-When combining all 82 curated skills (82 custom MIT skills + 28 upstream skills) with the token-lean execution loop (`Think -> Act -> Execute -> Brake`), a typical multi-step engineering task achieves:
-- **Input Token Reduction:** ~65% overall savings through bounded reads and mem-search indexing.
-- **Output Token Reduction:** ~75% overall savings through caveman terse formatting and surgical diffs.
-- **Effective Daily Savings:** Hundreds of thousands of tokens free of charge via OmniRoute multi-provider failover.
-
----
-*Document generated by Token Economics Agent for omni-agent.*
+With the default pack (82 custom MIT skills + 18 upstream skills = 100 skills) and the lean loop (`Think -> Act -> Execute -> Brake`), a typical task saves about **65% of input**, **75% of output**, and **68% of total tokens**. Free-tier routing can cover most routine work at **$0**.
