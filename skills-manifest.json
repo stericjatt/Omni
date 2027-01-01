@@ -11,7 +11,7 @@
       "caveman",
       "i-have-adhd",
       "find-skills",
-      "unslop"
+      "anti-slop"
     ],
     "builder": [
       "frontend-design",
@@ -433,7 +433,17 @@
     "token-budget-tracker",
     "vibe-pack-generator",
     "integration-tester",
-    "skill-dependency-resolver"
+    "skill-dependency-resolver",
+    "code-perfectionist",
+    "test-perfectionist",
+    "security-perfectionist",
+    "performance-perfectionist",
+    "ux-perfectionist",
+    "docs-perfectionist",
+    "config-perfectionist",
+    "integration-perfectionist",
+    "ops-perfectionist",
+    "data-perfectionist"
   ],
   "skills": [
     {
@@ -636,5 +646,8 @@
   ],
   "default_pack": "top80",
   "top80_target_count": 100,
-  "top80_max_upstream_skills": 29
+  "top80_max_upstream_skills": 29,
+  "_capping_logic": "top80 = all 82 custom MIT skills + min(max_upstream_skills, target - custom_count) upstream skills. 82 + min(29, 100-82) = 82 + 18 = 100. The cap of 100 is enforced by the upstream_cap break in install.sh. Custom skills are discovered from custom-skills/ (82 dirs), not listed in skills array (only 28 upstream tracked).",
+  "_custom_skills_count": 82,
+  "_upstream_skills_count": 28
 }

@@ -8,7 +8,7 @@
 
 | Flag | Values | Default | Description |
 |------|--------|---------|-------------|
-| `--pack` | `top80`, `minimal`, `builder`, `creator`, `all` | `top80` | Skill pack to install |
+| `--pack` | `top80`, `minimal`, `builder`, `creator`, `all`, `token-optimized`, `precision`, `swarm-ready`, `learning`, `vibecoder` | `top80` | Skill pack to install |
 | `--targets` | `auto`, `opencode,agy,claude,codex` | `auto` | Target CLIs (comma-separated) |
 | `--no-omniroute` | — | disabled | Skip OmniRoute auto-install/start |
 | `--dry-run` | — | disabled | Preview changes without writing files |
@@ -51,17 +51,27 @@ Defined in `skills-manifest.json`:
     "builder": [...],
     "creator": [...],
     "all": [...],
-    "top80": [...]
+    "top80": [...],
+    "token-optimized": [...],
+    "precision": [...],
+    "swarm-ready": [...],
+    "learning": [...],
+    "vibecoder": [...]
   },
-  "top80_max_upstream_skills": 58
+  "top80_max_upstream_skills": 29
 }
 ```
 
-- **`top80`**: 22 custom MIT skills + 58 upstream skills (capped at 58)
+- **`top80`**: 82 custom MIT skills + up to 18 upstream skills = 100 total (capped)
 - **`minimal`**: 9 core design/psychology skills
-- **`builder`**: minimal + 10 full-stack/dashboard skills
-- **`creator`**: design + 12 content/marketing skills
-- **`all`**: Full manifest
+- **`builder`**: 23 skills (minimal + full-stack/dashboard/data)
+- **`creator`**: 15 skills (design + content/marketing/creative)
+- **`all`**: 48 skills (full manifest)
+- **`token-optimized`**: 13 skills (token efficiency, cost control)
+- **`precision`**: 10 skills (precision, verification, debugging)
+- **`swarm-ready`**: 10 skills (swarm orchestration, multi-agent)
+- **`learning`**: 10 skills (learning, skill building)
+- **`vibecoder`**: 100 skills (full vibecoder stack)
 
 ## OpenCode Configuration (`~/.config/opencode/opencode.json`)
 
@@ -191,7 +201,7 @@ Copied from `configs/AGENTS.md`.
 
 ## Custom Skills
 
-Located in `custom-skills/` (22 skills, MIT-licensed). Each is a directory with `SKILL.md`.
+Located in `custom-skills/` (82 skills, MIT-licensed). Each is a directory with `SKILL.md`.
 
 Installed to each target's skills directory:
 - `~/.config/opencode/skills/<skill-name>`

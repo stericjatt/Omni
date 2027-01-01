@@ -24,7 +24,7 @@ cd Omni/omni-agent
 ```
 
 This installs:
-- **80 skills** (22 custom MIT + 58 curated upstream)
+- **100 skills** (82 custom MIT from top80 + 18 upstream, capped)
 - **OmniRoute** local proxy with 20+ free models
 - **Playwright MCP** for browser automation
 - **AGENTS.md** with Frontier Execution Loop rules
@@ -42,9 +42,15 @@ Shows exactly what would change without writing anything.
 
 ```bash
 ./install.sh --pack minimal    # 9 core skills only
-./install.sh --pack builder    # Full-stack development
-./install.sh --pack creator    # Content & marketing
-./install.sh --pack all        # Everything in manifest
+./install.sh --pack builder    # Full-stack development (23 skills)
+./install.sh --pack creator    # Content & marketing (15 skills)
+./install.sh --pack all        # Everything in manifest (48 skills)
+./install.sh --pack top80      # 100 skills (82 custom + 18 upstream capped) — Default
+./install.sh --pack token-optimized  # Token efficiency (13 skills)
+./install.sh --pack precision  # Precision & verification (10 skills)
+./install.sh --pack swarm-ready  # Swarm orchestration (10 skills)
+./install.sh --pack learning   # Learning & skill building (10 skills)
+./install.sh --pack vibecoder  # Full vibecoder stack (100 skills)
 ```
 
 ### Target Specific CLIs
@@ -90,11 +96,11 @@ After installation completes:
 | Claude Code | `~/.claude/settings.json` | ANTHROPIC_BASE_URL, Playwright MCP |
 | Codex | `~/.codex/AGENTS.md` | Frontier Execution Loop rules |
 
-### Skills (80 total in top80)
+### Skills (100 total in top80)
 
-**Custom MIT Skills (22)**: caveman, fable-*, mem-search, cost-*, verification-*, etc.
+**Custom MIT Skills (82 total)**: caveman, fable-*, mem-search, cost-*, verification-*, etc.
 
-**Upstream Skills (58)**: From hotosm, obra, roundpilot, anthropic, herk, and others.
+**Upstream Skills (28 available, 18 installed in top80, capped at 100)**: From hotosm, obra, roundpilot, anthropic, herk, and others.
 
 ### Models (via OmniRoute)
 

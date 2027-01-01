@@ -9,10 +9,15 @@ Skill packs are curated collections of skills installed by omni-agent. Each pack
 | Pack | Skills | Best For | Install Time |
 |------|--------|----------|--------------|
 | `minimal` | 9 | Fast setup, core design/psychology | ~30s |
-| `builder` | 18 | Full-stack apps, dashboards, data | ~60s |
-| `creator` | 13 | Content, marketing, slides, video | ~45s |
-| `top80` | 80 (22 custom + 58 upstream) | **Maximum capability** | ~2-3min |
-| `all` | 31 (all manifest skills) | Everything available | ~2min |
+| `builder` | 23 | Full-stack apps, dashboards, data | ~60s |
+| `creator` | 15 | Content, marketing, slides, video | ~45s |
+| `top80` | 100 skills (82 custom + 18 upstream, capped) | **Maximum capability** | ~2-3min |
+| `all` | 48 (all manifest skills) | Everything available | ~2min |
+| `token-optimized` | 13 | Token efficiency, cost control | ~45s |
+| `precision` | 10 | Precision, verification, debugging | ~45s |
+| `swarm-ready` | 10 | Swarm orchestration, multi-agent | ~45s |
+| `learning` | 10 | Learning, skill building | ~45s |
+| `vibecoder` | 100 | Full vibecoder stack | ~2-3min |
 
 ## Pack Contents
 
@@ -29,9 +34,9 @@ Core design, UX psychology, and execution fundamentals.
 | `caveman` | juliusbrussee | Terse, zero-preamble communication |
 | `i-have-adhd` | ayghri | ADHD-friendly workflows, focus tools |
 | `find-skills` | vercel-labs | Skill discovery & recommendation |
-| `unslop` | — | Visual refinement, anti-AI-design |
+| `anti-slop` | — | Visual refinement, anti-AI-design |
 
-### `builder` (18 skills)
+### `builder` (23 skills)
 `minimal` + full-stack, dashboard, and data skills.
 
 | Skill | Source | Description |
@@ -47,7 +52,7 @@ Core design, UX psychology, and execution fundamentals.
 | `pdf` | Anthropic | PDF generation, reports |
 | `skill-creator` | Anthropic | Create new skills from scratch |
 
-### `creator` (13 skills)
+### `creator` (15 skills)
 Design + content, marketing, slides, and creative skills.
 
 | Skill | Source | Description |
@@ -61,10 +66,10 @@ Design + content, marketing, slides, and creative skills.
 | `obsidian-skills` | obsidianmd | Obsidian workflows, PKM |
 | `caveman` | juliusbrussee | Terse communication |
 
-### `top80` (80 skills) — **Default & Recommended**
-22 custom MIT skills + 58 upstream skills (capped).
+### `top80` (100 skills) — **Default & Recommended**
+82 custom MIT skills + 28 upstream skills (top80 installs 100: 82 custom + 18 upstream, capped).
 
-#### Custom Skills (22, MIT-licensed, in `custom-skills/`)
+#### Custom Skills (82, MIT-licensed, in `custom-skills/`)
 
 | Skill | Purpose |
 |-------|---------|
@@ -91,7 +96,7 @@ Design + content, marketing, slides, and creative skills.
 | `systematic-debug-verify` | Hypothesis-driven debugging, verification |
 | `taste-calibration-curator` | Aesthetic judgment, design taste |
 
-#### Upstream Skills (58, from manifest)
+#### Upstream Skills (28, from manifest)
 
 | Category | Skills |
 |----------|--------|
@@ -103,7 +108,7 @@ Design + content, marketing, slides, and creative skills.
 | **Communication** | `caveman`, `i-have-adhd`, `humanizer`, `plain-language-democratizer` |
 | **Productivity** | `find-skills`, `prompt-master`, `pdf`, `skill-creator`, `understand-anything`, `herk-edit-kit`, `marketingskills`, `obsidian-skills` |
 
-### `all` (31 skills)
+### `all` (48 skills)
 All skills defined in the manifest (no `top80` cap).
 
 ## Choosing a Pack
@@ -132,6 +137,11 @@ flowchart TD
 | **New to AI coding agents** | `minimal` |
 | **Maximum capability** | `top80` |
 | **Research / Analysis** | `top80` (includes `understand-anything`, `grill-me`) |
+| **Token efficiency / Cost control** | `token-optimized` |
+| **Precision / Verification / Debugging** | `precision` |
+| **Multi-agent / Swarm orchestration** | `swarm-ready` |
+| **Learning / Skill building** | `learning` |
+| **Full vibecoder stack** | `vibecoder` |
 
 ## Installing a Pack
 
@@ -144,6 +154,11 @@ flowchart TD
 ./install.sh --pack builder
 ./install.sh --pack creator
 ./install.sh --pack all
+./install.sh --pack token-optimized
+./install.sh --pack precision
+./install.sh --pack swarm-ready
+./install.sh --pack learning
+./install.sh --pack vibecoder
 
 # Combine with targets
 ./install.sh --pack builder --targets opencode,agy
@@ -251,8 +266,8 @@ ls ~/.codex/skills/
 
 Expected output:
 ```
-  [OK] OpenCode skills: 80 valid SKILL.md folders
-  [OK] AGY skills: 80 valid SKILL.md folders
+  [OK] OpenCode skills: 100 valid SKILL.md folders
+  [OK] AGY skills: 100 valid SKILL.md folders
 ```
 
 ## Updating Skills

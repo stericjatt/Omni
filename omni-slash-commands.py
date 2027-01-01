@@ -138,7 +138,8 @@ def cmd_edit(args):
     
     cmd_file = COMMANDS_DIR / f"{args.name}.yaml"
     editor = os.environ.get("EDITOR", "nano")
-    os.system(f"{editor} {cmd_file}")
+    import subprocess
+    subprocess.run([editor, str(cmd_file)])
     return 0
 
 

@@ -54,7 +54,7 @@ This document provides a rigorous, honest breakdown of the token savings achieve
 
 ## Combined Workflow Impact
 
-When combining all 80 curated skills (22 custom MIT skills + 58 top upstream skills) with the token-lean execution loop (`Think -> Act -> Execute -> Brake`), a typical multi-step engineering task achieves:
+When combining all 82 curated skills (82 custom MIT skills + 28 upstream skills) with the token-lean execution loop (`Think -> Act -> Execute -> Brake`), a typical multi-step engineering task achieves:
 - **Input Token Reduction:** ~65% overall savings through bounded reads and mem-search indexing.
 - **Output Token Reduction:** ~75% overall savings through caveman terse formatting and surgical diffs.
 - **Effective Daily Savings:** Hundreds of thousands of tokens free of charge via OmniRoute multi-provider failover.

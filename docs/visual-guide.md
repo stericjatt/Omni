@@ -53,13 +53,13 @@ sequenceDiagram
 flowchart TD
     Start([What's your primary work?]) --> CodeHeavy{Code-heavy?}
     CodeHeavy -->|Yes| FullStack{Full-stack / Data?}
-    FullStack -->|Yes| Builder[🏗️ builder pack<br/>18 skills]
-    FullStack -->|No| Top80a[🏆 top80 pack<br/>80 skills]
+    FullStack -->|Yes| Builder[🏗️ builder pack<br/>23 skills]
+    FullStack -->|No| Top80a[🏆 top80 pack<br/>100 skills]
     CodeHeavy -->|No| Content{Content / Marketing?}
-    Content -->|Yes| Creator[🎨 creator pack<br/>13 skills]
+    Content -->|Yes| Creator[🎨 creator pack<br/>15 skills]
     Content -->|No| Quick{Quick setup?}
     Quick -->|Yes| Minimal[⚡ minimal pack<br/>9 skills]
-    Quick -->|No| Top80b[🏆 top80 pack<br/>80 skills]
+    Quick -->|No| Top80b[🏆 top80 pack<br/>100 skills]
 
     classDef pack fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
     class Builder,Creator,Minimal,Top80a,Top80b pack
@@ -112,8 +112,8 @@ xychart-beta
 
 ```mermaid
 mindmap
-  root((omni-agent<br/>80 Skills))
-    Custom_MIT_22[Custom MIT Skills (22)]
+  root((omni-agent<br/>100 Skills))
+    Custom_MIT_82[Custom MIT Skills (82 in top80 / 82 total)]
       Decision::Adversarial_Swarm_Council
       Decision::Asymmetric_Bet_Designer
       Focus::Attention_Energy_Architect
@@ -136,7 +136,7 @@ mindmap
       Strategy::Strategic_No_Editor
       Debugging::Systematic_Debug_Verify
       Design::Taste_Calibration_Curator
-    Upstream_58[Upstream Skills (58)]
+    Upstream_28[Upstream Skills (28)]
       Design_UX[Design & UX (6)]
         frontend-design
         impeccable
@@ -189,7 +189,7 @@ mindmap
 │  🔍 Detecting shell...        zsh 5.9                     │
 │  🔍 Detecting CLIs...         ✅ opencode  ✅ agy          │
 │  🔍 Detecting CLIs...         ✅ claude    ✅ codex        │
-│  📦 Pack: top80 (80 skills)                                 │
+│  📦 Pack: top80 (100 skills)                                 │
 │  📦 Targets: opencode, agy, claude, codex                   │
 │                                                           │
 │  ⬇ Installing OmniRoute...          [██████████] 100%     │
@@ -198,7 +198,7 @@ mindmap
 │     ✅ auto/llama  ✅ auto/glm  ✅ auto/gemini              │
 │     ✅ z-ai/glm-5.3:free  ✅ recursive/flint-v1.1:free     │
 │     ✅ 7 OpenRouter free models configured                  │
-│  🎯 Deploying 80 skills to 4 CLIs...   [██████████] 100%   │
+│  🎯 Deploying 100 skills to 4 CLIs...   [██████████] 100%   │
 │  🎭 Installing Playwright MCP...       [██████████] 100%   │
 │  ✅ Running doctor.sh validation...    [██████████] 100%   │
 │                                                           │
@@ -212,12 +212,12 @@ mindmap
 ┌─ omni-agent doctor ───────────────────────────────────────┐
 │  ✅ OmniRoute: Running on http://127.0.0.1:20128         │
 │  ✅ Models: 10 verified (3 auto/* + 7 OpenRouter free)   │
-│  ✅ OpenCode: Config valid, 80 skills, 2 providers       │
-│  ✅ AGY: Config valid, 80 skills, gateway + native models│
+│  ✅ OpenCode: Config valid, 100 skills, 2 providers       │
+│  ✅ AGY: Config valid, 100 skills, gateway + native models│
 │  ✅ Claude Code: ANTHROPIC_BASE_URL set, MCP registered  │
 │  ✅ Codex CLI: AGENTS.md installed                       │
 │  ✅ Playwright MCP: Registered in all 4 CLIs             │
-│  ✅ Skills: All 80 SKILL.md files valid                  │
+│  ✅ Skills: All 100 SKILL.md files valid                  │
 │  ✅ Backups: 4 timestamped .bak.* files created          │
 │                                                           │
 │  🎉 All systems operational!                              │
@@ -311,7 +311,7 @@ flowchart LR
 │   ─────────────────────────────────────────────────────   │
 │                                                            │
 │   200k–500k free tokens/day  │  65%/75% token reduction  │
-│   80 skills (22 custom)      │  4 CLIs • 3 platforms      │
+│   100 skills (82 custom + 18 upstream capped)      │  4 CLIs • 3 platforms      │
 │                                                            │
 │   ─────────────────────────────────────────────────────   │
 │                                                            │
@@ -362,23 +362,25 @@ flowchart LR
 ## 🃏 Skill Pack Cards Concept
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                    CHOOSE YOUR PACK                         │
-├─────────┬─────────┬─────────┬─────────┬─────────┬─────────┤
-│  MINIMAL  │  BUILDER  │ CREATOR  │ TOP80 ★  │   ALL    │
-│     ⚡    │    🏗️    │    🎨    │   🏆    │   📦    │
-├─────────┼─────────┼─────────┼─────────┼─────────┼─────────┤
-│   9 skills │  18 skills │  13 skills │  80 skills │  31 skills│
-│   ~30s    │   ~60s    │   ~45s    │  ~2-3min  │  ~2min   │
-├─────────┴─────────┴─────────┴─────────┴─────────┴─────────┤
-│  Design + UX +           Full-stack +             Design +      22 custom   │
-│  Core Psychology         Data + Planning           Marketing     MIT + 58    │
-│                          Skills                    + Slides       upstream   │
-├─────────────────────────────────────────────────────────────┤
-│  New to AI agents      Building apps           Content       MAXIMUM     │
-│  Fast iteration        Data dashboards         creators      CAPABILITY  │
-│  Core workflows        API development         Marketers     Research    │
-└─────────────────────────────────────────────────────────────┘
+│  MINIMAL  │  BUILDER  │ CREATOR  │ TOP80 ★  │   ALL    │  TOKEN-OPT │ PRECISION │ SWARM-RDY │ LEARNING │ VIBECODER │
+│     ⚡    │    🏗️    │    🎨    │   🏆    │   📦    │    ⚡      │    🎯     │    🤖     │    📚    │    🌊     │
+├─────────┼─────────┼─────────┼─────────┼─────────┼──────────┼─────────┼───────────┼──────────┼─────────┤
+│   9 skills │  23 skills │  15 skills │  100 skills │  48 skills │  13 skills │  10 skills │  10 skills │  10 skills │  100 skills │
+│   ~30s    │   ~60s    │   ~45s    │  ~2-3min  │  ~2min   │   ~45s    │   ~45s    │   ~45s   │   ~45s   │  ~2-3min  │
+├─────────┴─────────┴─────────┴─────────┴─────────┴──────────┴─────────┴───────────┴──────────┴─────────┤
+│  Design + UX +           Full-stack +             Design +      82 custom   │ Token efficiency         │
+│  Core Psychology         Data + Planning           Marketing     MIT + 18    │ & cost control           │
+│                          Skills                    + Slides       upstream    │                          │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│  Precision,              Swarm orch.,            Learn skills,              Full vibecoder stack         │
+│  verification,           multi-agent             skill building                           │
+│  debugging                                              │
+├──────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│  New to AI agents      Building apps           Content       MAXIMUM     Everything     Save tokens    │
+│  Fast iteration        Data dashboards         creators      CAPABILITY  available      Verify/debug    │
+│  Core workflows        API development         Marketers     Research                    Swarm/orchestrate │
+│                                                                  Build skills   Full stack      │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 ---

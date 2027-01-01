@@ -160,19 +160,23 @@ home = get_home_dir()
 config_dir = get_config_dir()
 ts = datetime.now().strftime("%Y%m%d_%H%M%S")
 
-# Also back up repo's custom-skills directory (source of truth)
-repo_custom_skills = repo_dir / "custom-skills"
-if repo_custom_skills.exists():
-    backup_dir = Path(f"{repo_custom_skills}.bak.{ts}")
-    shutil.move(str(repo_custom_skills), str(backup_dir))
-    print(f"[backup] Backed up repo custom-skills to {backup_dir}")
+def backup_target(path: Path) -> Path:
+    """Return a unique .bak.<timestamp> path so fast reruns never collide."""
+    base = f"{path}.bak.{ts}"
+    candidate = Path(base)
+    n = 1
+    while candidate.exists():
+        candidate = Path(f"{base}_{n}")
+        n += 1
+    return candidate
 
 def backup(path: Path):
     if path.exists():
+        dst = backup_target(path)
         if path.is_dir():
-            shutil.move(str(path), f"{path}.bak.{ts}")
+            shutil.move(str(path), str(dst))
         else:
-            shutil.copy2(path, f"{path}.bak.{ts}")
+            shutil.copy2(path, dst)
 
 # Timer functions
 stage_timers = {}
@@ -215,9 +219,10 @@ else:
 
 if not target_dirs:
     print("No target agent directories detected. Pass --targets opencode,agy to force.")
-    sys.exit(0)
-
-print("Targets:", {k: str(v) for k, v in target_dirs.items()})
+    if not dry_run:
+        sys.exit(0)
+else:
+    print("Targets:", {k: str(v) for k, v in target_dirs.items()})
 if dry_run:
     print("Would install/start OmniRoute:", use_omniroute)
     print("Would merge OpenRouter :free models + Playwright MCP into OpenCode/AGY configs")
@@ -280,7 +285,10 @@ def omniroute_live(url="http://127.0.0.1:20128/v1/models"):
 # 2. Install & start OmniRoute automatically if requested
 stage_start("omniroute")
 if use_omniroute:
-    if not omniroute_live():
+    skip_install = os.environ.get("OMNIROUTE_SKIP_INSTALL") == "1"
+    if not omniroute_live() and skip_install:
+        print("[omniroute] Auto-install skipped (OMNIROUTE_SKIP_INSTALL=1).")
+    elif not omniroute_live():
         omni_bin = shutil.which("omniroute")
         if not omni_bin and shutil.which("npm"):
             print("[omniroute] Installing globally via npm ...")
@@ -361,7 +369,7 @@ if "agy" in target_dirs:
         agy_cfg["gateway"].update({
             "enabled": True,
             "url": "http://127.0.0.1:20128",
-            "apiKey": os.environ.get("OMNIROUTE_API_KEY", "sk_omniroute"),
+            "apiKey": "{env:OMNIROUTE_API_KEY}",
             "wireProtocol": "openai",
         })
     agy_cfg_path.write_text(json.dumps(agy_cfg, indent=2) + "\n", encoding="utf-8")
@@ -386,7 +394,7 @@ if "claude" in target_dirs:
             claude_cfg = {}
         claude_cfg.setdefault("env", {})
         claude_cfg["env"].setdefault("ANTHROPIC_BASE_URL", "http://127.0.0.1:20128")
-        claude_cfg["env"].setdefault("ANTHROPIC_AUTH_TOKEN", os.environ.get("OMNIROUTE_API_KEY", "sk_omniroute"))
+        claude_cfg["env"].setdefault("ANTHROPIC_AUTH_TOKEN", "{env:OMNIROUTE_API_KEY}")
         claude_settings_path.write_text(json.dumps(claude_cfg, indent=2) + "\n", encoding="utf-8")
         print(f"[claude] Merged OmniRoute ANTHROPIC_BASE_URL -> {claude_settings_path}")
     if shutil.which("claude"):
@@ -401,11 +409,8 @@ for label, sdir in target_dirs.items():
         if cs.is_dir() and (cs / "SKILL.md").is_file():
             dst = sdir / cs.name
             if dst.exists():
-                backup_dir = Path(f"{dst}.bak.{ts}")
-                if dst.is_dir():
-                    shutil.move(str(dst), str(backup_dir))
-                else:
-                    shutil.move(str(dst), str(backup_dir))
+                backup_dir = backup_target(dst)
+                shutil.move(str(dst), str(backup_dir))
             shutil.copytree(cs, dst)
 
 agents_map = {
@@ -437,44 +442,43 @@ else:
 
 # Get unique repos to clone
 repos_to_clone = []
+seen_repos = set()
 for entry in manifest["skills"]:
     if entry["id"] not in selected_ids:
         continue
     url = entry["repo"]
-    if url not in [r[0] for r in repos_to_clone]:
-        repos_to_clone.append((url, entry))
+    if url in seen_repos:
+        continue
+    seen_repos.add(url)
+    repos_to_clone.append((url, entry))
 
 def clone_repo(url, entry, dest_repo):
+    """Return the path of a ready repo clone, or None on failure. Reads cached repos in place (no full copy)."""
     if cache_path and not no_cache:
-        # Use cached repo if available
         cache_repo_name = url.replace("https://", "").replace("/", "_").replace(".git", "")
         cached_repo = cache_path / cache_repo_name
         if cached_repo.exists():
-            # Update existing cache
-            print(f"Updating cached repo: {url}")
-            res = subprocess.run(["git", "-C", str(cached_repo), "pull", "--depth", "1"], capture_output=True, text=True, timeout=60)
-            if res.returncode == 0:
-                # Copy from cache to temp
-                shutil.copytree(cached_repo, dest_repo, ignore=shutil.ignore_patterns(".git"))
-                return True
-        # Fresh clone into cache
+            # Cache TTL: skip git pull if cache is less than 24h old
+            cache_age_hours = (time.time() - cached_repo.stat().st_mtime) / 3600
+            if cache_age_hours < 24:
+                print(f"Using cached repo: {url} (age: {cache_age_hours:.1f}h)")
+                return str(cached_repo)
+            print(f"Cache expired (>24h), updating: {url}")
+            subprocess.run(["git", "-C", str(cached_repo), "pull", "--depth", "1", "--quiet"], capture_output=True, text=True, timeout=60)
+            return str(cached_repo)
         print(f"Cloning {url} (cached)...")
-        res = subprocess.run(["git", "clone", "--depth", "1", url, str(cached_repo)], capture_output=True, text=True, timeout=120)
+        res = subprocess.run(["git", "clone", "--depth", "1", "--quiet", url, str(cached_repo)], capture_output=True, text=True, timeout=120)
         if res.returncode == 0:
-            shutil.copytree(cached_repo, dest_repo, ignore=shutil.ignore_patterns(".git"))
-            return True
-        else:
-            print(f"  [SKIP] Failed to clone {url}: {res.stderr.strip()[:120]}")
-            return False
+            return str(cached_repo)
+        print(f"  [SKIP] Failed to clone {url}: {res.stderr.strip()[:120]}")
+        return None
     else:
-        # Direct clone without cache
         print(f"Cloning {url} ...")
-        res = subprocess.run(["git", "clone", "--depth", "1", url, str(dest_repo)], capture_output=True, text=True, timeout=120)
+        res = subprocess.run(["git", "clone", "--depth", "1", "--quiet", url, str(dest_repo)], capture_output=True, text=True, timeout=120)
         if res.returncode == 0:
-            return True
-        else:
-            print(f"  [SKIP] Failed to clone {url}: {res.stderr.strip()[:120]}")
-            return False
+            return str(dest_repo)
+        print(f"  [SKIP] Failed to clone {url}: {res.stderr.strip()[:120]}")
+        return None
 
 with tempfile.TemporaryDirectory(prefix="omni-agent-") as tmp:
     tmp_path = Path(tmp)
@@ -489,8 +493,8 @@ with tempfile.TemporaryDirectory(prefix="omni-agent-") as tmp:
         
         for future in as_completed(clone_futures):
             url, entry, dest_repo = clone_futures[future]
-            success = future.result()
-            cloned[url] = dest_repo if success else None
+            repo_path = future.result()
+            cloned[url] = Path(repo_path) if repo_path else None
 
     # Process each skill entry
     total_skills = sum(1 for e in manifest["skills"] if e["id"] in selected_ids)
@@ -527,7 +531,7 @@ with tempfile.TemporaryDirectory(prefix="omni-agent-") as tmp:
                         actual_src = alt
                 dst = sdir / out_name
                 if dst.exists():
-                    shutil.move(str(dst), f"{dst}.bak.{ts}")
+                    shutil.move(str(dst), str(backup_target(dst)))
                 shutil.copytree(actual_src, dst, ignore=shutil.ignore_patterns(".git"))
             upstream_installed += 1
             current_skill += 1
@@ -549,7 +553,7 @@ if use_omniroute and omniroute_live():
 
 
 # 8. Auto-run doctor verification
-subprocess.run([str(repo_dir / "scripts/doctor.sh")], check=False)
+subprocess.run(["bash", str(repo_dir / "scripts/doctor.sh")], check=False)
 
 # Total time
 total_elapsed = time.perf_counter() - start_total

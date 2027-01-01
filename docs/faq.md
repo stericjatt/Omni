@@ -101,8 +101,8 @@ Or re-run `scripts/sync-models.py` to auto-pick a working default.
 
 | Type | Count | Location | License |
 |------|-------|----------|---------|
-| Custom | 22 | `custom-skills/` | MIT (this repo) |
-| Upstream | 58 (top80) | Cloned at install | Various (see manifest) |
+| Custom | 82 | `custom-skills/` | MIT (this repo) |
+| Upstream | 28 available (top80 uses up to 18) | Cloned at install | Various (see manifest) |
 
 Custom skills are authored in this repo. Upstream skills are pulled from GitHub at install time.
 
@@ -118,7 +118,7 @@ Yes. Two ways:
 Possible causes:
 - Upstream repo clone failed (network, repo moved)
 - Skill path in manifest doesn't match repo structure
-- `top80` cap of 58 upstream skills reached
+- `top80` installs 82 custom + up to 18 upstream skills = 100 skills (top80 caps at 100; 100 - 82 custom = 18 upstream max)
 
 Check `./scripts/doctor.sh` output for errors.
 

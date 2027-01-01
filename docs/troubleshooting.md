@@ -54,6 +54,11 @@ npm install -g omniroute
 - `builder`
 - `creator`
 - `all`
+- `token-optimized`
+- `precision`
+- `swarm-ready`
+- `learning`
+- `vibecoder`
 
 ```bash
 ./install.sh --pack top80
