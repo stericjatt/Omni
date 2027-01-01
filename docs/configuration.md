@@ -12,6 +12,13 @@
 | `--targets` | `auto`, `opencode,agy,claude,codex` | `auto` | Target CLIs (comma-separated) |
 | `--no-omniroute` | — | disabled | Skip OmniRoute auto-install/start |
 | `--dry-run` | — | disabled | Preview changes without writing files |
+| `--swarm` | — | disabled | Also install the swarm orchestrator |
+| `--dashboard` | — | disabled | Also install the terminal dashboard |
+| `--team-config` | — | disabled | Install the `team-config-sync` skill |
+| `--desktop-dashboard` | — | disabled | Install the `desktop-dashboard` skill |
+| `--parallel N` | integer | `8` | Max parallel git clones |
+| `--cache-dir DIR` | path | `~/.cache/omni-agent` | Git clone cache folder |
+| `--no-cache` | — | disabled | Ignore the clone cache, always clone fresh |
 | `-h`, `--help` | — | — | Show help |
 
 ### Examples
@@ -34,9 +41,11 @@
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `OMNIROUTE_URL` | `http://127.0.0.1:20128` | OmniRoute base URL |
+| `OMNIROUTE_BASE_URL` | `http://127.0.0.1:20128` | OmniRoute base URL |
 | `OMNIROUTE_API_KEY` | `sk_omniroute` | API key for OmniRoute (added to shell profile) |
 | `OPENROUTER_API_KEY` | — | Your OpenRouter key for `:free` models (get at openrouter.ai/keys) |
+| `OMNIROUTE_SKIP_INSTALL` | — | Set to `1` to skip automatic npm install/start of OmniRoute |
+| `OMNI_AGENT_CACHE` | `~/.cache/omni-agent` | Git clone cache folder |
 
 The installer adds `OMNIROUTE_API_KEY` to `~/.bashrc` and `~/.zshrc` if not already present.
 
@@ -58,15 +67,15 @@ Defined in `skills-manifest.json`:
     "learning": [...],
     "vibecoder": [...]
   },
-  "top80_max_upstream_skills": 29
+  "top80_max_upstream_skills": 18
 }
 ```
 
-- **`top80`**: 82 custom MIT skills + up to 18 upstream skills = 100 total (capped)
+- **`top80`**: 82 custom MIT skills + 18 upstream skills = 100 total (capped)
 - **`minimal`**: 9 core design/psychology skills
 - **`builder`**: 23 skills (minimal + full-stack/dashboard/data)
 - **`creator`**: 15 skills (design + content/marketing/creative)
-- **`all`**: 48 skills (full manifest)
+- **`all`**: 48 skills (core toolkit)
 - **`token-optimized`**: 13 skills (token efficiency, cost control)
 - **`precision`**: 10 skills (precision, verification, debugging)
 - **`swarm-ready`**: 10 skills (swarm orchestration, multi-agent)
@@ -163,7 +172,7 @@ The installer merges this template (`configs/opencode.template.json`):
 
 ### Model Sync Behavior (`scripts/sync-models.py`)
 
-- Fetches live models from `OMNIROUTE_URL/v1/models`
+- Fetches live models from `OMNIROUTE_BASE_URL/v1/models`
 - Smoke-tests all `auto/*` combos (capped at 14)
 - Updates AGY `models.list` with verified working models only
 - Preserves native Google models (non-`auto/*` entries)
