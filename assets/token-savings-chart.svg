@@ -1,928 +1,159 @@
-<?xml version="1.0" encoding="utf-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
-  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="648pt" viewBox="0 0 864 648" xmlns="http://www.w3.org/2000/svg" version="1.1">
- <metadata>
-  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
-   <cc:Work>
-    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-31T23:10:51.558403</dc:date>
-    <dc:format>image/svg+xml</dc:format>
-    <dc:creator>
-     <cc:Agent>
-      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
-     </cc:Agent>
-    </dc:creator>
-   </cc:Work>
-  </rdf:RDF>
- </metadata>
- <defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="figure_1">
-  <g id="patch_1">
-   <path d="M 0 648 
-L 864 648 
-L 864 0 
-L 0 0 
-z
-" style="fill: #0d1117"/>
-  </g>
-  <g id="axes_1">
-   <g id="patch_2">
-    <path d="M 146.88 294.224132 
-L 438.572308 294.224132 
-L 438.572308 90.72 
-L 146.88 90.72 
-z
-" style="fill: #161b22"/>
-   </g>
-   <g id="matplotlib.axis_1">
-    <g id="xtick_1">
-     <g id="line2d_1">
-      <defs>
-       <path id="m19dba57877" d="M 0 0 
-L 0 3.5 
-" style="stroke: #8b949e; stroke-width: 0.8"/>
-      </defs>
-      <g>
-       <use xlink:href="#m19dba57877" x="195.235409" y="294.224132" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_1">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="195.235409" y="311.880382" transform="rotate(-0 195.235409 311.880382)">Total</text>
-     </g>
-    </g>
-    <g id="xtick_2">
-     <g id="line2d_2">
-      <g>
-       <use xlink:href="#m19dba57877" x="292.726154" y="294.224132" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_2">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="292.726154" y="311.880382" transform="rotate(-0 292.726154 311.880382)">Input</text>
-     </g>
-    </g>
-    <g id="xtick_3">
-     <g id="line2d_3">
-      <g>
-       <use xlink:href="#m19dba57877" x="390.216898" y="294.224132" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_3">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="390.216898" y="311.880382" transform="rotate(-0 390.216898 311.880382)">Output</text>
-     </g>
-    </g>
-   </g>
-   <g id="matplotlib.axis_2">
-    <g id="ytick_1">
-     <g id="line2d_4">
-      <path d="M 146.88 294.224132 
-L 438.572308 294.224132 
-" clip-path="url(#pfadcb62de7)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_5">
-      <defs>
-       <path id="madce9cf904" d="M 0 0 
-L -3.5 0 
-" style="stroke: #8b949e; stroke-width: 0.8"/>
-      </defs>
-      <g>
-       <use xlink:href="#madce9cf904" x="146.88" y="294.224132" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_4">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: end; fill: #8b949e" x="139.88" y="299.552257" transform="rotate(-0 139.88 299.552257)">0</text>
-     </g>
-    </g>
-    <g id="ytick_2">
-     <g id="line2d_6">
-      <path d="M 146.88 256.538182 
-L 438.572308 256.538182 
-" clip-path="url(#pfadcb62de7)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_7">
-      <g>
-       <use xlink:href="#madce9cf904" x="146.88" y="256.538182" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_5">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: end; fill: #8b949e" x="139.88" y="261.866307" transform="rotate(-0 139.88 261.866307)">5000</text>
-     </g>
-    </g>
-    <g id="ytick_3">
-     <g id="line2d_8">
-      <path d="M 146.88 218.852231 
-L 438.572308 218.852231 
-" clip-path="url(#pfadcb62de7)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_9">
-      <g>
-       <use xlink:href="#madce9cf904" x="146.88" y="218.852231" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_6">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: end; fill: #8b949e" x="139.88" y="224.180356" transform="rotate(-0 139.88 224.180356)">10000</text>
-     </g>
-    </g>
-    <g id="ytick_4">
-     <g id="line2d_10">
-      <path d="M 146.88 181.166281 
-L 438.572308 181.166281 
-" clip-path="url(#pfadcb62de7)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_11">
-      <g>
-       <use xlink:href="#madce9cf904" x="146.88" y="181.166281" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_7">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: end; fill: #8b949e" x="139.88" y="186.494406" transform="rotate(-0 139.88 186.494406)">15000</text>
-     </g>
-    </g>
-    <g id="ytick_5">
-     <g id="line2d_12">
-      <path d="M 146.88 143.480331 
-L 438.572308 143.480331 
-" clip-path="url(#pfadcb62de7)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_13">
-      <g>
-       <use xlink:href="#madce9cf904" x="146.88" y="143.480331" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_8">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: end; fill: #8b949e" x="139.88" y="148.808456" transform="rotate(-0 139.88 148.808456)">20000</text>
-     </g>
-    </g>
-    <g id="ytick_6">
-     <g id="line2d_14">
-      <path d="M 146.88 105.79438 
-L 438.572308 105.79438 
-" clip-path="url(#pfadcb62de7)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_15">
-      <g>
-       <use xlink:href="#madce9cf904" x="146.88" y="105.79438" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_9">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: end; fill: #8b949e" x="139.88" y="111.122505" transform="rotate(-0 139.88 111.122505)">25000</text>
-     </g>
-    </g>
-   </g>
-   <g id="patch_3">
-    <path d="M 160.138741 294.224132 
-L 195.235409 294.224132 
-L 195.235409 120.86876 
-L 160.138741 120.86876 
-z
-" clip-path="url(#pfadcb62de7)" style="fill: #e5534b"/>
-   </g>
-   <g id="patch_4">
-    <path d="M 257.629486 294.224132 
-L 292.726154 294.224132 
-L 292.726154 181.166281 
-L 257.629486 181.166281 
-z
-" clip-path="url(#pfadcb62de7)" style="fill: #e5534b"/>
-   </g>
-   <g id="patch_5">
-    <path d="M 355.12023 294.224132 
-L 390.216898 294.224132 
-L 390.216898 233.926612 
-L 355.12023 233.926612 
-z
-" clip-path="url(#pfadcb62de7)" style="fill: #e5534b"/>
-   </g>
-   <g id="patch_6">
-    <path d="M 195.235409 294.224132 
-L 230.332077 294.224132 
-L 230.332077 239.579504 
-L 195.235409 239.579504 
-z
-" clip-path="url(#pfadcb62de7)" style="fill: #3fb950"/>
-   </g>
-   <g id="patch_7">
-    <path d="M 292.726154 294.224132 
-L 327.822822 294.224132 
-L 327.822822 254.653884 
-L 292.726154 254.653884 
-z
-" clip-path="url(#pfadcb62de7)" style="fill: #3fb950"/>
-   </g>
-   <g id="patch_8">
-    <path d="M 390.216898 294.224132 
-L 425.313566 294.224132 
-L 425.313566 279.149752 
-L 390.216898 279.149752 
-z
-" clip-path="url(#pfadcb62de7)" style="fill: #3fb950"/>
-   </g>
-   <g id="patch_9">
-    <path d="M 146.88 294.224132 
-L 146.88 90.72 
-" style="fill: none; stroke: #30363d; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_10">
-    <path d="M 438.572308 294.224132 
-L 438.572308 90.72 
-" style="fill: none; stroke: #30363d; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_11">
-    <path d="M 146.88 294.224132 
-L 438.572308 294.224132 
-" style="fill: none; stroke: #30363d; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_12">
-    <path d="M 146.88 90.72 
-L 438.572308 90.72 
-" style="fill: none; stroke: #30363d; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="text_10">
-    <text style="font-size: 10px; font-family: 'Inter'; text-anchor: middle; fill: #e6edf3" x="177.687075" y="115.064915" transform="rotate(-0 177.687075 115.064915)">23,000</text>
-   </g>
-   <g id="text_11">
-    <text style="font-size: 10px; font-family: 'Inter'; text-anchor: middle; fill: #e6edf3" x="275.17782" y="175.362436" transform="rotate(-0 275.17782 175.362436)">15,000</text>
-   </g>
-   <g id="text_12">
-    <text style="font-size: 10px; font-family: 'Inter'; text-anchor: middle; fill: #e6edf3" x="372.668564" y="228.122767" transform="rotate(-0 372.668564 228.122767)">8,000</text>
-   </g>
-   <g id="text_13">
-    <text style="font-size: 10px; font-family: 'Inter'; text-anchor: middle; fill: #e6edf3" x="212.783743" y="233.775659" transform="rotate(-0 212.783743 233.775659)">7,250</text>
-   </g>
-   <g id="text_14">
-    <text style="font-size: 10px; font-family: 'Inter'; text-anchor: middle; fill: #e6edf3" x="310.274488" y="248.850039" transform="rotate(-0 310.274488 248.850039)">5,250</text>
-   </g>
-   <g id="text_15">
-    <text style="font-size: 10px; font-family: 'Inter'; text-anchor: middle; fill: #e6edf3" x="407.765232" y="273.345907" transform="rotate(-0 407.765232 273.345907)">2,000</text>
-   </g>
-   <g id="text_16">
-    <text style="font-weight: 700; font-size: 15px; font-family: 'Inter'; text-anchor: middle; fill: #e6edf3" x="292.726154" y="78.72" transform="rotate(-0 292.726154 78.72)">Tokens per typical task</text>
-   </g>
-   <g id="legend_1">
-    <g id="patch_13">
-     <path d="M 345.128558 132.919219 
-L 431.572308 132.919219 
-Q 433.572308 132.919219 433.572308 130.919219 
-L 433.572308 97.72 
-Q 433.572308 95.72 431.572308 95.72 
-L 345.128558 95.72 
-Q 343.128558 95.72 343.128558 97.72 
-L 343.128558 130.919219 
-Q 343.128558 132.919219 345.128558 132.919219 
-z
-" style="fill: #161b22; opacity: 0.8; stroke: #30363d; stroke-linejoin: miter"/>
-    </g>
-    <g id="patch_14">
-     <path d="M 347.128558 109.4075 
-L 367.128558 109.4075 
-L 367.128558 102.4075 
-L 347.128558 102.4075 
-z
-" style="fill: #e5534b"/>
-    </g>
-    <g id="text_17">
-     <text style="font-size: 10px; font-family: 'Inter'; text-anchor: start; fill: #e6edf3" x="375.128558" y="109.4075" transform="rotate(-0 375.128558 109.4075)">Baseline</text>
-    </g>
-    <g id="patch_15">
-     <path d="M 347.128558 126.507109 
-L 367.128558 126.507109 
-L 367.128558 119.507109 
-L 347.128558 119.507109 
-z
-" style="fill: #3fb950"/>
-    </g>
-    <g id="text_18">
-     <text style="font-size: 10px; font-family: 'Inter'; text-anchor: start; fill: #e6edf3" x="375.128558" y="126.507109" transform="rotate(-0 375.128558 126.507109)">omni-agent</text>
-    </g>
-   </g>
-  </g>
-  <g id="axes_2">
-   <g id="patch_16">
-    <path d="M 537.747692 294.224132 
-L 829.44 294.224132 
-L 829.44 90.72 
-L 537.747692 90.72 
-z
-" style="fill: #161b22"/>
-   </g>
-   <g id="matplotlib.axis_3">
-    <g id="xtick_4">
-     <g id="line2d_16">
-      <path d="M 537.747692 294.224132 
-L 537.747692 90.72 
-" clip-path="url(#p3ef961f87d)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_17">
-      <g>
-       <use xlink:href="#m19dba57877" x="537.747692" y="294.224132" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_19">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="537.747692" y="311.880382" transform="rotate(-0 537.747692 311.880382)">100%</text>
-     </g>
-    </g>
-    <g id="xtick_5">
-     <g id="line2d_18">
-      <path d="M 610.670769 294.224132 
-L 610.670769 90.72 
-" clip-path="url(#p3ef961f87d)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_19">
-      <g>
-       <use xlink:href="#m19dba57877" x="610.670769" y="294.224132" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_20">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="610.670769" y="311.880382" transform="rotate(-0 610.670769 311.880382)">75%</text>
-     </g>
-    </g>
-    <g id="xtick_6">
-     <g id="line2d_20">
-      <path d="M 683.593846 294.224132 
-L 683.593846 90.72 
-" clip-path="url(#p3ef961f87d)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_21">
-      <g>
-       <use xlink:href="#m19dba57877" x="683.593846" y="294.224132" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_21">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="683.593846" y="311.880382" transform="rotate(-0 683.593846 311.880382)">50%</text>
-     </g>
-    </g>
-    <g id="xtick_7">
-     <g id="line2d_22">
-      <path d="M 756.516923 294.224132 
-L 756.516923 90.72 
-" clip-path="url(#p3ef961f87d)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_23">
-      <g>
-       <use xlink:href="#m19dba57877" x="756.516923" y="294.224132" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_22">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="756.516923" y="311.880382" transform="rotate(-0 756.516923 311.880382)">25%</text>
-     </g>
-    </g>
-    <g id="xtick_8">
-     <g id="line2d_24">
-      <path d="M 829.44 294.224132 
-L 829.44 90.72 
-" clip-path="url(#p3ef961f87d)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_25">
-      <g>
-       <use xlink:href="#m19dba57877" x="829.44" y="294.224132" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_23">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="829.44" y="311.880382" transform="rotate(-0 829.44 311.880382)">0%</text>
-     </g>
-    </g>
-    <g id="text_24">
-     <text style="font-size: 10px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="683.593846" y="328.221203" transform="rotate(-0 683.593846 328.221203)">Change vs baseline</text>
-    </g>
-   </g>
-   <g id="matplotlib.axis_4">
-    <g id="ytick_7">
-     <g id="line2d_26">
-      <g>
-       <use xlink:href="#madce9cf904" x="537.747692" y="265.022559" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_25">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: end; fill: #8b949e" x="530.747692" y="270.350684" transform="rotate(-0 530.747692 270.350684)">Output</text>
-     </g>
-    </g>
-    <g id="ytick_8">
-     <g id="line2d_27">
-      <g>
-       <use xlink:href="#madce9cf904" x="537.747692" y="192.472066" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_26">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: end; fill: #8b949e" x="530.747692" y="197.800191" transform="rotate(-0 530.747692 197.800191)">Input</text>
-     </g>
-    </g>
-    <g id="ytick_9">
-     <g id="line2d_28">
-      <g>
-       <use xlink:href="#madce9cf904" x="537.747692" y="119.921573" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_27">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: end; fill: #8b949e" x="530.747692" y="125.249698" transform="rotate(-0 530.747692 125.249698)">Total</text>
-     </g>
-    </g>
-   </g>
-   <g id="patch_17">
-    <path d="M 829.44 284.973944 
-L 610.670769 284.973944 
-L 610.670769 245.071173 
-L 829.44 245.071173 
-z
-" clip-path="url(#p3ef961f87d)" style="fill: #3fb950"/>
-   </g>
-   <g id="patch_18">
-    <path d="M 829.44 212.423452 
-L 639.84 212.423452 
-L 639.84 172.520681 
-L 829.44 172.520681 
-z
-" clip-path="url(#p3ef961f87d)" style="fill: #39c5cf"/>
-   </g>
-   <g id="patch_19">
-    <path d="M 829.44 139.872959 
-L 631.089231 139.872959 
-L 631.089231 99.970188 
-L 829.44 99.970188 
-z
-" clip-path="url(#p3ef961f87d)" style="fill: #3fb950"/>
-   </g>
-   <g id="line2d_29">
-    <path d="M 829.44 294.224132 
-L 829.44 90.72 
-" clip-path="url(#p3ef961f87d)" style="fill: none; stroke: #30363d; stroke-width: 1.5; stroke-linecap: square"/>
-   </g>
-   <g id="patch_20">
-    <path d="M 537.747692 294.224132 
-L 537.747692 90.72 
-" style="fill: none; stroke: #30363d; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_21">
-    <path d="M 829.44 294.224132 
-L 829.44 90.72 
-" style="fill: none; stroke: #30363d; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_22">
-    <path d="M 537.747692 294.224132 
-L 829.44 294.224132 
-" style="fill: none; stroke: #30363d; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_23">
-    <path d="M 537.747692 90.72 
-L 829.44 90.72 
-" style="fill: none; stroke: #30363d; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="text_28">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'Inter'; text-anchor: end; fill: #e6edf3" x="601.92" y="269.387793" transform="rotate(-0 601.92 269.387793)">-75%</text>
-   </g>
-   <g id="text_29">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'Inter'; text-anchor: end; fill: #e6edf3" x="631.089231" y="196.8373" transform="rotate(-0 631.089231 196.8373)">-65%</text>
-   </g>
-   <g id="text_30">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'Inter'; text-anchor: end; fill: #e6edf3" x="622.338462" y="124.286808" transform="rotate(-0 622.338462 124.286808)">-68%</text>
-   </g>
-   <g id="text_31">
-    <text style="font-weight: 700; font-size: 15px; font-family: 'Inter'; text-anchor: middle; fill: #e6edf3" x="683.593846" y="78.72" transform="rotate(-0 683.593846 78.72)">Reduction with omni-agent</text>
-   </g>
-  </g>
-  <g id="axes_3">
-   <g id="patch_24">
-    <path d="M 146.88 583.2 
-L 438.572308 583.2 
-L 438.572308 379.695868 
-L 146.88 379.695868 
-z
-" style="fill: #161b22"/>
-   </g>
-   <g id="matplotlib.axis_5">
-    <g id="xtick_9">
-     <g id="line2d_30">
-      <path d="M 146.88 583.2 
-L 146.88 379.695868 
-" clip-path="url(#pd13eb9cf52)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_31">
-      <g>
-       <use xlink:href="#m19dba57877" x="146.88" y="583.2" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_32">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="146.88" y="600.85625" transform="rotate(-0 146.88 600.85625)">0</text>
-     </g>
-    </g>
-    <g id="xtick_10">
-     <g id="line2d_32">
-      <path d="M 197.171777 583.2 
-L 197.171777 379.695868 
-" clip-path="url(#pd13eb9cf52)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_33">
-      <g>
-       <use xlink:href="#m19dba57877" x="197.171777" y="583.2" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_33">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="197.171777" y="600.85625" transform="rotate(-0 197.171777 600.85625)">10</text>
-     </g>
-    </g>
-    <g id="xtick_11">
-     <g id="line2d_34">
-      <path d="M 247.463554 583.2 
-L 247.463554 379.695868 
-" clip-path="url(#pd13eb9cf52)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_35">
-      <g>
-       <use xlink:href="#m19dba57877" x="247.463554" y="583.2" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_34">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="247.463554" y="600.85625" transform="rotate(-0 247.463554 600.85625)">20</text>
-     </g>
-    </g>
-    <g id="xtick_12">
-     <g id="line2d_36">
-      <path d="M 297.755332 583.2 
-L 297.755332 379.695868 
-" clip-path="url(#pd13eb9cf52)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_37">
-      <g>
-       <use xlink:href="#m19dba57877" x="297.755332" y="583.2" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_35">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="297.755332" y="600.85625" transform="rotate(-0 297.755332 600.85625)">30</text>
-     </g>
-    </g>
-    <g id="xtick_13">
-     <g id="line2d_38">
-      <path d="M 348.047109 583.2 
-L 348.047109 379.695868 
-" clip-path="url(#pd13eb9cf52)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_39">
-      <g>
-       <use xlink:href="#m19dba57877" x="348.047109" y="583.2" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_36">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="348.047109" y="600.85625" transform="rotate(-0 348.047109 600.85625)">40</text>
-     </g>
-    </g>
-    <g id="xtick_14">
-     <g id="line2d_40">
-      <path d="M 398.338886 583.2 
-L 398.338886 379.695868 
-" clip-path="url(#pd13eb9cf52)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_41">
-      <g>
-       <use xlink:href="#m19dba57877" x="398.338886" y="583.2" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_37">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="398.338886" y="600.85625" transform="rotate(-0 398.338886 600.85625)">50</text>
-     </g>
-    </g>
-   </g>
-   <g id="matplotlib.axis_6">
-    <g id="ytick_10">
-     <g id="line2d_42">
-      <g>
-       <use xlink:href="#madce9cf904" x="146.88" y="562.768266" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_38">
-      <text style="font-size: 10px; font-family: 'Inter'; fill: #8b949e" transform="translate(105.37375 561.562212)">Manual</text>
-      <text style="font-size: 10px; font-family: 'Inter'; fill: #8b949e" transform="translate(103.258125 573.661821)">GPT-4o</text>
-     </g>
-    </g>
-    <g id="ytick_11">
-     <g id="line2d_43">
-      <g>
-       <use xlink:href="#madce9cf904" x="146.88" y="522.1081" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_39">
-      <text style="font-size: 10px; font-family: 'Inter'; fill: #8b949e" transform="translate(105.37375 520.902045)">Manual</text>
-      <text style="font-size: 10px; font-family: 'Inter'; fill: #8b949e" transform="translate(89.23625 533.001655)">Claude 3.5</text>
-     </g>
-    </g>
-    <g id="ytick_12">
-     <g id="line2d_44">
-      <g>
-       <use xlink:href="#madce9cf904" x="146.88" y="481.447934" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_40">
-      <text style="font-size: 10px; font-family: 'Inter'; text-anchor: end; fill: #8b949e" x="139.88" y="486.291684" transform="rotate(-0 139.88 486.291684)">Manual mix</text>
-     </g>
-    </g>
-    <g id="ytick_13">
-     <g id="line2d_45">
-      <g>
-       <use xlink:href="#madce9cf904" x="146.88" y="440.787768" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_41">
-      <text style="font-size: 10px; font-family: 'Inter'; fill: #8b949e" transform="translate(85.43625 439.581713)">omni-agent</text>
-      <text style="font-size: 10px; font-family: 'Inter'; fill: #8b949e" transform="translate(112.203438 451.681322)">(paid)</text>
-     </g>
-    </g>
-    <g id="ytick_14">
-     <g id="line2d_46">
-      <g>
-       <use xlink:href="#madce9cf904" x="146.88" y="400.127601" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_42">
-      <text style="font-size: 10px; font-family: 'Inter'; fill: #8b949e" transform="translate(85.43625 398.921547)">omni-agent</text>
-      <text style="font-size: 10px; font-family: 'Inter'; fill: #8b949e" transform="translate(51.570625 411.021156)">(OpenRouter :free)</text>
-     </g>
-    </g>
-   </g>
-   <g id="patch_25">
-    <path d="M 146.88 573.949812 
-L 398.338886 573.949812 
-L 398.338886 551.586721 
-L 146.88 551.586721 
-z
-" clip-path="url(#pd13eb9cf52)" style="fill: #e5534b"/>
-   </g>
-   <g id="patch_26">
-    <path d="M 146.88 533.289646 
-L 358.105464 533.289646 
-L 358.105464 510.926554 
-L 146.88 510.926554 
-z
-" clip-path="url(#pd13eb9cf52)" style="fill: #e5534b"/>
-   </g>
-   <g id="patch_27">
-    <path d="M 146.88 492.62948 
-L 297.755332 492.62948 
-L 297.755332 470.266388 
-L 146.88 470.266388 
-z
-" clip-path="url(#pd13eb9cf52)" style="fill: #e5534b"/>
-   </g>
-   <g id="patch_28">
-    <path d="M 146.88 451.969313 
-L 195.160106 451.969313 
-L 195.160106 429.606222 
-L 146.88 429.606222 
-z
-" clip-path="url(#pd13eb9cf52)" style="fill: #39c5cf"/>
-   </g>
-   <g id="patch_29">
-    <path d="M 146.88 411.309147 
-L 146.88 411.309147 
-L 146.88 388.946056 
-L 146.88 388.946056 
-z
-" clip-path="url(#pd13eb9cf52)" style="fill: #3fb950"/>
-   </g>
-   <g id="patch_30">
-    <path d="M 146.88 583.2 
-L 146.88 379.695868 
-" style="fill: none; stroke: #30363d; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_31">
-    <path d="M 438.572308 583.2 
-L 438.572308 379.695868 
-" style="fill: none; stroke: #30363d; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_32">
-    <path d="M 146.88 583.2 
-L 438.572308 583.2 
-" style="fill: none; stroke: #30363d; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_33">
-    <path d="M 146.88 379.695868 
-L 438.572308 379.695868 
-" style="fill: none; stroke: #30363d; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="text_43">
-    <text style="font-size: 10px; font-family: 'Inter'; text-anchor: start; fill: #e6edf3" x="402.362228" y="566.405962" transform="rotate(-0 402.362228 566.405962)">$50</text>
-   </g>
-   <g id="text_44">
-    <text style="font-size: 10px; font-family: 'Inter'; text-anchor: start; fill: #e6edf3" x="362.128806" y="525.745795" transform="rotate(-0 362.128806 525.745795)">$42</text>
-   </g>
-   <g id="text_45">
-    <text style="font-size: 10px; font-family: 'Inter'; text-anchor: start; fill: #e6edf3" x="301.778674" y="485.085629" transform="rotate(-0 301.778674 485.085629)">$30</text>
-   </g>
-   <g id="text_46">
-    <text style="font-size: 10px; font-family: 'Inter'; text-anchor: start; fill: #e6edf3" x="199.183448" y="444.425463" transform="rotate(-0 199.183448 444.425463)">$9.60</text>
-   </g>
-   <g id="text_47">
-    <text style="font-size: 10px; font-family: 'Inter'; text-anchor: start; fill: #e6edf3" x="150.903342" y="403.765297" transform="rotate(-0 150.903342 403.765297)">$0  FREE</text>
-   </g>
-   <g id="text_48">
-    <text style="font-weight: 700; font-size: 15px; font-family: 'Inter'; text-anchor: middle; fill: #e6edf3" x="292.726154" y="367.695868" transform="rotate(-0 292.726154 367.695868)">Cost per 100 tasks (USD estimate)</text>
-   </g>
-  </g>
-  <g id="axes_4">
-   <g id="patch_34">
-    <path d="M 537.747692 583.2 
-L 829.44 583.2 
-L 829.44 379.695868 
-L 537.747692 379.695868 
-z
-" style="fill: #161b22"/>
-   </g>
-   <g id="matplotlib.axis_7">
-    <g id="xtick_15">
-     <g id="line2d_47">
-      <path d="M 537.747692 583.2 
-L 537.747692 379.695868 
-" clip-path="url(#p7af3206572)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_48">
-      <g>
-       <use xlink:href="#m19dba57877" x="537.747692" y="583.2" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_49">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="537.747692" y="600.85625" transform="rotate(-0 537.747692 600.85625)">0</text>
-     </g>
-    </g>
-    <g id="xtick_16">
-     <g id="line2d_49">
-      <path d="M 586.363077 583.2 
-L 586.363077 379.695868 
-" clip-path="url(#p7af3206572)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_50">
-      <g>
-       <use xlink:href="#m19dba57877" x="586.363077" y="583.2" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_50">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="586.363077" y="600.85625" transform="rotate(-0 586.363077 600.85625)">100k</text>
-     </g>
-    </g>
-    <g id="xtick_17">
-     <g id="line2d_51">
-      <path d="M 634.978462 583.2 
-L 634.978462 379.695868 
-" clip-path="url(#p7af3206572)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_52">
-      <g>
-       <use xlink:href="#m19dba57877" x="634.978462" y="583.2" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_51">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="634.978462" y="600.85625" transform="rotate(-0 634.978462 600.85625)">200k</text>
-     </g>
-    </g>
-    <g id="xtick_18">
-     <g id="line2d_53">
-      <path d="M 683.593846 583.2 
-L 683.593846 379.695868 
-" clip-path="url(#p7af3206572)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_54">
-      <g>
-       <use xlink:href="#m19dba57877" x="683.593846" y="583.2" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_52">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="683.593846" y="600.85625" transform="rotate(-0 683.593846 600.85625)">300k</text>
-     </g>
-    </g>
-    <g id="xtick_19">
-     <g id="line2d_55">
-      <path d="M 732.209231 583.2 
-L 732.209231 379.695868 
-" clip-path="url(#p7af3206572)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_56">
-      <g>
-       <use xlink:href="#m19dba57877" x="732.209231" y="583.2" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_53">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="732.209231" y="600.85625" transform="rotate(-0 732.209231 600.85625)">400k</text>
-     </g>
-    </g>
-    <g id="xtick_20">
-     <g id="line2d_57">
-      <path d="M 780.824615 583.2 
-L 780.824615 379.695868 
-" clip-path="url(#p7af3206572)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_58">
-      <g>
-       <use xlink:href="#m19dba57877" x="780.824615" y="583.2" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_54">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="780.824615" y="600.85625" transform="rotate(-0 780.824615 600.85625)">500k</text>
-     </g>
-    </g>
-    <g id="xtick_21">
-     <g id="line2d_59">
-      <path d="M 829.44 583.2 
-L 829.44 379.695868 
-" clip-path="url(#p7af3206572)" style="fill: none; stroke: #21262d; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_60">
-      <g>
-       <use xlink:href="#m19dba57877" x="829.44" y="583.2" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_55">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="829.44" y="600.85625" transform="rotate(-0 829.44 600.85625)">600k</text>
-     </g>
-    </g>
-    <g id="text_56">
-     <text style="font-size: 10px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="683.593846" y="617.19707" transform="rotate(-0 683.593846 617.19707)">Tokens per day (thousands)</text>
-    </g>
-   </g>
-   <g id="matplotlib.axis_8">
-    <g id="ytick_15">
-     <g id="line2d_61">
-      <g>
-       <use xlink:href="#madce9cf904" x="537.747692" y="545.242333" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_57">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: end; fill: #8b949e" x="530.747692" y="550.570458" transform="rotate(-0 530.747692 550.570458)">Conservative</text>
-     </g>
-    </g>
-    <g id="ytick_16">
-     <g id="line2d_62">
-      <g>
-       <use xlink:href="#madce9cf904" x="537.747692" y="417.653535" style="fill: #8b949e; stroke: #8b949e; stroke-width: 0.8"/>
-      </g>
-     </g>
-     <g id="text_58">
-      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: end; fill: #8b949e" x="530.747692" y="422.98166" transform="rotate(-0 530.747692 422.98166)">Typical</text>
-     </g>
-    </g>
-   </g>
-   <g id="patch_35">
-    <path d="M 537.747692 573.949812 
-L 634.978462 573.949812 
-L 634.978462 516.534853 
-L 537.747692 516.534853 
-z
-" clip-path="url(#p7af3206572)" style="fill: #1f6feb"/>
-   </g>
-   <g id="patch_36">
-    <path d="M 537.747692 446.361015 
-L 780.824615 446.361015 
-L 780.824615 388.946056 
-L 537.747692 388.946056 
-z
-" clip-path="url(#p7af3206572)" style="fill: #39c5cf"/>
-   </g>
-   <g id="patch_37">
-    <path d="M 537.747692 583.2 
-L 537.747692 379.695868 
-" style="fill: none; stroke: #30363d; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_38">
-    <path d="M 829.44 583.2 
-L 829.44 379.695868 
-" style="fill: none; stroke: #30363d; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_39">
-    <path d="M 537.747692 583.2 
-L 829.44 583.2 
-" style="fill: none; stroke: #30363d; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_40">
-    <path d="M 537.747692 379.695868 
-L 829.44 379.695868 
-" style="fill: none; stroke: #30363d; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="text_59">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'Inter'; text-anchor: start; fill: #e6edf3" x="639.84" y="549.607567" transform="rotate(-0 639.84 549.607567)">200k</text>
-   </g>
-   <g id="text_60">
-    <text style="font-weight: 700; font-size: 12px; font-family: 'Inter'; text-anchor: start; fill: #e6edf3" x="785.686154" y="422.018769" transform="rotate(-0 785.686154 422.018769)">500k</text>
-   </g>
-   <g id="text_61">
-    <text style="font-weight: 700; font-size: 15px; font-family: 'Inter'; text-anchor: middle; fill: #e6edf3" x="683.593846" y="367.695868" transform="rotate(-0 683.593846 367.695868)">Free tokens per day (OpenRouter :free)</text>
-   </g>
-  </g>
-  <g id="text_62">
-   <text style="font-weight: 700; font-size: 22px; font-family: 'Inter'; text-anchor: middle; fill: #e6edf3" x="432" y="37.5125" transform="rotate(-0 432 37.5125)">Token and cost impact</text>
-  </g>
-  <g id="text_63">
-   <text style="font-size: 10px; font-family: 'Inter'; text-anchor: middle; fill: #8b949e" x="432" y="640.224" transform="rotate(-0 432 640.224)">Estimates: free tier depends on provider availability; savings depend on task type.</text>
-  </g>
- </g>
- <defs>
-  <clipPath id="pfadcb62de7">
-   <rect x="146.88" y="90.72" width="291.692308" height="203.504132"/>
-  </clipPath>
-  <clipPath id="p3ef961f87d">
-   <rect x="537.747692" y="90.72" width="291.692308" height="203.504132"/>
-  </clipPath>
-  <clipPath id="pd13eb9cf52">
-   <rect x="146.88" y="379.695868" width="291.692308" height="203.504132"/>
-  </clipPath>
-  <clipPath id="p7af3206572">
-   <rect x="537.747692" y="379.695868" width="291.692308" height="203.504132"/>
-  </clipPath>
- </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1160" viewBox="0 0 1600 1160">
+<defs>
+  <radialGradient id="haloBlue" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#0A84FF" stop-opacity="0.20"/>
+    <stop offset="1" stop-color="#0A84FF" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="haloSky" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#64D2FF" stop-opacity="0.10"/>
+    <stop offset="1" stop-color="#64D2FF" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1A2230"/>
+    <stop offset="0.5" stop-color="#121821"/>
+    <stop offset="1" stop-color="#0E131B"/>
+  </linearGradient>
+  <linearGradient id="glassSoft" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#171E2A"/>
+    <stop offset="1" stop-color="#10151D"/>
+  </linearGradient>
+  <linearGradient id="blueGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3EA2FF"/>
+    <stop offset="1" stop-color="#0A7CE8"/>
+  </linearGradient>
+  <linearGradient id="headGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset="1" stop-color="#8FC3FF"/>
+  </linearGradient>
+  <linearGradient id="barFade" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#0A84FF"/>
+    <stop offset="1" stop-color="#4DA3FF"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="1600" height="1160" rx="0" fill="#07090D"/><circle cx="1380" cy="80" r="620" fill="url(#haloBlue)"/><circle cx="60" cy="1080" r="380" fill="url(#haloBlue)"/>
+<text x="64" y="74" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="680" fill="#F5F5F7" letter-spacing="-0.9">Token and cost impact</text>
+<text x="64" y="110" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="400" fill="#B3BCC8">Estimates: free tier depends on provider availability; savings depend on task type.</text>
+<rect x="64" y="146" width="720" height="460" rx="24" fill="url(#glass)" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.12"/><rect x="77.2" y="147.6" width="693.6" height="1.6" rx="0.8" fill="#FFFFFF" fill-opacity="0.18"/>
+<text x="96" y="194" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="650" fill="#F5F5F7" letter-spacing="-0.3">Tokens per typical task</text>
+<text x="96" y="222" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#8C96A5">Baseline vs omni-agent</text>
+<circle cx="584" cy="214" r="5.5" fill="#3B82F6"/>
+<text x="596" y="220" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#B3BCC8">Input</text>
+<circle cx="670" cy="214" r="5.5" fill="#64D2FF"/>
+<text x="682" y="220" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#B3BCC8">Output</text>
+<line x1="96.0" y1="254" x2="96.0" y2="458" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1.2" stroke-linecap="round"/>
+<text x="96.0" y="480" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#8C96A5" text-anchor="middle">0</text>
+<line x1="227.2" y1="254" x2="227.2" y2="458" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1.2" stroke-linecap="round"/>
+<text x="227.2" y="480" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#8C96A5" text-anchor="middle">5k</text>
+<line x1="358.4" y1="254" x2="358.4" y2="458" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1.2" stroke-linecap="round"/>
+<text x="358.4" y="480" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#8C96A5" text-anchor="middle">10k</text>
+<line x1="489.6" y1="254" x2="489.6" y2="458" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1.2" stroke-linecap="round"/>
+<text x="489.6" y="480" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#8C96A5" text-anchor="middle">15k</text>
+<line x1="620.8" y1="254" x2="620.8" y2="458" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1.2" stroke-linecap="round"/>
+<text x="620.8" y="480" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#8C96A5" text-anchor="middle">20k</text>
+<line x1="752.0" y1="254" x2="752.0" y2="458" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1.2" stroke-linecap="round"/>
+<text x="752.0" y="480" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#8C96A5" text-anchor="middle">25k</text>
+<text x="96" y="294" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="500" fill="#B3BCC8">Baseline</text>
+<text x="699.52" y="294" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#F5F5F7" text-anchor="end">23,000</text>
+<clipPath id="bc1"><rect x="96" y="304" width="603.5" height="44" rx="10"/></clipPath>
+<g clip-path="url(#bc1)">
+<rect x="96" y="304" width="393.6" height="44" rx="0" fill="#3B82F6"/>
+<rect x="489.6" y="304" width="209.92" height="44" rx="0" fill="#64D2FF"/>
+</g>
+<text x="292.8" y="333" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600" fill="#FFFFFF" text-anchor="middle">15,000 input</text>
+<text x="594.5600000000001" y="333" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600" fill="#04121D" text-anchor="middle">8,000 output</text>
+<text x="96" y="386" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="500" fill="#9DC9FF">omni-agent</text>
+<clipPath id="bc2"><rect x="96" y="396" width="190.2" height="44" rx="10"/></clipPath>
+<g clip-path="url(#bc2)">
+<rect x="96" y="396" width="137.76" height="44" rx="0" fill="#3B82F6"/>
+<rect x="233.76" y="396" width="52.48" height="44" rx="0" fill="#64D2FF"/>
+</g>
+<text x="300.24" y="426" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="650" fill="#9DC9FF">7,250</text>
+<text x="378.24" y="425" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#8C96A5">5,250 in + 2,000 out</text>
+<line x1="96" y1="508" x2="752" y2="508" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1.5" stroke-linecap="round"/>
+<text x="96" y="554" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="680" fill="#30D158" letter-spacing="-0.6">-68%</text>
+<text x="96" y="580" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#8C96A5">total tokens</text>
+<rect x="96" y="590" width="160" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.08"/>
+<rect x="96" y="590" width="108.80000000000001" height="6" rx="3" fill="#30D158"/>
+<text x="314" y="554" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="680" fill="#30D158" letter-spacing="-0.6">-65%</text>
+<text x="314" y="580" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#8C96A5">input tokens</text>
+<rect x="314" y="590" width="160" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.08"/>
+<rect x="314" y="590" width="104.0" height="6" rx="3" fill="#30D158"/>
+<text x="532" y="554" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="34" font-weight="680" fill="#30D158" letter-spacing="-0.6">-75%</text>
+<text x="532" y="580" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#8C96A5">output tokens</text>
+<rect x="532" y="590" width="160" height="6" rx="3" fill="#FFFFFF" fill-opacity="0.08"/>
+<rect x="532" y="590" width="120.0" height="6" rx="3" fill="#30D158"/>
+<rect x="816" y="146" width="720" height="460" rx="24" fill="url(#glass)" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.12"/><rect x="829.2" y="147.6" width="693.6" height="1.6" rx="0.8" fill="#FFFFFF" fill-opacity="0.18"/>
+<text x="848" y="194" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="650" fill="#F5F5F7" letter-spacing="-0.3">Reduction with omni-agent</text>
+<text x="848" y="222" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#8C96A5">Change vs baseline</text>
+<text x="848" y="306" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="550" fill="#F5F5F7">Total</text>
+<rect x="966" y="278" width="320" height="42" rx="10" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.07"/>
+<rect x="966" y="278" width="217.60000000000002" height="42" rx="10" fill="url(#barFade)"/>
+<text x="1304" y="309" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="680" fill="#9DC9FF" letter-spacing="-0.4">-68%</text>
+<text x="848" y="378" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="550" fill="#F5F5F7">Input</text>
+<rect x="966" y="350" width="320" height="42" rx="10" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.07"/>
+<rect x="966" y="350" width="208.0" height="42" rx="10" fill="url(#barFade)"/>
+<text x="1304" y="381" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="680" fill="#9DC9FF" letter-spacing="-0.4">-65%</text>
+<text x="848" y="450" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="550" fill="#F5F5F7">Output</text>
+<rect x="966" y="422" width="320" height="42" rx="10" fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.07"/>
+<rect x="966" y="422" width="240.0" height="42" rx="10" fill="url(#barFade)"/>
+<text x="1304" y="453" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="27" font-weight="680" fill="#9DC9FF" letter-spacing="-0.4">-75%</text>
+<line x1="848" y1="508" x2="1504" y2="508" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1.5" stroke-linecap="round"/>
+<text x="848" y="544" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="500" fill="#B3BCC8">Typical task: 23,000 → 7,250 tokens</text>
+<text x="848" y="572" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="400" fill="#8C96A5">65% less input  ·  75% less output  ·  68% fewer tokens in total</text>
+<rect x="64" y="638" width="720" height="460" rx="24" fill="url(#glass)" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.12"/><rect x="77.2" y="639.6" width="693.6" height="1.6" rx="0.8" fill="#FFFFFF" fill-opacity="0.18"/>
+<text x="96" y="686" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="650" fill="#F5F5F7" letter-spacing="-0.3">Cost per 100 tasks</text>
+<text x="96" y="714" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#8C96A5">USD estimate  ·  lower is better</text>
+<text x="96" y="779" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17.5" font-weight="500" fill="#B3BCC8">Manual GPT-4o</text>
+<rect x="308" y="758" width="340.0" height="30" rx="8" fill="#26313F" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.08"/>
+<text x="660.0" y="780" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#F5F5F7">$50</text>
+<text x="96" y="835" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17.5" font-weight="500" fill="#B3BCC8">Manual Claude 3.5</text>
+<rect x="308" y="814" width="285.6" height="30" rx="8" fill="#26313F" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.08"/>
+<text x="605.6" y="836" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#F5F5F7">$42</text>
+<text x="96" y="891" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17.5" font-weight="500" fill="#B3BCC8">Manual mix</text>
+<rect x="308" y="870" width="204.0" height="30" rx="8" fill="#26313F" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.08"/>
+<text x="524.0" y="892" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#F5F5F7">$30</text>
+<text x="96" y="947" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17.5" font-weight="500" fill="#B3BCC8">omni-agent (paid)</text>
+<rect x="308" y="926" width="65.28" height="30" rx="8" fill="#1F4E86" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.08"/>
+<text x="385.28" y="948" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#F5F5F7">$9.60</text>
+<text x="96" y="994" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="500" fill="#B3BCC8">omni-agent</text>
+<text x="96" y="1014" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14.5" font-weight="400" fill="#8C96A5">(OpenRouter :free)</text>
+<circle cx="314" cy="997" r="4.5" fill="#30D158"/>
+<text x="752" y="1004" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="650" fill="#30D158" text-anchor="end">$0  FREE</text>
+<line x1="96" y1="1042" x2="752" y2="1042" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1.5" stroke-linecap="round"/>
+<text x="96" y="1074" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#8C96A5">List prices. OmniRoute :free models cost $0 while capacity lasts.</text>
+<rect x="816" y="638" width="720" height="460" rx="24" fill="url(#glass)" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.12"/><rect x="829.2" y="639.6" width="693.6" height="1.6" rx="0.8" fill="#FFFFFF" fill-opacity="0.18"/>
+<text x="848" y="686" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="650" fill="#F5F5F7" letter-spacing="-0.3">Free tokens per day</text>
+<text x="848" y="714" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#8C96A5">OpenRouter :free models via OmniRoute</text>
+<text x="848" y="806" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="64" font-weight="700" fill="#F5F5F7" letter-spacing="-1.6">200k–500k</text>
+<text x="848" y="840" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="400" fill="#8C96A5">tokens per day</text>
+<rect x="848" y="904" width="656" height="22" rx="11" fill="#FFFFFF" fill-opacity="0.06"/>
+<rect x="1066.6666666666667" y="904" width="328.0" height="22" rx="11" fill="url(#barFade)"/>
+<line x1="1066.6666666666667" y1="892" x2="1066.6666666666667" y2="938" stroke="#4DA3FF" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="1066.6666666666667" y="884" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="650" fill="#9DC9FF" text-anchor="middle">200k</text>
+<line x1="1394.6666666666665" y1="892" x2="1394.6666666666665" y2="938" stroke="#4DA3FF" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4"/>
+<text x="1394.6666666666665" y="884" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="650" fill="#9DC9FF" text-anchor="middle">500k</text>
+<line x1="848.0" y1="940" x2="848.0" y2="948" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.2" stroke-linecap="round"/>
+<text x="848.0" y="970" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#8C96A5" text-anchor="middle">0</text>
+<line x1="957.3333333333334" y1="940" x2="957.3333333333334" y2="948" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.2" stroke-linecap="round"/>
+<text x="957.3333333333334" y="970" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#8C96A5" text-anchor="middle">100k</text>
+<line x1="1066.6666666666667" y1="940" x2="1066.6666666666667" y2="948" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1066.6666666666667" y="970" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#8C96A5" text-anchor="middle">200k</text>
+<line x1="1176.0" y1="940" x2="1176.0" y2="948" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1176.0" y="970" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#8C96A5" text-anchor="middle">300k</text>
+<line x1="1285.3333333333333" y1="940" x2="1285.3333333333333" y2="948" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1285.3333333333333" y="970" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#8C96A5" text-anchor="middle">400k</text>
+<line x1="1394.6666666666665" y1="940" x2="1394.6666666666665" y2="948" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1394.6666666666665" y="970" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#8C96A5" text-anchor="middle">500k</text>
+<line x1="1504.0" y1="940" x2="1504.0" y2="948" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1504.0" y="970" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#8C96A5" text-anchor="middle">600k</text>
+<rect x="848" y="1004" width="218" height="46" rx="14" fill="url(#glassSoft)" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.1"/>
+<circle cx="870" cy="1027" r="4" fill="#30D158"/>
+<text x="884" y="1034" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="500" fill="#B3BCC8">Conservative</text>
+<text x="1052" y="1034" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="650" fill="#F5F5F7" text-anchor="end">200k</text>
+<rect x="1084" y="1004" width="218" height="46" rx="14" fill="url(#glassSoft)" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.1"/>
+<circle cx="1106" cy="1027" r="4" fill="#4DA3FF"/>
+<text x="1120" y="1034" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16.5" font-weight="500" fill="#B3BCC8">Typical</text>
+<text x="1288" y="1034" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="650" fill="#F5F5F7" text-anchor="end">500k</text>
+<text x="848" y="1078" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" font-weight="400" fill="#8C96A5">Range depends on provider limits and time of day.</text>
+<text x="64" y="1134" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#8C96A5">See TOKENS.md for the math.</text>
 </svg>
