@@ -403,15 +403,19 @@ stage_end("config_merge")
 
 # 5. Install custom MIT skills & AGENTS.md
 stage_start("custom_skills")
+selected_custom = sorted(
+    cs.name for cs in (repo_dir / "custom-skills").iterdir()
+    if cs.is_dir() and (cs / "SKILL.md").is_file() and cs.name in selected_ids
+)
 for label, sdir in target_dirs.items():
     sdir.mkdir(parents=True, exist_ok=True)
-    for cs in (repo_dir / "custom-skills").iterdir():
-        if cs.is_dir() and (cs / "SKILL.md").is_file():
-            dst = sdir / cs.name
-            if dst.exists():
-                backup_dir = backup_target(dst)
-                shutil.move(str(dst), str(backup_dir))
-            shutil.copytree(cs, dst)
+    for name in selected_custom:
+        cs = repo_dir / "custom-skills" / name
+        dst = sdir / name
+        if dst.exists():
+            backup_dir = backup_target(dst)
+            shutil.move(str(dst), str(backup_dir))
+        shutil.copytree(cs, dst)
 
 agents_map = {
     "opencode": config_dir / "opencode" / "AGENTS.md",
@@ -540,8 +544,7 @@ with tempfile.TemporaryDirectory(prefix="omni-agent-") as tmp:
 
 print(f"Installed {len(list((target_dirs[list(target_dirs)[0]]).iterdir()))} total skills in target dir")
 print(f"Upstream skills installed: {upstream_installed}")
-custom_count = len([cs for cs in (repo_dir / "custom-skills").iterdir() if cs.is_dir() and (cs / "SKILL.md").is_file()])
-print(f"Custom skills installed: {custom_count}")
+print(f"Custom skills installed: {len(selected_custom)}")
 stage_end("git_clones")
 
 # 7. Auto-sync live models with cross-CLI translation if OmniRoute is reachable
