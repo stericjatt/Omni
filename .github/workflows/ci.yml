@@ -19,26 +19,33 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Check repository layout
+        run: |
+          set -e
+          test -f install.sh
+          test -f skills-manifest.json
+          test -d custom-skills
+          test ! -e omni-agent
+          if find . -path ./.git -prune -o \( -name '__pycache__' -o -name '*.pyc' \) -print | grep -q .; then
+            echo 'Remove committed cache files'; exit 1
+          fi
+          echo 'Layout OK'
+
       - name: Validate shell scripts
         run: |
           set -e
-          if [ -d omni-agent ]; then cd omni-agent; fi
-          for f in install.sh scripts/*.sh tests/*.sh; do
-            bash -n "$f"
-          done
-          echo "Shell syntax OK"
+          for f in install.sh scripts/*.sh tests/*.sh; do bash -n "$f"; done
+          echo 'Shell syntax OK'
 
       - name: Validate Python syntax
         run: |
           set -e
-          if [ -d omni-agent ]; then cd omni-agent; fi
           python -m py_compile scripts/*.py omni-slash-commands.py tests/*.py
-          echo "Python syntax OK"
+          echo 'Python syntax OK'
 
       - name: Validate JSON and manifest integrity
         run: |
           set -e
-          if [ -d omni-agent ]; then cd omni-agent; fi
           python - <<'PY'
           import json, re
           from pathlib import Path
@@ -60,31 +67,47 @@ jobs:
 
           for d in sorted(custom):
               text = (Path("custom-skills") / d / "SKILL.md").read_text(encoding="utf-8", errors="ignore")
-              if text.startswith("---"):
-                  head = text.split("---", 2)[1]
-                  assert re.search(r"^name:\s*\S+", head, re.M) and re.search(r"^description:\s*\S+", head, re.M), f"{d}: missing name/description"
-              else:
-                  assert text.lstrip().startswith("# "), f"{d}: missing frontmatter or title"
-          print(f"Skill metadata OK ({len(custom)} custom skills)")
+              assert text.startswith("---"), f"{d}: missing frontmatter"
+              head = text.split("---", 2)[1]
+              assert re.search(r"^name:\s*\S+", head, re.M) and re.search(r"^description:\s*\S+", head, re.M), f"{d}: missing name/description"
+          print(f"Skill frontmatter OK ({len(custom)} custom skills)")
+          PY
+
+      - name: Validate visuals and README
+        run: |
+          set -e
+          python - <<'PY'
+          import re, xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          readme = Path("README.md").read_text(encoding="utf-8")
+          assert "cd Omni/omni-agent" not in readme, "README has stale nested cd path"
+          for svg in sorted(Path("assets").glob("*.svg")):
+              text = svg.read_text(encoding="utf-8")
+              ET.fromstring(text)
+              assert "<style" not in text, f"{svg.name} contains <style>"
+              assert svg.name in readme, f"{svg.name} is not linked in README"
+          targets = re.findall(r"\]\(([^)]+)\)", readme) + re.findall(r'href="([^"]+)"', readme)
+          for target in targets:
+              if target.startswith(("http", "mailto:", "#")):
+                  continue
+              path = target.split("#", 1)[0]
+              assert Path(path).exists(), f"README link missing: {path}"
+          print("Visuals and README OK")
           PY
 
       - name: Run unit tests
         run: |
           set -e
-          if [ -d omni-agent ]; then cd omni-agent; fi
           python -m pip install --quiet pytest
           python -m pytest tests -q
 
       - name: Run installer integration tests
-        run: |
-          set -e
-          if [ -d omni-agent ]; then cd omni-agent; fi
-          bash tests/test_install.sh
+        run: bash tests/test_install.sh
 
       - name: Dry-run every pack
         run: |
           set -e
-          if [ -d omni-agent ]; then cd omni-agent; fi
           mkdir -p "$HOME/.config/opencode"
           for pack in minimal builder creator all top80 token-optimized precision swarm-ready learning vibecoder; do
             bash install.sh --pack "$pack" --targets opencode --dry-run > /tmp/dry-$pack.log
@@ -93,6 +116,4 @@ jobs:
           done
 
       - name: Run doctor
-        run: |
-          if [ -d omni-agent ]; then cd omni-agent; fi
-          bash scripts/doctor.sh
+        run: bash scripts/doctor.sh

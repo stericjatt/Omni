@@ -67,11 +67,8 @@ def main():
 
     print(f"[sync-models] Found {len(raw_models)} live models on {BASE_URL}")
     combos = [m["id"] for m in raw_models if isinstance(m, dict) and str(m.get("id", "")).startswith("auto")]
-    # Cap to at most 14 candidates before smoke-testing
     combos = combos[:14]
     working = []
-    
-    # Parallel smoke testing
     if combos:
         print(f"[sync-models] Smoke-testing {len(combos)} auto/* models with {SMOKE_WORKERS} workers...")
         with ThreadPoolExecutor(max_workers=SMOKE_WORKERS) as executor:
@@ -84,7 +81,6 @@ def main():
                 if ok:
                     working.append(cid)
 
-    # Cap AGY's synced models.list to at most 14 verified working models
     working = working[:14]
     working_default = working[0] if working else None
 
@@ -96,7 +92,6 @@ def main():
     if "--dry-run" in sys.argv:
         return
 
-    # Build AGY model entries from working combos only
     model_index = {m.get("id"): m for m in raw_models if isinstance(m, dict)}
     agy_list = []
     for mid in working:
@@ -110,7 +105,6 @@ def main():
             "maxOutputTokens": out,
         })
 
-    # Update OpenCode if present
     home = get_home_dir()
     config_dir = get_config_dir()
     oc_path = config_dir / "opencode" / "opencode.json"
@@ -136,16 +130,13 @@ def main():
         oc_path.write_text(json.dumps(oc, indent=2) + "\n", encoding="utf-8")
         print(f"[sync-models] Updated {oc_path}")
 
-    # Update AGY if present
     agy_path = home / ".gemini" / "config" / "config.json"
     if agy_path.exists():
         agy = json.loads(agy_path.read_text(encoding="utf-8"))
-        agy["gateway"] = {"enabled": True, "url": BASE_URL, "apiKey": API_KEY, "wireProtocol": "openai"}
+        agy["gateway"] = {"enabled": True, "url": BASE_URL, "apiKey": "{env:OMNIROUTE_API_KEY}", "wireProtocol": "openai"}
         existing = agy.get("models", {})
         existing_list = existing.get("list", [])
-        # Preserve native Google models (non-auto/* entries) untouched
         native_models = [e for e in existing_list if not str(e.get("modelId", "")).startswith("auto")]
-        # Merged list: native Google models first, then verified working synced models
         merged_list = native_models + agy_list
         agy["models"] = {
             "defaultModelId": existing.get("defaultModelId") if working_default is None else working_default,
