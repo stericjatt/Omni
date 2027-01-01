@@ -8,7 +8,7 @@
 
 ```mermaid
 flowchart TD
-    A[git clone repo] --> B[cd omni-agent]
+    A[git clone repo] --> B[cd Omni]
     B --> C{./install.sh --dry-run?}
     C -->|Yes| D[Preview all changes]
     C -->|No| E[./install.sh --pack top80]
@@ -113,7 +113,7 @@ xychart-beta
 ```mermaid
 mindmap
   root((omni-agent<br/>100 Skills))
-    Custom_MIT_82[Custom MIT Skills (82 in top80 / 82 total)]
+    Custom_MIT_82[Custom MIT Skills (82)]
       Decision::Adversarial_Swarm_Council
       Decision::Asymmetric_Bet_Designer
       Focus::Attention_Energy_Architect
@@ -179,7 +179,7 @@ mindmap
 
 ---
 
-## 🖥️ Terminal Showcase (Placeholder Descriptions)
+## 🖥️ Terminal Showcase
 
 ### Fresh Install Output
 
@@ -282,18 +282,15 @@ flowchart LR
 
 ---
 
-## 🔗 Asset Placeholders
+## Assets
 
 | Asset | Path | Description | Dimensions |
 |-------|------|-------------|------------|
-| Demo GIF | `assets/demo.gif` | Install → configure → code flow | 800×600 |
-| Architecture | `assets/architecture.png` | Full system architecture diagram | 1200×800 |
-| Token Savings | `assets/token-savings-chart.png` | Before/after token comparison | 1000×600 |
-| Skill Cards | `assets/skill-pack-cards.png` | Visual skill pack comparison | 1200×800 |
-| Terminal | `assets/terminal-showcase.png` | Annotated terminal screenshots | 1000×700 |
-| OG Image | `assets/og-image.png` | Social preview (GitHub/Twitter) | 1200×630 |
-| Twitter Card | `assets/twitter-card.png` | Twitter summary card | 1200×630 |
-| Repo Banner | `assets/repo-banner.png` | GitHub repository banner | 1280×640 |
+| Repo Banner | `assets/repo-banner.svg` | GitHub repository banner | 1600×560 |
+| Architecture | `assets/architecture.svg` | System architecture diagram | 1600×1040 |
+| Terminal | `assets/terminal-showcase.svg` | Install, verify and sync commands | 1600×900 |
+| Skill Cards | `assets/skill-pack-cards.svg` | Ten skill packs with counts | 1600×900 |
+| Token Savings | `assets/token-savings-chart.svg` | Tokens, cost and free capacity | 1600×1160 |
 
 ---
 
@@ -311,13 +308,13 @@ flowchart LR
 │   ─────────────────────────────────────────────────────   │
 │                                                            │
 │   200k–500k free tokens/day  │  65%/75% token reduction  │
-│   100 skills (82 custom + 18 upstream capped)      │  4 CLIs • 3 platforms      │
+│   100 skills (82 custom + 18 upstream capped)  │  4 CLIs • 3 platforms      │
 │                                                            │
 │   ─────────────────────────────────────────────────────   │
 │                                                            │
 │   [ One command. Zero touch. ]                            │
 │                                                            │
-│   github.com/stericjatt/Omni/omni-agent                   │
+│   github.com/stericjatt/Omni                   │
 │                                                            │
 └────────────────────────────────────────────────────────────┘
 ```
@@ -338,7 +335,7 @@ flowchart LR
     ─────────────────────────────       ──────────────────────
     Total:  █████████████████████████ 23k  Total:  ███████ 7,250 (-68%)
 
-    Cost: ~$0.50/task                   Cost: ~$0.16/task
+    Cost: ~$0.50/task                   Cost: ~$0.10/task
     Free: 0/day                         Free: 200k–500k/day
 
     ═══════════════════════════════════════════════════════════════
@@ -373,7 +370,7 @@ flowchart LR
 │                          Skills                    + Slides       upstream    │                          │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │  Precision,              Swarm orch.,            Learn skills,              Full vibecoder stack         │
-│  verification,           multi-agent             skill building                           │
+│  verification,           multi-agent             skill building                                     │
 │  debugging                                              │
 ├──────────────────────────────────────────────────────────────────────────────────────────────────────────┤
 │  New to AI agents      Building apps           Content       MAXIMUM     Everything     Save tokens    │
@@ -385,4 +382,4 @@ flowchart LR
 
 ---
 
-*Visual guide generated for omni-agent. All diagrams use Mermaid.js — render in GitHub, VS Code, or any Mermaid viewer.*
+*Visual guide for omni-agent. Diagrams use Mermaid.js — they render in GitHub, VS Code, or any Mermaid viewer.*
