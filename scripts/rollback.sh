@@ -13,35 +13,29 @@ PYTHON_CMD="$(get_python_cmd)"
 
 OMNI_REPO_ROOT="$REPO_ROOT" "$PYTHON_CMD" << 'PY'
 import os
+import re
 import shutil
 import sys
 from pathlib import Path
 
-home = Path(os.environ.get("HOME", os.environ.get("USERPROFILE", "")))
 
-# Config directory
-if sys.platform == "win32":
-    config_dir = Path(os.environ.get("LOCALAPPDATA", str(home / "AppData" / "Local")))
-elif sys.platform == "darwin":
-    config_dir = Path(os.environ.get("XDG_CONFIG_HOME", str(home / ".config")))
-else:
-    config_dir = Path(os.environ.get("XDG_CONFIG_HOME", str(home / ".config")))
+def _native(path):
+    """Convert a Git Bash path like /c/Users/x to C:/Users/x on Windows."""
+    if not path or sys.platform != "win32" or not path.startswith("/"):
+        return path
+    m = re.match(r"^/([a-zA-Z])/(.*)$", path)
+    if m:
+        return f"{m.group(1).upper()}:/{m.group(2)}"
+    return path
 
-# Claude directory
-if sys.platform == "win32":
-    claude_dir = home / "AppData" / "Roaming" / "claude"
-elif sys.platform == "darwin":
-    claude_dir = home / "Library" / "Application Support" / "claude"
-else:
-    claude_dir = home / ".claude"
 
-# Codex directory
-if sys.platform == "win32":
-    codex_dir = home / ".codex"
-elif sys.platform == "darwin":
-    codex_dir = home / "Library" / "Application Support" / "codex"
-else:
-    codex_dir = home / ".codex"
+home = Path(_native(os.environ.get("HOME") or os.environ.get("USERPROFILE") or ""))
+
+# Same layout as install.sh on every OS (Linux, macOS, Windows Git Bash)
+xdg = os.environ.get("XDG_CONFIG_HOME")
+config_dir = Path(_native(xdg)) if xdg else home / ".config"
+claude_dir = home / ".claude"
+codex_dir = home / ".codex"
 
 def restore_latest(target: Path):
     # Find latest backup: target.bak.TIMESTAMP

@@ -52,12 +52,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if urlparse(self.path).path == "/":
             m = manifest()
-            html = HTML.format(
-                skills=len(m.get("custom_skills", [])) + len(m.get("skills", [])),
-                custom=len(m.get("custom_skills", [])),
-                upstream=len(m.get("skills", [])),
-                packs=", ".join(m.get("packs", {}).keys()),
-                default_pack=m.get("default_pack", "top80"),
+            html = (
+                HTML.replace("{skills}", str(len(m.get("custom_skills", [])) + len(m.get("skills", []))))
+                .replace("{custom}", str(len(m.get("custom_skills", []))))
+                .replace("{upstream}", str(len(m.get("skills", []))))
+                .replace("{packs}", ", ".join(m.get("packs", {}).keys()))
+                .replace("{default_pack}", m.get("default_pack", "top80"))
             )
             self.send_response(200)
             self.send_header("Content-Type", "text/html")
@@ -154,4 +154,3 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         print(f"\n{YELLOW}[INFO]{RESET} Shutting down dashboard...")
         print(f"{GREEN}[SUCCESS]{RESET} Dashboard stopped")
-        sys.exit(0)
