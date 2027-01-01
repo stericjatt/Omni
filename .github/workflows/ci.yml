@@ -6,10 +6,20 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   ci:
     name: Lint, validate & test
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -40,8 +50,14 @@ jobs:
       - name: Validate Python syntax
         run: |
           set -e
-          python -m py_compile scripts/*.py omni-slash-commands.py tests/*.py
-          echo 'Python syntax OK'
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          files = sorted(Path("scripts").glob("*.py")) + [Path("omni-slash-commands.py")] + sorted(Path("tests").glob("*.py"))
+          for f in files:
+              ast.parse(f.read_text(encoding="utf-8"), filename=str(f))
+          print(f"Python syntax OK ({len(files)} files)")
+          PY
 
       - name: Validate JSON and manifest integrity
         run: |
@@ -59,46 +75,68 @@ jobs:
           upstream = {s["id"] for s in m["skills"]}
           declared = set(m.get("custom_skills", []))
           assert declared == custom, f"custom_skills mismatch: {sorted(declared ^ custom)}"
-          assert len(custom) == m["_custom_skills_count"], f"custom count: {len(custom)} != {m['_custom_skills_count']}"
-          assert len(upstream) == m["_upstream_skills_count"], f"upstream count: {len(upstream)} != {m['_upstream_skills_count']}"
-          assert len(m["packs"]["top80"]) == m["top80_target_count"] == 100, "top80 must resolve to 100 skills"
+          assert len(custom) == m["_custom_skills_count"] == 82, f"custom count: {len(custom)}"
+          assert len(upstream) == m["_upstream_skills_count"] == 28, f"upstream count: {len(upstream)}"
+          top = m["packs"]["top80"]
           capped_upstream = m["top80_target_count"] - len(custom)
-          assert 0 <= capped_upstream <= m["top80_max_upstream_skills"], "top80 upstream cap is invalid"
+          assert len(top) == m["top80_target_count"] == 100, "top80 must contain 100 skills"
+          assert len(set(top) & custom) == len(custom), "top80 must include all custom skills"
+          assert len(set(top) & upstream) == capped_upstream == 18, "top80 must include 18 upstream skills"
+          assert m["top80_max_upstream_skills"] == capped_upstream, "top80 upstream cap must be 18"
           for pack, ids in m["packs"].items():
+              assert len(ids) == len(set(ids)), f"pack {pack} has duplicate skills"
               missing = [i for i in ids if i not in custom and i not in upstream]
               assert not missing, f"pack {pack} has unresolved skills: {missing}"
               print(f"Pack {pack}: {len(ids)} skills OK")
 
           for d in sorted(custom):
               text = (Path("custom-skills") / d / "SKILL.md").read_text(encoding="utf-8", errors="ignore")
-              assert text.startswith("---"), f"{d}: missing frontmatter"
-              head = text.split("---", 2)[1]
+              match = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+              assert match, f"{d}: missing or unclosed frontmatter"
+              head = match.group(1)
               assert re.search(r"^name:\s*\S+", head, re.M) and re.search(r"^description:\s*\S+", head, re.M), f"{d}: missing name/description"
           print(f"Skill frontmatter OK ({len(custom)} custom skills)")
-          print(f"Skills OK: {len(custom)} custom + {len(upstream)} upstream; top80 = {len(custom)} + {capped_upstream} capped")
+          print(f"Skills OK: {len(custom)} custom + {len(upstream)} upstream; top80 = 82 custom + {capped_upstream} upstream")
           PY
 
-      - name: Validate visuals and README
+      - name: Validate visuals and docs
         run: |
           set -e
           python - <<'PY'
           import re, xml.etree.ElementTree as ET
           from pathlib import Path
+          from urllib.parse import urlsplit
+
+          def check_links(text, base, label):
+              text = re.sub(r"```.*?```", "", text, flags=re.S)
+              targets = (
+                  re.findall(r"\]\(([^)]+)\)", text)
+                  + re.findall(r'src="([^"]+)"', text)
+                  + re.findall(r'href="([^"]+)"', text)
+              )
+              for target in targets:
+                  target = target.strip().split()[0].strip("<>")
+                  if not target or target.startswith("#"):
+                      continue
+                  parts = urlsplit(target)
+                  if parts.scheme or parts.netloc or target.startswith("/"):
+                      continue
+                  path = target.split("#", 1)[0]
+                  assert (base / path).resolve().exists(), f"{label}: broken link {target}"
 
           readme = Path("README.md").read_text(encoding="utf-8")
           assert "cd Omni/omni-agent" not in readme, "README has stale nested cd path"
+          check_links(readme, Path("."), "README.md")
           for svg in sorted(Path("assets").glob("*.svg")):
               text = svg.read_text(encoding="utf-8")
               ET.fromstring(text)
               assert "<style" not in text, f"{svg.name} contains <style>"
               assert svg.name in readme, f"{svg.name} is not linked in README"
-          targets = re.findall(r"\]\(([^)]+)\)", readme) + re.findall(r'href="([^"]+)"', readme)
-          for target in targets:
-              if target.startswith(("http", "mailto:", "#")):
-                  continue
-              path = target.split("#", 1)[0]
-              assert Path(path).exists(), f"README link missing: {path}"
-          print("Visuals and README OK")
+          for doc in sorted(Path("docs").glob("*.md")):
+              text = doc.read_text(encoding="utf-8")
+              assert "cd Omni/omni-agent" not in text and "cd omni-agent" not in text, f"{doc}: stale clone path"
+              check_links(text, doc.parent, str(doc))
+          print("Visuals and docs OK")
           PY
 
       - name: Run unit tests
