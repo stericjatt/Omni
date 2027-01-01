@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="assets/repo-banner.svg" alt="omni-agent — One command. Every agent. 100 skills." width="100%">
+  <a href="assets/repo-banner.svg"><img src="assets/repo-banner.svg" alt="omni-agent — One command. Every coding agent. 100 skills." width="100%"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/stericjatt/Omni/actions/workflows/ci.yml"><img src="https://github.com/stericjatt/Omni/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/license-MIT-3fb950?style=flat-square" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/skills-100%20(82%20custom%20%2B%2018%20upstream%20capped)-3fb950?style=flat-square" alt="100 skills">
-  <img src="https://img.shields.io/badge/packs-10-f778ba?style=flat-square" alt="10 packs">
-  <img src="https://img.shields.io/badge/CLIs-OpenCode%20%7C%20AGY%20%7C%20Claude%20Code%20%7C%20Codex-58a6ff?style=flat-square" alt="Supported CLIs">
-  <img src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-f0883e?style=flat-square" alt="Platforms">
-  <img src="https://img.shields.io/badge/free%20tokens-200k%E2%80%93500k%2Fday-39c5cf?style=flat-square" alt="Free tokens per day">
+  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/license-MIT-1d1d1f?style=flat-square&labelColor=0b0d10" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/skills-100-0a84ff?style=flat-square&labelColor=0b0d10" alt="100 skills">
+  <img src="https://img.shields.io/badge/packs-10-1d1d1f?style=flat-square&labelColor=0b0d10" alt="10 packs">
+  <img src="https://img.shields.io/badge/CLIs-OpenCode%20%7C%20AGY%20%7C%20Claude%20Code%20%7C%20Codex-1d1d1f?style=flat-square&labelColor=0b0d10" alt="Supported CLIs">
+  <img src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-1d1d1f?style=flat-square&labelColor=0b0d10" alt="Platforms">
+  <img src="https://img.shields.io/badge/free%20tokens-200k%E2%80%93500k%2Fday-0a84ff?style=flat-square&labelColor=0b0d10" alt="Free tokens per day">
 </p>
 
 <p align="center">
@@ -17,26 +17,21 @@
   <a href="#whats-inside"><b>What's inside</b></a> ·
   <a href="#skill-packs"><b>Skill packs</b></a> ·
   <a href="#tools"><b>Tools</b></a> ·
-  <a href="#quality"><b>Tests and CI</b></a> ·
+  <a href="#quality"><b>Quality</b></a> ·
   <a href="docs/getting-started.md"><b>Docs</b></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/stericjatt/Omni/stargazers"><img src="https://img.shields.io/github/stars/stericjatt/Omni?style=flat-square&color=e3b341" alt="GitHub stars"></a>
-  <a href="https://github.com/stericjatt/Omni/network/members"><img src="https://img.shields.io/github/forks/stericjatt/Omni?style=flat-square" alt="GitHub forks"></a>
-  <a href="https://github.com/stericjatt/Omni/issues"><img src="https://img.shields.io/github/issues/stericjatt/Omni?style=flat-square" alt="Open issues"></a>
-  <img src="https://img.shields.io/github/last-commit/stericjatt/Omni?style=flat-square" alt="Last commit">
 </p>
 
 ---
 
-**Omni sets up your whole AI coding stack in one command.** It configures **OpenCode**, **Antigravity (AGY)**, **Claude Code**, and **Codex CLI** with 100 skills, Playwright MCP, **OmniRoute**, free **OpenRouter `:free` models**, shared `AGENTS.md` rules, and a token-lean workflow. No config files to edit by hand.
+**omni-agent sets up your AI coding stack once.** One command configures **OpenCode**, **Antigravity (AGY)**, **Claude Code**, and **Codex CLI** with 100 skills, 10 skill packs, Playwright MCP, the local **OmniRoute** router, and free OpenRouter `:free` models. Shared rules go into `AGENTS.md` for every CLI. Every write is backed up, and one command undoes it.
 
 ```bash
 git clone https://github.com/stericjatt/Omni.git
-cd Omni/omni-agent
+cd Omni
 bash install.sh --pack top80
 ```
+
+No config files to edit by hand. Run with `--dry-run` first if you want to see every change before anything is written.
 
 ---
 
@@ -46,17 +41,17 @@ bash install.sh --pack top80
 # 1. Preview everything (writes nothing)
 bash install.sh --pack top80 --dry-run
 
-# 2. Install the default pack to every detected CLI
+# 2. Install the default pack into every detected CLI
 bash install.sh --pack top80
 
-# 3. Pick other packs or targets
+# 3. Pick another pack or specific targets
 bash install.sh --pack vibecoder
 bash install.sh --pack minimal --targets opencode,agy
 
-# 4. Verify configs, skills, MCP and the local router
+# 4. Check tools, configs, skills, MCP and the local router
 bash scripts/doctor.sh
 
-# 5. Undo anytime — restore the latest timestamped backups
+# 5. Undo anytime: restore the newest timestamped backups
 bash scripts/rollback.sh
 
 # 6. Start coding
@@ -66,10 +61,10 @@ claude
 codex
 ```
 
-**Requirements:** `git`, `python3`, and `node`/`npm` (for OmniRoute and Playwright MCP). Works on Linux, macOS, and Windows (Git Bash or WSL). Re-running is safe: every file is backed up first with a `.bak.<timestamp>` suffix.
+**Requirements:** `git`, `python3`, and `node`/`npm` (for OmniRoute and Playwright MCP). Works on Linux, macOS, and Windows (Git Bash or WSL). Re-running is safe: every file is backed up first as `*.bak.<timestamp>`.
 
 <p align="center">
-  <img src="assets/terminal-showcase.svg" alt="Terminal: install, verify and sync commands" width="100%">
+  <a href="assets/terminal-showcase.svg"><img src="assets/terminal-showcase.svg" alt="Terminal: install, verify and sync commands" width="100%"></a>
 </p>
 
 ---
@@ -77,10 +72,10 @@ codex
 ## How it works
 
 <p align="center">
-  <img src="assets/architecture.svg" alt="Omni architecture: one installer configures four CLIs, skills, router and token rules" width="100%">
+  <a href="assets/architecture.svg"><img src="assets/architecture.svg" alt="Omni architecture: one installer configures four CLIs, skills, router and token rules" width="100%"></a>
 </p>
 
-One installer detects your OS, shell, and installed CLIs. It installs OmniRoute on `127.0.0.1:20128`, merges providers and Playwright MCP into each CLI's config, copies the selected skill pack and `AGENTS.md`, then verifies everything with `scripts/doctor.sh`.
+One installer detects your OS, shell, and installed CLIs. It installs OmniRoute on `127.0.0.1:20128`, merges providers and Playwright MCP into each CLI config, copies the selected skill pack and `AGENTS.md`, then checks the whole setup with `scripts/doctor.sh`.
 
 ---
 
@@ -88,10 +83,10 @@ One installer detects your OS, shell, and installed CLIs. It installs OmniRoute 
 
 | Area | What you get |
 |------|--------------|
-| **100 skills** | 82 MIT custom skills in `custom-skills/` + 28 upstream skills pulled live from their source repos (top80 caps upstream at 18 for 100 total). |
+| **100 skills** | 82 MIT custom skills in `custom-skills/` plus 28 upstream skills pulled live from their source repos. The default `top80` pack caps upstream at 18 for 100 total. |
 | **10 skill packs** | `top80`, `vibecoder`, `minimal`, `builder`, `creator`, `all`, `token-optimized`, `precision`, `swarm-ready`, `learning`. |
-| **4 CLIs at once** | OpenCode, AGY, Claude Code, and Codex CLI. `scripts/sync-agents.py` renders configs for 6 agents (adds Cursor and Gemini). |
-| **Models and routing** | OmniRoute local router, live `auto/*` model discovery, 20+ OpenRouter `:free` models, automatic failover, model sync and translation. |
+| **4 CLIs at once** | OpenCode, AGY, Claude Code, and Codex CLI. `scripts/sync-agents.py` also renders configs for Cursor and Gemini (6 agents). |
+| **Models and routing** | Local OmniRoute router, live `auto/*` model discovery, 20+ OpenRouter `:free` models, automatic failover, model sync and translation. |
 | **Shared rules** | `configs/AGENTS.md` with the Frontier Execution Loop, installed for every CLI. |
 | **Extras** | Browser dashboard, terminal dashboard, swarm orchestrator, slash command engine, doctor, rollback, skill sync and update tools. |
 | **Safety** | Idempotent install, timestamped backups, one-command rollback, `--dry-run` preview. |
@@ -116,7 +111,7 @@ One installer detects your OS, shell, and installed CLIs. It installs OmniRoute 
 ## Skill packs
 
 <p align="center">
-  <img src="assets/skill-pack-cards.svg" alt="10 skill packs with skill counts and install commands" width="100%">
+  <a href="assets/skill-pack-cards.svg"><img src="assets/skill-pack-cards.svg" alt="10 skill packs with skill counts and install commands" width="100%"></a>
 </p>
 
 | Pack | Skills | Best for |
@@ -132,17 +127,17 @@ One installer detects your OS, shell, and installed CLIs. It installs OmniRoute 
 | **`swarm-ready`** | 10 | Multi-agent projects, large repos |
 | **`learning`** | 10 | Skill creation and prompt optimization |
 
-Every skill is listed in [`skills-manifest.json`](skills-manifest.json). CI checks that all 10 packs resolve to valid skills and that each custom skill has a `name` and `description`.
+Every skill is listed in [`skills-manifest.json`](skills-manifest.json). CI checks that all 10 packs resolve to valid skills and that every custom skill has a `name` and `description`.
 
 ---
 
 ## Token and cost impact
 
 <p align="center">
-  <img src="assets/token-savings-chart.svg" alt="Token usage, reduction, cost and free daily capacity charts" width="100%">
+  <a href="assets/token-savings-chart.svg"><img src="assets/token-savings-chart.svg" alt="Token usage, reduction, cost and free daily capacity charts" width="100%"></a>
 </p>
 
-Omni combines short answers, bounded reads, exact diffs, and free-model routing through OmniRoute. In a typical task, that is about **65% less input** and **75% less output**. Cost and free-token numbers are estimates and depend on task type and provider availability. See [TOKENS.md](TOKENS.md) for the math.
+Omni pairs short answers, bounded reads, exact diffs, and free-model routing through OmniRoute. On a typical task, that is about **65% less input** and **75% less output** (23,000 → 7,250 tokens). Cost and free-token numbers are estimates; results depend on task type and provider availability. See [TOKENS.md](TOKENS.md) for the math.
 
 ---
 
@@ -171,11 +166,11 @@ Set `OMNIROUTE_SKIP_INSTALL=1` to skip the automatic npm install and start of Om
 
 ---
 
-## Quality
+## 🧪 Quality
 
 - **Unit tests:** `python3 -m pytest tests` — 17 tests for model sync and config handling.
-- **Integration tests:** `bash tests/test_install.sh` — dry-run, full install, config validity, rollback, pack validation, target detection.
-- **CI on every push:** shell and Python syntax checks, JSON and manifest checks, unit tests, integration tests, dry-run for all 10 packs, and `doctor.sh`.
+- **Integration tests:** `bash tests/test_install.sh` — 7 checks: dry-run, full install, config validity, rollback, pack validation, target detection.
+- **CI on every push:** layout guard, shell and Python syntax, JSON and manifest checks (82 custom + 28 upstream = 100), skill frontmatter, unit tests, integration tests, dry-run of all 10 packs, doctor, and SVG/README link checks.
 - **Doctor:** checks installed tools, CLI presence, config validity, skill folders and router health.
 
 ---
@@ -198,3 +193,5 @@ Set `OMNIROUTE_SKIP_INSTALL=1` to skip the automatic npm install and start of Om
 ## License and third-party code
 
 Omni does not redistribute third-party skills. `skills-manifest.json` points to upstream GitHub repositories, so the installer pulls each project directly under its own license. All original scripts, configs, and custom skills are MIT-licensed. OmniRoute, Playwright MCP, and OpenRouter are third-party tools with their own terms.
+
+If this saves you setup time, a star helps other developers find it. ⭐
