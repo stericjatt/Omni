@@ -36,9 +36,10 @@ Examples:
 EOF
 }
 
+PY="$(command -v python3 2>/dev/null || command -v python 2>/dev/null || true)"
 need_python() {
-  if ! command -v python3 >/dev/null 2>&1; then
-    err "python3 is required to read the manifest"
+  if [ -z "$PY" ]; then
+    err "python3 (or python) is required to read the manifest"
     exit 1
   fi
 }
@@ -76,7 +77,11 @@ if [ "$DRY_RUN" = true ]; then
   log "DRY RUN MODE - no changes will be made"
 fi
 
-mapfile -t UPSTREAM_LINES < <(python3 - "$MANIFEST" <<'PY'
+# bash 3.2 safe (macOS default bash has no mapfile)
+UPSTREAM_LINES=()
+while IFS= read -r _line; do
+  [ -n "$_line" ] && UPSTREAM_LINES+=("$_line")
+done < <("$PY" - "$MANIFEST" <<'PY'
 import json, sys
 m = json.load(open(sys.argv[1], encoding="utf-8"))
 for s in m.get("skills", []):
@@ -88,8 +93,8 @@ if [ "$DRY_RUN" = false ]; then
   mkdir -p "$BACKUP_DIR"
 fi
 
-log "Updating ${#UPSTREAM_LINES[@]} upstream skills..."
-for line in "${UPSTREAM_LINES[@]}"; do
+log "Updating ${UPSTREAM_LINES[@]+${#UPSTREAM_LINES[@]}} upstream skills..."
+for line in ${UPSTREAM_LINES[@]+"${UPSTREAM_LINES[@]}"}; do
   IFS=$'\t' read -r id repo path <<< "$line"
   [ -z "$id" ] && continue
   [ -z "$repo" ] && { warn "skip $id: no repo"; continue; }
@@ -147,7 +152,7 @@ info "Custom skills verified: $CUSTOM_OK ok, $CUSTOM_BAD missing"
 
 if [ "$DRY_RUN" = false ] && [ -f "$ROOT_DIR/scripts/sync-agents.py" ]; then
   log "Running agent-neutral sync"
-  python3 "$ROOT_DIR/scripts/sync-agents.py"
+  "$PY" "$ROOT_DIR/scripts/sync-agents.py"
 fi
 
 info "All skills updated successfully."

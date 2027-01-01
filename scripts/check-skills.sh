@@ -17,7 +17,7 @@ err() { printf "\033[0;31m[ERROR]\033[0m %s\n" "$*" >&2; }
 warn() { printf "\033[0;33m[WARN]\033[0m %s\n" "$*"; }
 info() { printf "\033[0;32m[INFO]\033[0m %s\n" "$*"; }
 
-have() { command -v "$1" &> /dev/null; }
+have() { command -v "$1" >/dev/null 2>&1; }
 
 # --- help ---
 if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
@@ -48,16 +48,17 @@ if [[ "${1:-}" == "--dry-run" ]]; then
 fi
 
 # --- read upstream skill repos from manifest ---
-if ! have python3; then
-  err "python3 is required to read the manifest"
+PY="$(command -v python3 2>/dev/null || command -v python 2>/dev/null || true)"
+if [ -z "$PY" ]; then
+  err "python3 (or python) is required to read the manifest"
   exit 1
 fi
 
-UPSTREAM_LIST=$(python3 - "$MANIFEST" <<'PY'
+UPSTREAM_LIST=$("$PY" - "$MANIFEST" <<'PY'
 import json, sys
 m = json.load(open(sys.argv[1]))
 for s in m.get("skills", []):
-    print(f"{s.get('id','')}\\t{s.get('repo','')}\\t{s.get('path','')}")
+    print(f"{s.get('id','')}\t{s.get('repo','')}\t{s.get('path','')}")
 PY
 )
 
@@ -85,7 +86,7 @@ while IFS=$'\t' read -r id repo path; do
       fi
     done
     PROGRESS_BAR+="]"
-    printf "\033[0;36m[CHECK]\033[0m %s %s (%d/%d)\\n" "$PROGRESS_BAR" "$id" "$PROGRESS" "$UPSTREAM_COUNT"
+    printf "\033[0;36m[CHECK]\033[0m %s %s (%d/%d)\n" "$PROGRESS_BAR" "$id" "$PROGRESS" "$UPSTREAM_COUNT"
   else
     log "Checking $id"
   fi
@@ -152,17 +153,14 @@ if [ -d "$CUSTOM_DIR" ]; then
       fi
       
       PROGRESS=$((PROGRESS + 1))
-      printf "\033[0;36m[CHECK]\033[0m %s (%d/%d)\\n" "$name" "$PROGRESS" "$CUSTOM_COUNT"
+      printf "\033[0;36m[CHECK]\033[0m %s (%d/%d)\n" "$name" "$PROGRESS" "$CUSTOM_COUNT"
       
-      # Check if the skill has been updated by checking the file modification time
-      # Since SKILL.md is the source of truth, if it's newer than the last sync,
-      # it means it's been updated.
       if [ -f "$skill_md" ]; then
         if [ "$DRY_RUN" = false ]; then
           # In real mode, we would update the skill
           log "Updating custom skill: $name"
           # This would involve re-syncing the skill
-        else:
+        else
           log "Would update custom skill: $name"
         fi
       fi

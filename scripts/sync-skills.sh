@@ -47,13 +47,14 @@ if [[ "${1:-}" == "--dry-run" ]]; then
 fi
 
 # --- read upstream skill repos from manifest ---
-if ! have python3; then
-  err "python3 is required to read the manifest"
+PY="$(command -v python3 2>/dev/null || command -v python 2>/dev/null || true)"
+if [ -z "$PY" ]; then
+  err "python3 (or python) is required to read the manifest"
   exit 1
 fi
 
 # Print each upstream skill as: id<TAB>repo<TAB>path
-UPSTREAM_LIST=$(python3 - "$MANIFEST" <<'PY'
+UPSTREAM_LIST=$("$PY" - "$MANIFEST" <<'PY'
 import json, sys
 m=json.load(open(sys.argv[1]))
 for s in m.get("skills", []):
@@ -167,7 +168,7 @@ fi
 # --- run agent-neutral sync if available ---
 if [ -f "$ROOT_DIR/scripts/sync-agents.py" ]; then
   log "Running agent-neutral sync"
-  python3 "$ROOT_DIR/scripts/sync-agents.py" "${1:-}"
+  "$PY" "$ROOT_DIR/scripts/sync-agents.py" "${1:-}"
 else
   log "scripts/sync-agents.py not found; skipping agent sync"
 fi
