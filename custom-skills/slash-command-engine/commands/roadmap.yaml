@@ -1,0 +1,90 @@
+name: roadmap
+alias: r
+description: Generate feature roadmap from issues, PRs, and git history
+args:
+  - name: source
+    type: choice
+    choices: [github, gitlab, linear, git, mixed]
+    default: mixed
+    description: Source for roadmap data
+  - name: horizon
+    type: choice
+    choices: [quarter, half-year, year]
+    default: half-year
+    description: Planning horizon
+  - name: group-by
+    type: choice
+    choices: [theme, milestone, team, label]
+    default: theme
+    description: Group roadmap items by
+  - name: format
+    type: choice
+    choices: [markdown, mermaid, json, html]
+    default: markdown
+    description: Output format
+hooks:
+  pre: "echo '🗺️ Generating roadmap (horizon: ${horizon})...'"
+  post: "echo '✅ Roadmap generated at .omni/roadmaps/'"
+run: |
+  mkdir -p .omni/roadmaps
+  TIMESTAMP=$(date +%Y%m%d-%H%M%S)
+  OUTPUT_FILE=".omni/roadmaps/roadmap-${TIMESTAMP}.${format}"
+  
+  echo "# Product Roadmap" > "$OUTPUT_FILE"
+  echo "" >> "$OUTPUT_FILE"
+  echo "Generated: $(date)" >> "$OUTPUT_FILE"
+  echo "Horizon: $horizon" >> "$OUTPUT_FILE"
+  echo "Grouped by: $group_by" >> "$OUTPUT_FILE"
+  echo "Source: $source" >> "$OUTPUT_FILE"
+  echo "" >> "$OUTPUT_FILE"
+  
+  if [ "$format" = "mermaid" ]; then
+    echo "```mermaid" >> "$OUTPUT_FILE"
+    echo "gantt" >> "$OUTPUT_FILE"
+    echo "    title Product Roadmap - $horizon" >> "$OUTPUT_FILE"
+    echo "    dateFormat  YYYY-MM-DD" >> "$OUTPUT_FILE"
+    echo "    axisFormat  %b %Y" >> "$OUTPUT_FILE"
+    echo "" >> "$OUTPUT_FILE"
+  fi
+  
+  # Get data from git
+  echo "## From Git History" >> "$OUTPUT_FILE"
+  echo "" >> "$OUTPUT_FILE"
+  git log --since="6 months ago" --pretty=format:"- %s (%an, %ad)" --date=short | head -30 >> "$OUTPUT_FILE"
+  echo "" >> "$OUTPUT_FILE"
+  
+  # Get data from GitHub if available
+  if [ "$source" = "github" ] || [ "$source" = "mixed" ]; then
+    if command -v gh &> /dev/null; then
+      echo "## From GitHub Issues/PRs" >> "$OUTPUT_FILE"
+      echo "" >> "$OUTPUT_FILE"
+      gh issue list --state open --limit 20 --json title,labels,milestone,assignees --jq '.[] | "- \(.title) [\(.labels | map(.name) | join(", "))] \(.milestone?.title // "No milestone")"' 2>/dev/null >> "$OUTPUT_FILE"
+      echo "" >> "$OUTPUT_FILE"
+    fi
+  fi
+  
+  # Group by theme if requested
+  if [ "$group_by" = "theme" ]; then
+    echo "## Themes" >> "$OUTPUT_FILE"
+    echo "" >> "$OUTPUT_FILE"
+    echo "### Foundation" >> "$OUTPUT_FILE"
+    echo "- Infrastructure improvements" >> "$OUTPUT_FILE"
+    echo "- Developer experience" >> "$OUTPUT_FILE"
+    echo "- Technical debt reduction" >> "$OUTPUT_FILE"
+    echo "" >> "$OUTPUT_FILE"
+    echo "### Features" >> "$OUTPUT_FILE"
+    echo "- Core functionality" >> "$OUTPUT_FILE"
+    echo "- Integrations" >> "$OUTPUT_FILE"
+    echo "- User-facing features" >> "$OUTPUT_FILE"
+    echo "" >> "$OUTPUT_FILE"
+    echo "### Growth" >> "$OUTPUT_FILE"
+    echo "- Performance optimization" >> "$OUTPUT_FILE"
+    echo "- Scalability" >> "$OUTPUT_FILE"
+    echo "- New markets/platforms" >> "$OUTPUT_FILE"
+  fi
+  
+  if [ "$format" = "mermaid" ]; then
+    echo "```" >> "$OUTPUT_FILE"
+  fi
+  
+  echo "Roadmap saved to $OUTPUT_FILE"

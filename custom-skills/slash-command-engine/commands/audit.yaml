@@ -1,0 +1,106 @@
+name: audit
+alias: au
+description: "Codebase audit: complexity, dependencies, security, performance"
+args:
+  - name: scope
+    type: choice
+    choices: [full, complexity, deps, security, perf, dead-code]
+    default: full
+    description: Audit scope
+  - name: path
+    type: string
+    default: "."
+    description: Path to audit
+  - name: format
+    type: choice
+    choices: [terminal, json, markdown, sarif]
+    default: terminal
+    description: Output format
+  - name: threshold
+    type: string
+    default: "medium"
+    description: Severity threshold (low, medium, high, critical)
+hooks:
+  pre: "echo '🔍 Starting codebase audit (scope: ${scope})...'"
+  post: "echo '✅ Audit complete. Results in .omni/audits/'"
+run: |
+  mkdir -p .omni/audits
+  TIMESTAMP=$(date +%Y%m%d-%H%M%S)
+  OUTPUT_FILE=".omni/audits/audit-${scope}-${TIMESTAMP}.${format}"
+  
+  case "$scope" in
+    complexity)
+      echo "## Complexity Audit" > "$OUTPUT_FILE"
+      echo "" >> "$OUTPUT_FILE"
+      find "$path" -name "*.js" -o -name "*.ts" -o -name "*.py" -o -name "*.go" -o -name "*.rs" | head -100 | while read f; do
+        lines=$(wc -l < "$f")
+        functions=$(grep -c "^func\|^function\|^def \|^async def " "$f" 2>/dev/null || echo 0)
+        echo "$f: $lines lines, $functions functions" >> "$OUTPUT_FILE"
+      done
+      ;;
+    deps)
+      echo "## Dependency Audit" > "$OUTPUT_FILE"
+      echo "" >> "$OUTPUT_FILE"
+      if [ -f "package.json" ]; then
+        echo "### npm dependencies" >> "$OUTPUT_FILE"
+        npm audit --json 2>/dev/null | jq -r '.vulnerabilities[]? | "\(.severity): \(.title) in \(.via[0]?.name // .name)"' >> "$OUTPUT_FILE" 2>/dev/null || npm audit >> "$OUTPUT_FILE" 2>&1
+      fi
+      if [ -f "go.mod" ]; then
+        echo "### Go dependencies" >> "$OUTPUT_FILE"
+        go list -m -json all 2>/dev/null | jq -r 'select(.Dir != "") | "\(.Path) \(.Version)"' >> "$OUTPUT_FILE"
+        go vet ./... 2>&1 >> "$OUTPUT_FILE"
+      fi
+      if [ -f "Cargo.toml" ]; then
+        echo "### Rust dependencies" >> "$OUTPUT_FILE"
+        cargo audit 2>&1 >> "$OUTPUT_FILE" || cargo tree >> "$OUTPUT_FILE"
+      fi
+      if [ -f "requirements.txt" ] || [ -f "pyproject.toml" ]; then
+        echo "### Python dependencies" >> "$OUTPUT_FILE"
+        pip-audit 2>&1 >> "$OUTPUT_FILE" || pip list --outdated >> "$OUTPUT_FILE"
+      fi
+      ;;
+    security)
+      echo "## Security Audit" > "$OUTPUT_FILE"
+      echo "" >> "$OUTPUT_FILE"
+      if command -v gosec &> /dev/null; then
+        gosec ./... 2>&1 >> "$OUTPUT_FILE"
+      fi
+      if command -v bandit &> /dev/null; then
+        bandit -r "$path" 2>&1 >> "$OUTPUT_FILE"
+      fi
+      if command -v semgrep &> /dev/null; then
+        semgrep --config=auto "$path" 2>&1 >> "$OUTPUT_FILE"
+      fi
+      # Check for secrets
+      echo "### Potential Secrets" >> "$OUTPUT_FILE"
+      grep -r "api_key\|secret\|password\|token" "$path" --include="*.js" --include="*.ts" --include="*.py" --include="*.go" --include="*.rs" --include="*.env*" 2>/dev/null | grep -v "node_modules\|\.git" | head -20 >> "$OUTPUT_FILE"
+      ;;
+    perf)
+      echo "## Performance Audit" > "$OUTPUT_FILE"
+      echo "" >> "$OUTPUT_FILE"
+      echo "### Large files" >> "$OUTPUT_FILE"
+      find "$path" -type f -size +100k ! -path "*/node_modules/*" ! -path "*/.git/*" | head -20 >> "$OUTPUT_FILE"
+      echo "### TODO/FIXME comments" >> "$OUTPUT_FILE"
+      grep -r "TODO\|FIXME\|HACK\|XXX" "$path" --include="*.js" --include="*.ts" --include="*.py" --include="*.go" --include="*.rs" 2>/dev/null | grep -v "node_modules\|\.git" | wc -l >> "$OUTPUT_FILE"
+      ;;
+    dead-code)
+      echo "## Dead Code Audit" > "$OUTPUT_FILE"
+      echo "" >> "$OUTPUT_FILE"
+      if command -v ts-prune &> /dev/null; then
+        ts-prune 2>&1 >> "$OUTPUT_FILE"
+      fi
+      if command -v vulture &> /dev/null; then
+        vulture "$path" 2>&1 >> "$OUTPUT_FILE"
+      fi
+      ;;
+    *)
+      # Full audit - run all
+      $0 --scope complexity --path "$path" --format "$format" --threshold "$threshold"
+      $0 --scope deps --path "$path" --format "$format" --threshold "$threshold"
+      $0 --scope security --path "$path" --format "$format" --threshold "$threshold"
+      $0 --scope perf --path "$path" --format "$format" --threshold "$threshold"
+      $0 --scope dead-code --path "$path" --format "$format" --threshold "$threshold"
+      ;;
+  esac
+  
+  echo "Audit saved to $OUTPUT_FILE"

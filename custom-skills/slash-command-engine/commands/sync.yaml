@@ -1,0 +1,32 @@
+id: sync
+name: Sync
+description: Sync Omni configuration and skills
+category: configuration
+tags: [sync, config, skills, update]
+author: Omni Team
+license: MIT
+aliases:
+  - /sync
+  - /update
+  - /refresh
+command:
+  description: Sync Omni configuration and skills
+  usage: /sync [options]
+  options:
+    - name: skills
+      description: Sync skills only
+      required: false
+      type: boolean
+      default: false
+    - name: config
+      description: Sync config only
+      required: false
+      type: boolean
+      default: false
+    - name: all
+      description: Sync everything
+      required: false
+      type: boolean
+      default: true
+  handler:
+    script: omni-agent sync --skills "$args[0]" --config "$args[1]" --all "$args[2]"
