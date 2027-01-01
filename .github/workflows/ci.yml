@@ -59,7 +59,11 @@ jobs:
           upstream = {s["id"] for s in m["skills"]}
           declared = set(m.get("custom_skills", []))
           assert declared == custom, f"custom_skills mismatch: {sorted(declared ^ custom)}"
-          assert len(custom) + len(upstream) == 100, f"expected 100 skills, got {len(custom)}+{len(upstream)}"
+          assert len(custom) == m["_custom_skills_count"], f"custom count: {len(custom)} != {m['_custom_skills_count']}"
+          assert len(upstream) == m["_upstream_skills_count"], f"upstream count: {len(upstream)} != {m['_upstream_skills_count']}"
+          assert len(m["packs"]["top80"]) == m["top80_target_count"] == 100, "top80 must resolve to 100 skills"
+          capped_upstream = m["top80_target_count"] - len(custom)
+          assert 0 <= capped_upstream <= m["top80_max_upstream_skills"], "top80 upstream cap is invalid"
           for pack, ids in m["packs"].items():
               missing = [i for i in ids if i not in custom and i not in upstream]
               assert not missing, f"pack {pack} has unresolved skills: {missing}"
@@ -71,6 +75,7 @@ jobs:
               head = text.split("---", 2)[1]
               assert re.search(r"^name:\s*\S+", head, re.M) and re.search(r"^description:\s*\S+", head, re.M), f"{d}: missing name/description"
           print(f"Skill frontmatter OK ({len(custom)} custom skills)")
+          print(f"Skills OK: {len(custom)} custom + {len(upstream)} upstream; top80 = {len(custom)} + {capped_upstream} capped")
           PY
 
       - name: Validate visuals and README
