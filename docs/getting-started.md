@@ -19,7 +19,7 @@ Before installing omni-agent, ensure you have:
 
 ```bash
 git clone https://github.com/stericjatt/Omni.git
-cd Omni/omni-agent
+cd Omni
 ./install.sh --pack top80
 ```
 
@@ -44,7 +44,7 @@ Shows exactly what would change without writing anything.
 ./install.sh --pack minimal    # 9 core skills only
 ./install.sh --pack builder    # Full-stack development (23 skills)
 ./install.sh --pack creator    # Content & marketing (15 skills)
-./install.sh --pack all        # Everything in manifest (48 skills)
+./install.sh --pack all        # Core toolkit (48 skills)
 ./install.sh --pack top80      # 100 skills (82 custom + 18 upstream capped) — Default
 ./install.sh --pack token-optimized  # Token efficiency (13 skills)
 ./install.sh --pack precision  # Precision & verification (10 skills)
@@ -98,9 +98,9 @@ After installation completes:
 
 ### Skills (100 total in top80)
 
-**Custom MIT Skills (82 total)**: caveman, fable-*, mem-search, cost-*, verification-*, etc.
+**Custom MIT Skills (82 total)**: listed under `custom_skills` in `skills-manifest.json` and stored in `custom-skills/`.
 
-**Upstream Skills (28 available, 18 installed in top80, capped at 100)**: From hotosm, obra, roundpilot, anthropic, herk, and others.
+**Upstream Skills (28 tracked, 18 in top80, capped at 100)**: cloned from the repositories listed under `skills` in `skills-manifest.json`.
 
 ### Models (via OmniRoute)
 
