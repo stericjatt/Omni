@@ -193,7 +193,7 @@ Yes, with `--dry-run` for validation, or full install in a container with the ta
 
 ### How do I contribute?
 
-See [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ### Where do I report bugs?
 
