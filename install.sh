@@ -21,7 +21,7 @@ API_KEY="${OMNIROUTE_API_KEY:-sk_omniroute}"
 
 usage() {
   cat << 'HELP'
-Usage: ./install.sh [--pack top80|minimal|builder|creator|all|token-optimized|precision|swarm-ready|learning] 
+Usage: ./install.sh [--pack top80|minimal|builder|creator|all|token-optimized|precision|swarm-ready|learning|vibecoder] 
                     [--targets auto|opencode,agy,claude,codex] [--no-omniroute] [--dry-run] [--swarm] [--dashboard]
                     [--team-config] [--desktop-dashboard] [--parallel N] [--cache-dir DIR] [--no-cache]
 
@@ -59,7 +59,7 @@ while [[ $# -gt 0 ]]; do
     --cache-dir) CACHE_DIR="$2"; shift 2 ;;
     --no-cache) NO_CACHE=1; CACHE_DIR=""; shift ;;
     -h|--help) usage; exit 0 ;;
-    *) echo "Unknown flag: $1"; usage; exit 1 ;;
+    *) echo "Error: unknown flag: $1 (try --help)"; usage; exit 1 ;;
   esac
 done
 
@@ -218,7 +218,7 @@ else:
             target_dirs[t] = mapping[t]
 
 if not target_dirs:
-    print("No target agent directories detected. Pass --targets opencode,agy to force.")
+    print("No target agent directories detected. Pass --targets opencode,agy,claude,codex to force.")
     if not dry_run:
         sys.exit(0)
 else:
@@ -324,8 +324,12 @@ for rc_path in get_shell_profiles():
         content = rc.read_text(encoding="utf-8", errors="ignore")
         if "OMNIROUTE_API_KEY" not in content:
             backup(rc)
+            if str(rc).endswith(".ps1"):
+                line = '\n# Added by omni-agent\nif (-not $env:OMNIROUTE_API_KEY) { $env:OMNIROUTE_API_KEY = "sk_omniroute" }\n'
+            else:
+                line = '\n# Added by omni-agent\nexport OMNIROUTE_API_KEY="${OMNIROUTE_API_KEY:-sk_omniroute}"\n'
             with rc.open("a", encoding="utf-8") as f:
-                f.write('\n# Added by omni-agent\nexport OMNIROUTE_API_KEY="${OMNIROUTE_API_KEY:-sk_omniroute}"\n')
+                f.write(line)
             print(f"[env] Added OMNIROUTE_API_KEY default to {rc}")
             rc_modified.append(str(rc))
 stage_end("shell_profiles")
@@ -468,8 +472,17 @@ def clone_repo(url, entry, dest_repo):
                 print(f"Using cached repo: {url} (age: {cache_age_hours:.1f}h)")
                 return str(cached_repo)
             print(f"Cache expired (>24h), updating: {url}")
-            subprocess.run(["git", "-C", str(cached_repo), "pull", "--depth", "1", "--quiet"], capture_output=True, text=True, timeout=60)
-            return str(cached_repo)
+            upd = subprocess.run(["git", "-C", str(cached_repo), "pull", "--depth", "1", "--quiet"], capture_output=True, text=True, timeout=60)
+            if upd.returncode == 0:
+                os.utime(cached_repo, None)
+                return str(cached_repo)
+            print(f"  [SKIP] Cache update failed for {url}; re-cloning")
+            shutil.rmtree(cached_repo, ignore_errors=True)
+            res = subprocess.run(["git", "clone", "--depth", "1", "--quiet", url, str(cached_repo)], capture_output=True, text=True, timeout=120)
+            if res.returncode == 0:
+                return str(cached_repo)
+            print(f"  [SKIP] Failed to clone {url}: {res.stderr.strip()[:120]}")
+            return None
         print(f"Cloning {url} (cached)...")
         res = subprocess.run(["git", "clone", "--depth", "1", "--quiet", url, str(cached_repo)], capture_output=True, text=True, timeout=120)
         if res.returncode == 0:
